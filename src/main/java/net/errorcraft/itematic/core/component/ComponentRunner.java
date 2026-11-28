@@ -27,29 +27,47 @@ public class ComponentRunner<R> {
         return this.result;
     }
 
-    public <C> ComponentRunner<R> runFinishing(DataComponentType<C> type, Function<C, R> applier) {
+    public <C> ComponentRunner<R> runFinishing(DataComponentType<C> type, Function<C, R> runner) {
         return this.run(
             type,
             _ -> true,
-            applier,
+            runner,
             _ -> true
         );
     }
 
-    public <C> ComponentRunner<R> runFinishing(DataComponentType<C> type, Predicate<C> mayRun, Function<C, R> applier) {
+    public <C> ComponentRunner<R> runFinishing(DataComponentType<C> type, Predicate<C> mayRun, Function<C, R> runner) {
         return this.run(
             type,
             mayRun,
-            applier,
+            runner,
             _ -> true
         );
     }
 
-    public <C> ComponentRunner<R> run(DataComponentType<C> type, Function<C, R> applier, Predicate<R> shouldFinish) {
+    public <C> ComponentRunner<R> runPassing(DataComponentType<C> type, Function<C, R> runner) {
         return this.run(
             type,
             _ -> true,
-            applier,
+            runner,
+            _ -> false
+        );
+    }
+
+    public <C> ComponentRunner<R> runPassing(DataComponentType<C> type, Predicate<C> mayRun, Function<C, R> runner) {
+        return this.run(
+            type,
+            mayRun,
+            runner,
+            _ -> false
+        );
+    }
+
+    public <C> ComponentRunner<R> run(DataComponentType<C> type, Function<C, R> runner, Predicate<R> shouldFinish) {
+        return this.run(
+            type,
+            _ -> true,
+            runner,
             shouldFinish
         );
     }
