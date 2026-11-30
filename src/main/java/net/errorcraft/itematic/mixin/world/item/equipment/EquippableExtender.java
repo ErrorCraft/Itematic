@@ -3,15 +3,20 @@ package net.errorcraft.itematic.mixin.world.item.equipment;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.errorcraft.itematic.util.context.ItematicContextKeys;
 import net.errorcraft.itematic.world.action.context.ActionContext;
+import net.errorcraft.itematic.world.action.context.ItemStackExchanger;
 import net.errorcraft.itematic.world.item.ItemEvent;
-import net.errorcraft.itematic.world.item.equipment.EquipmentUtil;
+import net.errorcraft.itematic.world.item.equipment.EquippableUtil;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stat;
 import net.minecraft.stats.StatType;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -42,13 +47,20 @@ public class EquippableExtender {
         method = "swapWithEquipmentSlot",
         at = @At("RETURN")
     )
-    private InteractionResult invokeEquipItemEventAndExchangeResultStack(InteractionResult original, ItemStack inHand) {
-        ActionContext context = EquipmentUtil.ON_EQUIP_ACTION_CONTEXT.get();
-        if (original.consumesAction()) {
+    private InteractionResult invokeEquipItemEventAndExchangeResultStack(InteractionResult original, ItemStack inHand, Player player) {
+        ItemStackExchanger stackExchanger = EquippableUtil.ON_EQUIP_ITEM_STACK_EXCHANGER.get();
+        if (original.consumesAction() && player.level() instanceof ServerLevel level) {
+            ActionContext context = ActionContext.builder(level)
+                .stackExchanger(stackExchanger)
+                .add(LootContextParams.THIS_ENTITY, player)
+                .add(LootContextParams.ORIGIN, player.position())
+                .add(LootContextParams.TOOL, inHand)
+                .add(ItematicContextKeys.HAND, EquippableUtil.ON_EQUIP_HAND.get())
+                .build();
             inHand.itematic$invokeEvent(ItemEvent.EQUIP_ITEM, context);
         }
 
-        return original.itematic$exchanged(context::exchangeStack);
+        return original.itematic$exchanged(stackExchanger::exchange);
     }
 
     @WrapOperation(
