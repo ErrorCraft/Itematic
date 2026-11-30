@@ -3,7 +3,6 @@ package net.errorcraft.itematic.mixin.world.item;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.mojang.serialization.Codec;
@@ -19,15 +18,11 @@ import net.errorcraft.itematic.world.item.behavior.ItemBehaviorSet;
 import net.errorcraft.itematic.world.item.component.BlockBrusher;
 import net.errorcraft.itematic.world.item.component.BlockPlacerComponent;
 import net.errorcraft.itematic.world.item.component.BookContent;
-import net.errorcraft.itematic.world.item.component.Bucket;
-import net.errorcraft.itematic.world.item.component.Castable;
-import net.errorcraft.itematic.world.item.component.EntityController;
 import net.errorcraft.itematic.world.item.component.EntityPlacerComponent;
-import net.errorcraft.itematic.world.item.component.GliderFuel;
 import net.errorcraft.itematic.world.item.component.InventoryTickListener;
 import net.errorcraft.itematic.world.item.component.RecipesComponent;
 import net.errorcraft.itematic.world.item.component.Throwable;
-import net.errorcraft.itematic.world.item.equipment.EquipmentUtil;
+import net.errorcraft.itematic.world.item.equipment.EquippableUtil;
 import net.errorcraft.itematic.world.item.holder.rule.ItemHolderRules;
 import net.errorcraft.itematic.world.item.use.duration.UseDuration;
 import net.errorcraft.itematic.world.item.weapon.shooter.method.ShooterMethod;
@@ -38,7 +33,6 @@ import net.minecraft.core.DefaultedRegistry;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentInitializers;
 import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.codec.RegistryCodecs;
@@ -63,12 +57,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.BundleContents;
-import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.DebugStickState;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.component.KineticWeapon;
 import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.context.UseOnContext;
@@ -79,12 +70,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
-import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Optional;
@@ -193,140 +182,75 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     )
     private InteractionResult useDataComponents(Level level, Player player, InteractionHand hand, Operation<InteractionResult> original, @Share("stackExchanger") LocalRef<ItemStackExchanger> stackExchangerReference) {
         ItemStack stack = player.getItemInHand(hand);
-        ShooterMethod<?> method = stack.get(ItematicDataComponents.SHOOTER_METHOD);
-        if (method != null && method.tryShoot(stack, level, player, hand)) {
-            return InteractionResult.CONSUME;
-        }
-
-        if (stack.has(DataComponents.RECIPES)) {
-            return RecipesComponent.grantRecipes(level, player, hand);
-        }
-
-        GliderFuel gliderFuel = stack.get(ItematicDataComponents.GLIDER_FUEL);
-        if (gliderFuel != null && gliderFuel.canBoost(player)) {
-            return gliderFuel.boost(player, level, stack);
-        }
-
-        EntityController entityController = stack.get(ItematicDataComponents.ENTITY_CONTROLLER);
-        if (entityController != null && entityController.canControlVehicle(player, level)) {
-            return entityController.controlVehicle(level, player, hand, stack);
-        }
-
-        Castable castable = stack.get(ItematicDataComponents.CASTABLE);
-        if (castable != null) {
-            castable.use(level, player, stack, stackExchangerReference.get());
-            return InteractionResult.SUCCESS;
-        }
-
-        Throwable throwable = stack.get(ItematicDataComponents.THROWABLE);
-        if (throwable != null && throwable.tryUseInstantly(level, player, stack, stackExchangerReference.get())) {
-            return InteractionResult.SUCCESS;
-        }
-
-        UseDuration useDuration = stack.get(ItematicDataComponents.USE_DURATION);
-        if (useDuration != null && useDuration.canUse(stack, UseDuration.Pass.NORMAL)) {
-            return useDuration.tryStartUsing(level, stack, player, hand);
-        }
-
-        BlockPlacerComponent blockPlacer = stack.get(ItematicDataComponents.BLOCK_PLACER);
-        if (blockPlacer != null && blockPlacer.canUse(BlockPlacerComponent.Pass.FLUID)) {
-            return blockPlacer.use(level, player, hand, stack, stackExchangerReference.get());
-        }
-
-        EntityPlacerComponent entityPlacer = stack.get(ItematicDataComponents.ENTITY_PLACER);
-        if (entityPlacer != null && entityPlacer.canUse(EntityPlacerComponent.Pass.FLUID)) {
-            return entityPlacer.use(level, player, hand, stack, stackExchangerReference.get());
-        }
-
-        Bucket bucket = stack.get(ItematicDataComponents.BUCKET);
-        if (bucket != null) {
-            return bucket.use(level, player, hand, stack, stackExchangerReference.get());
-        }
-
-        if (stack.has(DataComponents.WRITABLE_BOOK_CONTENT) || stack.has(DataComponents.WRITTEN_BOOK_CONTENT)) {
-            BookContent.open(player, stack, hand);
-            return InteractionResult.SUCCESS;
-        }
-
-        return original.call(level, player, hand);
-    }
-
-    @WrapOperation(
-        method = "use",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/world/item/ItemStack;get(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;",
-            ordinal = 0
-        ),
-        slice = @Slice(
-            from = @At(
-                value = "FIELD",
-                target = "Lnet/minecraft/core/component/DataComponents;CONSUMABLE:Lnet/minecraft/core/component/DataComponentType;",
-                opcode = Opcodes.GETSTATIC
+        return stack.itematic$runInteractionComponents()
+            .runFinishing(
+                ItematicDataComponents.SHOOTER_METHOD,
+                shooterMethod -> shooterMethod.tryShoot(stack, level, player, hand),
+                _ -> InteractionResult.CONSUME
             )
-        )
-    )
-    @Nullable
-    private Object doNotUseConsumableDataComponent(ItemStack instance, DataComponentType<Consumable> componentType, Operation<Object> original) {
-        return null;
-    }
-
-    @WrapOperation(
-        method = "use",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/world/item/equipment/Equippable;swapWithEquipmentSlot(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/InteractionResult;"
-        )
-    )
-    private InteractionResult passActionContext(Equippable instance, ItemStack inHand, Player player, Operation<InteractionResult> original, @Local(name = "hand", argsOnly = true) InteractionHand hand, @Share("stackExchanger") LocalRef<ItemStackExchanger> stackExchangerReference) {
-        ActionContext context = ActionContext.builder(player.level())
-            .stackExchanger(stackExchangerReference.get())
-            .add(LootContextParams.THIS_ENTITY, player)
-            .add(LootContextParams.ORIGIN, player.position())
-            .add(LootContextParams.TOOL, inHand)
-            .add(ItematicContextKeys.HAND, hand)
-            .build();
-        return ScopedValue.where(EquipmentUtil.ON_EQUIP_ACTION_CONTEXT, context)
-            .call(() -> original.call(instance, inHand, player));
-    }
-
-    @WrapOperation(
-        method = "use",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/world/item/ItemStack;has(Lnet/minecraft/core/component/DataComponentType;)Z",
-            ordinal = 0
-        ),
-        slice = @Slice(
-            from = @At(
-                value = "FIELD",
-                target = "Lnet/minecraft/core/component/DataComponents;BLOCKS_ATTACKS:Lnet/minecraft/core/component/DataComponentType;",
-                opcode = Opcodes.GETSTATIC
+            .runPassing(
+                DataComponents.RECIPES,
+                _ -> RecipesComponent.grantRecipes(level, player, hand)
             )
-        )
-    )
-    private boolean doNotUseBlocksAttacksDataComponent(ItemStack instance, DataComponentType<BlocksAttacks> componentType, Operation<Object> original) {
-        return false;
-    }
-
-    @WrapOperation(
-        method = "use",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/world/item/ItemStack;get(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;",
-            ordinal = 0
-        ),
-        slice = @Slice(
-            from = @At(
-                value = "FIELD",
-                target = "Lnet/minecraft/core/component/DataComponents;KINETIC_WEAPON:Lnet/minecraft/core/component/DataComponentType;",
-                opcode = Opcodes.GETSTATIC
+            .runPassing(
+                DataComponents.EQUIPPABLE,
+                Equippable::swappable,
+                equippable -> ScopedValue
+                    .where(EquippableUtil.ON_EQUIP_HAND, hand)
+                    .where(EquippableUtil.ON_EQUIP_ITEM_STACK_EXCHANGER, stackExchangerReference.get())
+                    .call(() -> equippable.swapWithEquipmentSlot(stack, player))
             )
-        )
-    )
-    @Nullable
-    private Object doNotUseKineticWeaponDataComponent(ItemStack instance, DataComponentType<KineticWeapon> componentType, Operation<Object> original) {
-        return null;
+            .runPassing(
+                ItematicDataComponents.THROWABLE,
+                throwable -> throwable.tryUseInstantly(level, player, stack, stackExchangerReference.get())
+                    ? InteractionResult.SUCCESS
+                    : InteractionResult.PASS
+            )
+            .runPassing(
+                ItematicDataComponents.GLIDER_FUEL,
+                gliderFuel -> gliderFuel.canBoost(player),
+                gliderFuel -> gliderFuel.boost(player, level, stack)
+            )
+            .runFinishing(
+                ItematicDataComponents.ENTITY_CONTROLLER,
+                entityController -> entityController.canControlVehicle(player, level),
+                entityController -> entityController.controlVehicle(level, player, hand, stack)
+            )
+            .runFinishing(
+                ItematicDataComponents.CASTABLE,
+                castable -> {
+                    castable.use(level, player, stack, stackExchangerReference.get());
+                    return InteractionResult.SUCCESS;
+                }
+            )
+            .runFinishing(
+                ItematicDataComponents.USE_DURATION,
+                useDuration -> useDuration.canUse(stack, UseDuration.Pass.NORMAL),
+                useDuration -> useDuration.tryStartUsing(level, stack, player, hand)
+            )
+            .runFinishing(
+                ItematicDataComponents.BLOCK_PLACER,
+                blockPlacer -> blockPlacer.canUse(BlockPlacerComponent.Pass.FLUID),
+                blockPlacer -> blockPlacer.use(level, player, hand, stack, stackExchangerReference.get())
+            )
+            .runFinishing(
+                ItematicDataComponents.ENTITY_PLACER,
+                entityPlacer -> entityPlacer.canUse(EntityPlacerComponent.Pass.FLUID),
+                entityPlacer -> entityPlacer.use(level, player, hand, stack, stackExchangerReference.get())
+            )
+            .runFinishing(
+                ItematicDataComponents.BUCKET,
+                bucket -> bucket.use(level, player, hand, stack, stackExchangerReference.get())
+            )
+            .runFinishing(
+                DataComponents.WRITABLE_BOOK_CONTENT,
+                _ -> BookContent.open(player, stack, hand)
+            )
+            .runFinishing(
+                DataComponents.WRITTEN_BOOK_CONTENT,
+                _ -> BookContent.open(player, stack, hand)
+            )
+            .result();
     }
 
     @WrapMethod(
@@ -371,27 +295,32 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     )
     private InteractionResult useDataComponents(UseOnContext context, Operation<InteractionResult> original, @Share("stackExchanger") LocalRef<ItemStackExchanger> stackExchangerReference) {
         ItemStack stack = context.getItemInHand();
-        UseDuration useDuration = stack.get(ItematicDataComponents.USE_DURATION);
-        if (useDuration != null && useDuration.canUse(stack, UseDuration.Pass.BLOCK) && context.getPlayer() != null) {
-            return useDuration.tryStartUsing(context.getLevel(), stack, context.getPlayer(), context.getHand());
-        }
-
-        BlockPlacerComponent blockPlacer = stack.get(ItematicDataComponents.BLOCK_PLACER);
-        if (blockPlacer != null && blockPlacer.canUse(BlockPlacerComponent.Pass.BLOCK)) {
-            return blockPlacer.useOn(context, stackExchangerReference.get());
-        }
-
-        EntityPlacerComponent entityPlacer = stack.get(ItematicDataComponents.ENTITY_PLACER);
-        if (entityPlacer != null && entityPlacer.canUse(EntityPlacerComponent.Pass.BLOCK)) {
-            return entityPlacer.useOn(context, stackExchangerReference.get());
-        }
-
-        DebugStickState debugStickState = stack.get(DataComponents.DEBUG_STICK_STATE);
-        if (debugStickState != null) {
-            return debugStickState.itematic$cycleSelectedPropertyValue(context);
-        }
-
-        return original.call(context);
+        return stack.itematic$runInteractionComponents()
+            .runFinishing(
+                ItematicDataComponents.USE_DURATION,
+                useDuration -> useDuration.canUse(stack, UseDuration.Pass.BLOCK) && context.getPlayer() != null,
+                useDuration -> useDuration.tryStartUsing(context)
+            )
+            .run(
+                DataComponents.BLOCK_TRANSFORMER,
+                blockTransformer -> blockTransformer.value().transformBlock(context),
+                InteractionResult::consumesAction
+            )
+            .runFinishing(
+                DataComponents.DEBUG_STICK_STATE,
+                debugStickState -> debugStickState.itematic$cycleSelectedPropertyValue(context)
+            )
+            .runFinishing(
+                ItematicDataComponents.BLOCK_PLACER,
+                blockPlacer -> blockPlacer.canUse(BlockPlacerComponent.Pass.BLOCK),
+                blockPlacer -> blockPlacer.useOn(context, stackExchangerReference.get())
+            )
+            .runFinishing(
+                ItematicDataComponents.ENTITY_PLACER,
+                entityPlacer -> entityPlacer.canUse(EntityPlacerComponent.Pass.BLOCK),
+                entityPlacer -> entityPlacer.useOn(context, stackExchangerReference.get())
+            )
+            .result();
     }
 
     @WrapMethod(
