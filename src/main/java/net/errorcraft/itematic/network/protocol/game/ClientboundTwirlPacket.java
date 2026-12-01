@@ -15,7 +15,7 @@ public record ClientboundTwirlPacket(float spinAttackStrength) implements Packet
 
     @Override
     public PacketType<? extends Packet<ClientGamePacketListener>> type() {
-        return ItematicGamePacketTypes.TWIRL;
+        return ItematicGamePacketTypes.CLIENTBOUND_TWIRL;
     }
 
     @Override

@@ -26,8 +26,11 @@ inject-interface    net/minecraft/client/gui/screens/CreateFlatWorldScreen$Detai
 inject-interface    net/minecraft/client/gui/screens/achievement/StatsScreen    net/errorcraft/itematic/access/client/gui/screens/achievement/StatsScreenAccess
 inject-interface    net/minecraft/client/gui/screens/achievement/StatsScreen$ItemStatisticsList$ItemRow    net/errorcraft/itematic/access/client/gui/screens/achievement/StatsScreenAccess$ItemStatisticsListAccess$ItemRowAccess
 inject-interface    net/minecraft/client/gui/screens/debug/GameModeSwitcherScreen$GameModeIcon    net/errorcraft/itematic/access/client/gui/screens/debug/GameModeSwitcherScreenAccess$GameModeIconAccess
+inject-interface    net/minecraft/client/gui/screens/inventory/CreativeInventoryListener    net/errorcraft/itematic/access/client/gui/screens/inventory/CreativeInventoryListenerAccess
+inject-interface    net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen$ItemPickerMenu    net/errorcraft/itematic/access/client/gui/screens/inventory/CreativeModeInventoryScreenAccess$ItemPickerMenuAccess
 inject-interface    net/minecraft/client/gui/screens/inventory/tooltip/ClientBundleTooltip    net/errorcraft/itematic/access/client/gui/screens/inventory/tooltip/ClientBundleTooltipAccess
 inject-interface    net/minecraft/client/gui/screens/recipebook/RecipeBookComponent$TabInfo    net/errorcraft/itematic/access/client/gui/screens/recipebook/RecipeBookComponentAccess$TabInfoAccess
+inject-interface    net/minecraft/client/multiplayer/MultiPlayerGameMode    net/errorcraft/itematic/access/client/multiplayer/MultiPlayerGameModeAccess
 inject-interface    net/minecraft/client/renderer/state/level/FirstPersonHandsAndItemsRenderState    net/errorcraft/itematic/access/client/renderer/state/level/FirstPersonHandsAndItemsRenderStateAccess
 inject-interface    net/minecraft/client/resources/model/ModelBakery$BakingResult    net/errorcraft/itematic/access/client/resources/model/ModelBakeryAccess$BakingResultAccess
 inject-interface    net/minecraft/client/resources/model/ModelManager    net/errorcraft/itematic/access/client/resources/model/ModelManagerAccess
@@ -38,7 +41,9 @@ inject-interface    net/minecraft/core/component/BlockTransformer$BlockTransform
 inject-interface    net/minecraft/core/component/BlockTransformer$BlockTransformData$Builder    net/errorcraft/itematic/access/core/component/BlockTransformerAccess$BlockTransformDataAccess$BuilderAccess
 inject-interface    net/minecraft/gametest/framework/GameTestInfo    net/errorcraft/itematic/access/gametest/framework/GameTestInfoAccess
 inject-interface    net/minecraft/network/protocol/game/ClientGamePacketListener    net/errorcraft/itematic/access/network/protocol/game/ClientGamePacketListenerAccess
+inject-interface    net/minecraft/network/protocol/game/ServerGamePacketListener    net/errorcraft/itematic/access/network/protocol/game/ServerGamePacketListenerAccess
 inject-interface    net/minecraft/sounds/SoundSource    net/minecraft/util/StringRepresentable
+inject-interface    net/minecraft/server/MinecraftServer    net/errorcraft/itematic/access/server/MinecraftServerAccess
 inject-interface    net/minecraft/stats/Stat    net/errorcraft/itematic/access/stats/StatAccess<TT;>
 inject-interface    net/minecraft/stats/StatType    net/errorcraft/itematic/access/stats/StatTypeAccess<TT;>
 inject-interface    net/minecraft/util/context/ContextMap$Builder    net/errorcraft/itematic/access/util/context/ContextMapAccess$BuilderAccess

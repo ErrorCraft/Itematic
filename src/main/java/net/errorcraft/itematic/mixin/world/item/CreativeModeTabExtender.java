@@ -6,7 +6,9 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.logging.LogUtils;
 import net.errorcraft.itematic.access.world.item.CreativeModeTabAccess;
 import net.errorcraft.itematic.world.item.group.CreativeModeTabsCache;
+import net.errorcraft.itematic.world.item.group.ItemGroup;
 import net.fabricmc.fabric.impl.creativetab.FabricCreativeModeTabImpl;
+import net.minecraft.core.Holder;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -22,6 +24,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.Collection;
 import java.util.Locale;
 
 @Mixin(value = CreativeModeTab.class, priority = 1100)
@@ -44,8 +47,13 @@ public abstract class CreativeModeTabExtender implements CreativeModeTabAccess, 
     @Shadow
     public abstract boolean hasAnyItems();
 
+    @Shadow
+    private Collection<ItemStack> displayItems;
     @Unique
     private static final int TABS_PER_ROW = 5;
+
+    @Unique
+    private Holder<ItemGroup> itemGroup;
 
     @Inject(
         method = "buildContents",
@@ -78,6 +86,17 @@ public abstract class CreativeModeTabExtender implements CreativeModeTabAccess, 
         this.column = index % TABS_PER_ROW;
         this.page = index / TABS_PER_PAGE;
         return true;
+    }
+
+    @Override
+    public Holder<ItemGroup> itematic$itemGroup() {
+        return this.itemGroup;
+    }
+
+    @Override
+    public CreativeModeTab itematic$setItemGroup(Holder<ItemGroup> itemGroup) {
+        this.itemGroup = itemGroup;
+        return (CreativeModeTab)(Object) this;
     }
 
     @Mixin(CreativeModeTab.Builder.class)

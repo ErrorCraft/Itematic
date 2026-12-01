@@ -39,6 +39,7 @@
     "network.protocol.game.GameProtocolsExtender",
     "resources.RegistryDataLoaderExtender",
     "server.BootstrapExtender",
+    "server.MinecraftServerExtender",
     "server.commands.EnchantCommandExtender",
     "server.commands.RaidCommandExtender",
     "server.commands.ScoreboardCommandExtender",

@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import net.errorcraft.itematic.world.item.group.CreativeModeTabsCache;
+import net.errorcraft.itematic.world.item.group.ClientCreativeModeTabs;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -19,21 +19,21 @@ public class CreativeModeTabsExtender {
         method = "streamAllTabs"
     )
     private static Stream<CreativeModeTab> streamCachedTabsFromDataDrivenRegistry(Operation<Stream<CreativeModeTab>> original) {
-        return CreativeModeTabsCache.streamTabs();
+        return ClientCreativeModeTabs.CACHE.streamTabs();
     }
 
     @WrapMethod(
         method = "getDefaultTab"
     )
     private static CreativeModeTab useCachedTabFromDataDrivenRegistry(Operation<CreativeModeTab> original) {
-        return CreativeModeTabsCache.firstTab();
+        return ClientCreativeModeTabs.CACHE.firstTab();
     }
 
     @WrapMethod(
         method = "searchTab"
     )
     private static CreativeModeTab useCachedSearchTabFromDataDrivenRegistry(Operation<CreativeModeTab> original) {
-        return CreativeModeTabsCache.search();
+        return ClientCreativeModeTabs.CACHE.search();
     }
 
     @WrapOperation(
@@ -44,6 +44,6 @@ public class CreativeModeTabsExtender {
         )
     )
     private static void cacheCreativeModeTabsFromDataDrivenRegistryAndDoNotTriggerFabricApiValidation(CreativeModeTab.ItemDisplayParameters parameters, Operation<Void> original, @Local(name = "lookup", argsOnly = true) HolderLookup.Provider lookup) {
-        CreativeModeTabsCache.refresh(lookup, parameters);
+        ClientCreativeModeTabs.CACHE.refresh(lookup, parameters);
     }
 }
