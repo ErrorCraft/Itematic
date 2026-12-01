@@ -3,9 +3,12 @@ package net.errorcraft.itematic.world.item;
 import com.mojang.serialization.Codec;
 import net.errorcraft.itematic.world.action.ActionEntry;
 import net.errorcraft.itematic.world.action.ActionEventMap;
+import net.errorcraft.itematic.world.action.event.CancellableEventEntry;
+import net.errorcraft.itematic.world.action.event.NormalEventEntry;
 import net.errorcraft.itematic.world.item.behavior.ItemBehavior;
 import net.errorcraft.itematic.world.item.behavior.ItemBehaviorSet;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
@@ -21,7 +24,7 @@ public class ItemBuilder {
     private final ItemDisplay.Builder display = ItemDisplay.builder();
     private final ItemAttributeModifiers.Builder attributeModifiers = ItemAttributeModifiers.builder();
     private final ItemBehaviorSet.Builder behavior = ItemBehaviorSet.builder();
-    private final ActionEventMap.Builder<ItemEvent> events = ItemEvent.mapBuilder();
+    private final ActionEventMap.Builder events = ActionEventMap.builder();
 
     private ItemBuilder(ResourceKey<Item> item, BiConsumer<ResourceKey<Item>, Item> bootstrapper) {
         this.item = item;
@@ -60,17 +63,17 @@ public class ItemBuilder {
         return this;
     }
 
-    public ItemBuilder event(ItemEvent event, ActionEntry action) {
+    public ItemBuilder event(DataComponentType<NormalEventEntry> event, ActionEntry action) {
         this.events.add(event, action);
         return this;
     }
 
-    public ItemBuilder event(ItemEvent event, Holder<ActionEntry> action) {
+    public ItemBuilder event(DataComponentType<NormalEventEntry> event, Holder<ActionEntry> action) {
         this.events.add(event, action);
         return this;
     }
 
-    public ItemBuilder cancellableEvent(ItemEvent event, ActionEntry action) {
+    public ItemBuilder cancellableEvent(DataComponentType<CancellableEventEntry> event, ActionEntry action) {
         this.events.addCancellable(event, action);
         return this;
     }

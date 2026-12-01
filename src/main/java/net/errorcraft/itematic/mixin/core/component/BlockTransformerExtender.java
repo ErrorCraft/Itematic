@@ -11,7 +11,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.access.core.component.BlockTransformerAccess;
 import net.errorcraft.itematic.util.context.ItematicContextKeys;
 import net.errorcraft.itematic.world.action.context.ActionContext;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.BlockTransformer;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -83,7 +83,7 @@ public class BlockTransformerExtender {
             .addOptional(LootContextParams.BLOCK_ENTITY, serverLevel.getBlockEntity(pos))
             .add(LootContextParams.TOOL, itemInHand)
             .build();
-        itemInHandCopy.get().itematic$invokeEvent(ItemEvent.TRANSFORMED_BLOCK, actionContext);
+        itemInHandCopy.get().itematic$invokeEvent(ItemEvents.TRANSFORMED_BLOCK, actionContext);
     }
 
     @Mixin(BlockTransformer.BlockTransformData.class)

@@ -2,6 +2,7 @@ package net.errorcraft.itematic.access.world.item;
 
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;

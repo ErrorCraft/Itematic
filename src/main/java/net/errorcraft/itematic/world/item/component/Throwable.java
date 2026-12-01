@@ -7,7 +7,7 @@ import net.errorcraft.itematic.util.context.ItematicContextKeys;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.ItemStackExchanger;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -86,6 +86,6 @@ public record Throwable(float speed, float angleOffset, Optional<MinMaxBounds.In
             .add(ItematicContextKeys.SPAWNED_ENTITY, projectile)
             .add(ItematicContextKeys.SPAWNED_POSITION, projectile.position())
             .build();
-        stack.itematic$invokeEvent(ItemEvent.THROW_PROJECTILE, spawnedContext);
+        stack.itematic$invokeEvent(ItemEvents.THROW_PROJECTILE, spawnedContext);
     }
 }

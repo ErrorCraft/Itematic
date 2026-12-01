@@ -7,7 +7,7 @@ import net.errorcraft.itematic.util.context.ItematicContextKeys;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.entity.EntitySpawnCallback;
 import net.errorcraft.itematic.world.entity.spawn.rule.EntitySpawnRuleSet;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -200,7 +200,7 @@ public record EntitySpawner(Holder<EntityType<?>> entity, Optional<Holder<Entity
             entity.position()
         );
         spawnedContext.getOrDefault(LootContextParams.TOOL, ItemStack.EMPTY)
-            .itematic$invokeEvent(ItemEvent.SPAWN_ENTITY, spawnedContext);
+            .itematic$invokeEvent(ItemEvents.SPAWN_ENTITY, spawnedContext);
     }
 
     private void applyComponents(Entity entity, ItemStack stack) {

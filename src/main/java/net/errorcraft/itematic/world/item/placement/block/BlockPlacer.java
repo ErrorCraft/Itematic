@@ -4,7 +4,7 @@ import net.errorcraft.itematic.mixin.world.item.BlockItemAccessor;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.ItemStackExchanger;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.errorcraft.itematic.world.item.ItemStacks;
 import net.errorcraft.itematic.world.item.placement.block.picker.BlockPicker;
 import net.errorcraft.itematic.world.phys.shapes.CollisionContexts;
@@ -106,7 +106,7 @@ public class BlockPlacer {
             CriteriaTriggers.PLACED_BLOCK.trigger(playerPlacer, pos, stack);
         }
 
-        stack.itematic$invokeEvent(ItemEvent.PLACED_BLOCK, this.context);
+        stack.itematic$invokeEvent(ItemEvents.PLACED_BLOCK, this.context);
         SoundType blockSoundGroup = blockState.getSoundType();
         level.playSound(placer, pos, this.placeSound(blockSoundGroup), SoundSource.BLOCKS, (blockSoundGroup.getVolume() + 1.0F) / 2.0F, blockSoundGroup.getPitch() * 0.8F);
         level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(placer, blockState));

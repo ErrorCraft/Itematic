@@ -26,7 +26,7 @@ import net.errorcraft.itematic.world.action.sequence.handler.handlers.FirstToPas
 import net.errorcraft.itematic.world.action.sequence.handler.handlers.FirstToSucceedSequenceHandler;
 import net.errorcraft.itematic.world.action.sequence.handler.handlers.PassingSequenceHandler;
 import net.errorcraft.itematic.world.action.sequence.handler.handlers.UncheckedSequenceHandler;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.errorcraft.itematic.world.level.storage.loot.predicates.LocationCheckPredicates;
 import net.minecraft.advancements.predicates.BlockPredicate;
 import net.minecraft.advancements.predicates.LocationPredicate;
@@ -163,7 +163,7 @@ public class DispenseBehaviors {
                             .add(TakeHoneyAction.of(PositionTarget.INTERACTED))
                             .add(ExchangeItemAction.of(items.getOrThrow(ItemIds.HONEY_BOTTLE)))
                     )
-                    .add(InvokeItemEventAction.of(ItemEvent.USE_ON_BLOCK))
+                    .add(InvokeItemEventAction.of(ItemEvents.USE_ON_BLOCK))
             )
         );
         registerable.register(
@@ -265,13 +265,13 @@ public class DispenseBehaviors {
         registerable.register(
             USE_ITEM_ON_BLOCK,
             DispenseBehavior
-                .builder(InvokeItemEventAction.of(ItemEvent.USE_ON_BLOCK))
+                .builder(InvokeItemEventAction.of(ItemEvents.USE_ON_BLOCK))
                 .doNotDispenseOnFailure()
                 .build()
         );
         registerable.register(
             USE_ITEM_ON_BLOCK_OR_DISPENSE_ITEM,
-            DispenseBehavior.of(InvokeItemEventAction.of(ItemEvent.USE_ON_BLOCK))
+            DispenseBehavior.of(InvokeItemEventAction.of(ItemEvents.USE_ON_BLOCK))
         );
         registerable.register(
             WAX_BLOCK,

@@ -21,7 +21,6 @@ import net.errorcraft.itematic.references.SoundEventIds;
 import net.errorcraft.itematic.tags.ItematicEntityTypeTags;
 import net.errorcraft.itematic.tags.ItematicItemTags;
 import net.errorcraft.itematic.world.action.ActionEntry;
-import net.errorcraft.itematic.world.action.ActionEventMap;
 import net.errorcraft.itematic.world.action.Actions;
 import net.errorcraft.itematic.world.action.actions.AddStatusEffectsAction;
 import net.errorcraft.itematic.world.action.actions.ApplySuspiciousStewEffectsFromItemAction;
@@ -146,6 +145,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.BlockTransformer;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.predicates.DamagePredicate;
@@ -260,7 +260,7 @@ public class Items {
         ItemAttributeModifiers.CODEC.optionalFieldOf("attribute_modifiers", ItemAttributeModifiers.EMPTY).forGetter(Item::itematic$attributeModifiers),
         SwingAnimation.CODEC.optionalFieldOf("interact_animation", SwingAnimation.DEFAULT).forGetter(Item::itematic$interactAnimation),
         ItemBehaviorSet.CODEC.optionalFieldOf("behavior", ItemBehaviorSet.EMPTY).forGetter(Item::itematic$behavior),
-        ActionEventMap.codec(ItematicBuiltInRegistries.ITEM_EVENT).optionalFieldOf("events", ActionEventMap.empty()).forGetter(Item::itematic$events)
+        DataComponentMap.makeCodec(ItematicBuiltInRegistries.ITEM_EVENT.byNameCodec()).optionalFieldOf("events", DataComponentMap.EMPTY).forGetter(Item::itematic$events)
     ).apply(instance, Items::create));
     public static final Codec<Item> DIRECT_CODEC = UNVALIDATED_DIRECT_CODEC.validate(
         item -> ItemStackAccessor.validateComponents(item.components()).map(_ -> item)
@@ -277,7 +277,7 @@ public class Items {
         return ResourceKey.create(Registries.ITEM, id);
     }
 
-    public static Item create(ItemDisplay display, ItemAttributeModifiers attributeModifiers, SwingAnimation interactAnimation, ItemBehaviorSet behavior, ActionEventMap<ItemEvent> events) {
+    public static Item create(ItemDisplay display, ItemAttributeModifiers attributeModifiers, SwingAnimation interactAnimation, ItemBehaviorSet behavior, DataComponentMap events) {
         Item item = new Item(new Item.Properties());
         item.itematic$setDisplay(display);
         item.itematic$setAttributeModifiers(attributeModifiers);
@@ -889,7 +889,7 @@ public class Items {
                     DispensableItemBehavior.of(this.dispenseBehaviors.getOrThrow(DispenseBehaviors.GLASS_BOTTLE))
                 )
                 .event(
-                    ItemEvent.USE_ON_BLOCK,
+                    ItemEvents.USE_ON_BLOCK,
                     ActionEntry.of(
                         LocationCheckPredicates.builder(
                             PositionTarget.INTERACTED,
@@ -919,7 +919,7 @@ public class Items {
                     DispensableItemBehavior.of(this.dispenseBehaviors.getOrThrow(DispenseBehaviors.USE_ITEM_ON_BLOCK_OR_DISPENSE_ITEM))
                 )
                 .event(
-                    ItemEvent.USE_ON_BLOCK,
+                    ItemEvents.USE_ON_BLOCK,
                     ActionEntry.of(
                         AllOfCondition.allOf(
                             InvertedLootItemCondition.invert(
@@ -990,7 +990,7 @@ public class Items {
             this.builderForConsumable(ItemIds.OMINOUS_BOTTLE, Consumables.DEFAULT_DRINK)
                 .display(display -> display.rarity(Rarity.UNCOMMON))
                 .event(
-                    ItemEvent.CONSUME_ITEM,
+                    ItemEvents.CONSUME_ITEM,
                     ActionEntry.of(
                         PassingSequenceHandler.builder()
                             .addOptional(
@@ -1021,7 +1021,7 @@ public class Items {
                 .register();
             this.builderForConsumable(ItemIds.MILK_BUCKET, Consumables.DEFAULT_DRINK, ItemIds.BUCKET)
                 .event(
-                    ItemEvent.CONSUME_ITEM,
+                    ItemEvents.CONSUME_ITEM,
                     ActionEntry.of(ClearStatusEffectsAction.of(LootContext.EntityTarget.THIS))
                 )
                 .register();
@@ -1127,7 +1127,7 @@ public class Items {
                     CookingFuelItemBehavior.CODEC,
                     CookingFuelItemBehavior.of(ContextIntProviders.COOKING_TIME_DRY_PLANTS)
                 )
-                .cancellableEvent(ItemEvent.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_AZALEA_BUSH))
+                .cancellableEvent(ItemEvents.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_AZALEA_BUSH))
                 .register();
             this.builderForBlock(BlockItemIds.AZALEA_LEAVES)
                 .behavior(
@@ -1144,7 +1144,7 @@ public class Items {
                     CookingFuelItemBehavior.CODEC,
                     CookingFuelItemBehavior.of(ContextIntProviders.COOKING_TIME_DRY_PLANTS)
                 )
-                .cancellableEvent(ItemEvent.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_FLOWERING_AZALEA_BUSH))
+                .cancellableEvent(ItemEvents.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_FLOWERING_AZALEA_BUSH))
                 .register();
             this.builderForBlock(BlockItemIds.FLOWERING_AZALEA_LEAVES)
                 .behavior(
@@ -1169,7 +1169,7 @@ public class Items {
                     CompostableItemBehavior.CODEC,
                     CompostableItemBehavior.of(ContextIntProviders.COMPOSTABLE_MEDIUM)
                 )
-                .cancellableEvent(ItemEvent.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_BROWN_MUSHROOM))
+                .cancellableEvent(ItemEvents.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_BROWN_MUSHROOM))
                 .register();
             this.builderForBlock(BlockItemIds.RED_MUSHROOM_BLOCK)
                 .behavior(
@@ -1182,7 +1182,7 @@ public class Items {
                     CompostableItemBehavior.CODEC,
                     CompostableItemBehavior.of(ContextIntProviders.COMPOSTABLE_MEDIUM)
                 )
-                .cancellableEvent(ItemEvent.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_RED_MUSHROOM))
+                .cancellableEvent(ItemEvents.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_RED_MUSHROOM))
                 .register();
             this.builderForBlock(BlockItemIds.SHELF_MUSHROOM)
                 .behavior(
@@ -1207,7 +1207,7 @@ public class Items {
                     CompostableItemBehavior.CODEC,
                     CompostableItemBehavior.of(ContextIntProviders.COMPOSTABLE_MEDIUM)
                 )
-                .cancellableEvent(ItemEvent.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_FERN))
+                .cancellableEvent(ItemEvents.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_FERN))
                 .register();
             this.builderForBlock(BlockItemIds.SHORT_DRY_GRASS)
                 .behavior(
@@ -1236,7 +1236,7 @@ public class Items {
                     CookingFuelItemBehavior.CODEC,
                     CookingFuelItemBehavior.of(ContextIntProviders.COOKING_TIME_DRY_PLANTS)
                 )
-                .cancellableEvent(ItemEvent.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_DEAD_BUSH))
+                .cancellableEvent(ItemEvents.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_DEAD_BUSH))
                 .register();
             this.registerSuspiciousEffectIngredient(BlockItemIds.DANDELION, ContextIntProviders.COMPOSTABLE_MEDIUM, MobEffectIds.SATURATION, 140, BlockIds.POTTED_DANDELION);
             this.registerSuspiciousEffectIngredient(BlockItemIds.POPPY, ContextIntProviders.COMPOSTABLE_MEDIUM, MobEffectIds.NIGHT_VISION, 100, BlockIds.POTTED_POPPY);
@@ -1305,21 +1305,21 @@ public class Items {
                     CompostableItemBehavior.CODEC,
                     CompostableItemBehavior.of(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)
                 )
-                .cancellableEvent(ItemEvent.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_CACTUS))
+                .cancellableEvent(ItemEvents.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_CACTUS))
                 .register();
             this.builderForBlock(BlockItemIds.CRIMSON_ROOTS)
                 .behavior(
                     CompostableItemBehavior.CODEC,
                     CompostableItemBehavior.of(ContextIntProviders.COMPOSTABLE_MEDIUM)
                 )
-                .cancellableEvent(ItemEvent.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_CRIMSON_ROOTS))
+                .cancellableEvent(ItemEvents.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_CRIMSON_ROOTS))
                 .register();
             this.builderForBlock(BlockItemIds.WARPED_ROOTS)
                 .behavior(
                     CompostableItemBehavior.CODEC,
                     CompostableItemBehavior.of(ContextIntProviders.COMPOSTABLE_MEDIUM)
                 )
-                .cancellableEvent(ItemEvent.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_WARPED_ROOTS))
+                .cancellableEvent(ItemEvents.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, BlockIds.POTTED_WARPED_ROOTS))
                 .register();
             this.builderForBlock(BlockItemIds.NETHER_SPROUTS)
                 .behavior(
@@ -1440,7 +1440,7 @@ public class Items {
                     FoodItemBehavior.of(Foods.HONEY_BOTTLE)
                 )
                 .event(
-                    ItemEvent.CONSUME_ITEM,
+                    ItemEvents.CONSUME_ITEM,
                     ActionEntry.of(
                         RemoveStatusEffectsAction.of(
                             LootContext.EntityTarget.THIS,
@@ -1461,7 +1461,7 @@ public class Items {
                     DispensableItemBehavior.of(this.dispenseBehaviors.getOrThrow(DispenseBehaviors.WAX_BLOCK))
                 )
                 .event(
-                    ItemEvent.USE_ON_BLOCK,
+                    ItemEvents.USE_ON_BLOCK,
                     ActionEntry.of(
                         PassingSequenceHandler.builder()
                             .add(this.actions.getOrThrow(Actions.WAX_BLOCK))
@@ -1954,7 +1954,7 @@ public class Items {
                     EnchantableItemBehavior.of(1)
                 )
                 .event(
-                    ItemEvent.STOPPED_USING,
+                    ItemEvents.STOPPED_USING,
                     ActionEntry.of(
                         AllOfCondition.allOf(
                             LootItemEntityPropertyCondition.hasProperties(
@@ -1990,7 +1990,7 @@ public class Items {
                     SteeringItemBehavior.of(this.entityTypes.getOrThrow(ItematicEntityTypeTags.CARROT_ON_A_STICK_CONTROL_TARGETS), 7)
                 )
                 .event(
-                    ItemEvent.BREAK_ITEM,
+                    ItemEvents.BREAK_ITEM,
                     ActionEntry.of(ExchangeItemAction.ofNoDecrement(this.items.getOrThrow(ItemIds.FISHING_ROD)))
                 )
                 .register();
@@ -2004,7 +2004,7 @@ public class Items {
                     SteeringItemBehavior.of(this.entityTypes.getOrThrow(ItematicEntityTypeTags.WARPED_FUNGUS_ON_A_STICK_CONTROL_TARGETS), 1)
                 )
                 .event(
-                    ItemEvent.BREAK_ITEM,
+                    ItemEvents.BREAK_ITEM,
                     ActionEntry.of(ExchangeItemAction.ofNoDecrement(this.items.getOrThrow(ItemIds.FISHING_ROD)))
                 )
                 .register();
@@ -2018,7 +2018,7 @@ public class Items {
                     DispensableItemBehavior.of(this.dispenseBehaviors.getOrThrow(DispenseBehaviors.USE_ITEM_ON_BLOCK))
                 )
                 .event(
-                    ItemEvent.USE_ON_BLOCK,
+                    ItemEvents.USE_ON_BLOCK,
                     ActionEntry.of(
                         PassingSequenceHandler.builder()
                             .add(this.actions.getOrThrow(Actions.LIGHT_BLOCK))
@@ -2327,7 +2327,7 @@ public class Items {
             this.builder(ItemIds.TOTEM_OF_UNDYING, 1)
                 .display(display -> display.rarity(Rarity.UNCOMMON))
                 .event(
-                    ItemEvent.BEFORE_DEATH_HOLDER,
+                    ItemEvents.BEFORE_DEATH_HOLDER,
                     ActionEntry.of(
                         AddStatusEffectsAction.of(
                             AddStatusEffectsAction.StatusEffect.of(
@@ -2383,7 +2383,7 @@ public class Items {
                 .register();
             this.builder(ItemIds.COMPASS)
                 .event(
-                    ItemEvent.USE_ON_BLOCK,
+                    ItemEvents.USE_ON_BLOCK,
                     ActionEntry.of(
                         LocationCheckPredicates.builder(
                             PositionTarget.INTERACTED,
@@ -2689,7 +2689,7 @@ public class Items {
                     )
                 )
                 .event(
-                    ItemEvent.TRANSFORMED_BLOCK,
+                    ItemEvents.TRANSFORMED_BLOCK,
                     ActionEntry.of(
                         UncheckedSequenceHandler.builder()
                             .add(
@@ -2708,7 +2708,7 @@ public class Items {
                     )
                 )
                 .event(
-                    ItemEvent.THROW_PROJECTILE,
+                    ItemEvents.THROW_PROJECTILE,
                     ActionEntry.of(
                         PlaySoundAction.builder(PositionTarget.ORIGIN, this.soundEvents.getOrThrow(SoundEventIds.ENDER_EYE_LAUNCH), SoundSource.NEUTRAL)
                             .pitch(0.33f, 0.5f)
@@ -2733,7 +2733,7 @@ public class Items {
                     DispensableItemBehavior.of(this.dispenseBehaviors.getOrThrow(DispenseBehaviors.SHOOT_CHARGE))
                 )
                 .event(
-                    ItemEvent.USE_ON_BLOCK,
+                    ItemEvents.USE_ON_BLOCK,
                     ActionEntry.of(
                         PassingSequenceHandler.builder()
                             .add(this.actions.getOrThrow(Actions.LIGHT_BLOCK))
@@ -2938,7 +2938,7 @@ public class Items {
                     FoodItemBehavior.of(Foods.POISONOUS_POTATO)
                 )
                 .event(
-                    ItemEvent.CONSUME_ITEM,
+                    ItemEvents.CONSUME_ITEM,
                     ActionEntry.of(
                         LootItemRandomChanceCondition.randomChance(0.6f),
                         AddStatusEffectsAction.of(
@@ -3032,7 +3032,7 @@ public class Items {
                     FoodItemBehavior.of(Foods.GOLDEN_APPLE)
                 )
                 .event(
-                    ItemEvent.CONSUME_ITEM,
+                    ItemEvents.CONSUME_ITEM,
                     ActionEntry.of(
                         AddStatusEffectsAction.of(
                             AddStatusEffectsAction.StatusEffect.of(
@@ -3055,7 +3055,7 @@ public class Items {
                     FoodItemBehavior.of(Foods.ENCHANTED_GOLDEN_APPLE)
                 )
                 .event(
-                    ItemEvent.CONSUME_ITEM,
+                    ItemEvents.CONSUME_ITEM,
                     ActionEntry.of(
                         AddStatusEffectsAction.of(
                             AddStatusEffectsAction.StatusEffect.of(
@@ -3095,7 +3095,7 @@ public class Items {
                     FoodItemBehavior.of(Foods.CHORUS_FRUIT)
                 )
                 .event(
-                    ItemEvent.CONSUME_ITEM,
+                    ItemEvents.CONSUME_ITEM,
                     ActionEntry.of(
                         TeleportAction.of(
                             16,
@@ -3136,7 +3136,7 @@ public class Items {
                     FoodItemBehavior.of(Foods.CHICKEN)
                 )
                 .event(
-                    ItemEvent.CONSUME_ITEM,
+                    ItemEvents.CONSUME_ITEM,
                     ActionEntry.of(
                         LootItemRandomChanceCondition.randomChance(0.3f),
                         AddStatusEffectsAction.of(
@@ -3205,7 +3205,7 @@ public class Items {
                     FoodItemBehavior.of(Foods.PUFFERFISH)
                 )
                 .event(
-                    ItemEvent.CONSUME_ITEM,
+                    ItemEvents.CONSUME_ITEM,
                     ActionEntry.of(
                         AddStatusEffectsAction.of(
                             AddStatusEffectsAction.StatusEffect.of(
@@ -3265,7 +3265,7 @@ public class Items {
                     FoodItemBehavior.of(Foods.SUSPICIOUS_STEW)
                 )
                 .event(
-                    ItemEvent.CONSUME_ITEM,
+                    ItemEvents.CONSUME_ITEM,
                     ActionEntry.of(ApplySuspiciousStewEffectsFromItemAction.of(LootContext.EntityTarget.THIS))
                 )
                 .register();
@@ -3275,7 +3275,7 @@ public class Items {
                     FoodItemBehavior.of(Foods.ROTTEN_FLESH)
                 )
                 .event(
-                    ItemEvent.CONSUME_ITEM,
+                    ItemEvents.CONSUME_ITEM,
                     ActionEntry.of(
                         LootItemRandomChanceCondition.randomChance(0.8f),
                         AddStatusEffectsAction.of(
@@ -3293,7 +3293,7 @@ public class Items {
                     FoodItemBehavior.of(Foods.SPIDER_EYE)
                 )
                 .event(
-                    ItemEvent.CONSUME_ITEM,
+                    ItemEvents.CONSUME_ITEM,
                     ActionEntry.of(
                         AddStatusEffectsAction.of(
                             AddStatusEffectsAction.StatusEffect.of(
@@ -3328,7 +3328,7 @@ public class Items {
                 .register();
             this.builder(ItemIds.MAP)
                 .event(
-                    ItemEvent.USE,
+                    ItemEvents.USE,
                     ActionEntry.of(
                         PassingSequenceHandler.builder()
                             .add(
@@ -3378,7 +3378,7 @@ public class Items {
             this.registerMap(ItemIds.WARM_OCEAN_RUINS_MAP);
             this.builder(ItemIds.LEAD)
                 .event(
-                    ItemEvent.USE_ON_BLOCK,
+                    ItemEvents.USE_ON_BLOCK,
                     ActionEntry.of(
                         PassingSequenceHandler.builder()
                             .add(AttachLeashedEntitiesOnBlockAction.of(PositionTarget.INTERACTED))
@@ -3388,7 +3388,7 @@ public class Items {
                 .register();
             this.builder(ItemIds.NAME_TAG)
                 .event(
-                    ItemEvent.USE_ON_ENTITY,
+                    ItemEvents.USE_ON_ENTITY,
                     ActionEntry.of(
                         PassingSequenceHandler.builder()
                             .add(SetEntityNameFromItemAction.of(LootContext.EntityTarget.TARGET_ENTITY))
@@ -3481,7 +3481,7 @@ public class Items {
                     DispensableItemBehavior.of(this.dispenseBehaviors.getOrThrow(DispenseBehaviors.USE_ITEM_ON_BLOCK))
                 )
                 .event(
-                    ItemEvent.USE_ON_BLOCK,
+                    ItemEvents.USE_ON_BLOCK,
                     ActionEntry.of(
                         PassingSequenceHandler.builder()
                             .add(FertilizeAction.of(PositionTarget.INTERACTED))
@@ -3693,7 +3693,7 @@ public class Items {
                         new SuspiciousStewEffects.Entry(this.statusEffects.getOrThrow(effect), effectDuration)
                     )
                 )
-                .cancellableEvent(ItemEvent.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, pottedBlock))
+                .cancellableEvent(ItemEvents.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, pottedBlock))
                 .register();
         }
 
@@ -3751,7 +3751,7 @@ public class Items {
                     MapDecorationHolderItemBehavior.CODEC,
                     MapDecorationHolderItemBehavior.INSTANCE
                 )
-                .event(ItemEvent.USE_ON_BLOCK, this.actions.getOrThrow(Actions.MARK_BANNER_ON_MAP))
+                .event(ItemEvents.USE_ON_BLOCK, this.actions.getOrThrow(Actions.MARK_BANNER_ON_MAP))
                 .register();
         }
 
@@ -3997,7 +3997,7 @@ public class Items {
 
         private ItemBuilder builderForShovel(ResourceKey<Item> item, ToolMaterial material, TagKey<Item> repairItems) {
             return this.builderForTool(item, material, 0.0f, 2.5d, 0.25d, BlockTags.MINEABLE_WITH_SHOVEL, repairItems)
-                .event(ItemEvent.USE_ON_BLOCK, this.actions.getOrThrow(Actions.USE_SHOVEL_ON_BLOCK));
+                .event(ItemEvents.USE_ON_BLOCK, this.actions.getOrThrow(Actions.USE_SHOVEL_ON_BLOCK));
         }
 
         private void registerPickaxe(ResourceKey<Item> item, ToolMaterial material, TagKey<Item> repairItems) {
@@ -4016,7 +4016,7 @@ public class Items {
 
         private ItemBuilder builderForAxe(ResourceKey<Item> item, ToolMaterial material, double attackDamage, double attackSpeed, TagKey<Item> repairItems) {
             return this.builderForTool(item, material, 5.0f, attackDamage, attackSpeed, BlockTags.MINEABLE_WITH_AXE, repairItems)
-                .event(ItemEvent.USE_ON_BLOCK, this.actions.getOrThrow(Actions.USE_AXE_ON_BLOCK));
+                .event(ItemEvents.USE_ON_BLOCK, this.actions.getOrThrow(Actions.USE_AXE_ON_BLOCK));
         }
 
         private void registerHoe(ResourceKey<Item> item, ToolMaterial material, double attackDamage, double attackSpeed, TagKey<Item> repairItems) {
@@ -4026,7 +4026,7 @@ public class Items {
 
         private ItemBuilder builderForHoe(ResourceKey<Item> item, ToolMaterial material, double attackDamage, double attackSpeed, TagKey<Item> repairItems) {
             return this.builderForTool(item, material, 0.0f, attackDamage, attackSpeed, BlockTags.MINEABLE_WITH_HOE, repairItems)
-                .event(ItemEvent.USE_ON_BLOCK, this.actions.getOrThrow(Actions.USE_HOE_ON_BLOCK));
+                .event(ItemEvents.USE_ON_BLOCK, this.actions.getOrThrow(Actions.USE_HOE_ON_BLOCK));
         }
 
         private void registerArmor(ResourceKey<Item> item, ArmorMaterial material, ArmorType type, TagKey<Item> repairItems) {
@@ -4212,7 +4212,7 @@ public class Items {
 
         public void registerPottableSapling(BlockItemId blockItem, ResourceKey<Block> pottedBlock, @Nullable ResourceKey<ContextIntProvider> burnTime, @Nullable ResourceKey<ContextIntProvider> compostLayers) {
             ItemBuilder builder = this.builderForBlock(blockItem)
-                .cancellableEvent(ItemEvent.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, pottedBlock));
+                .cancellableEvent(ItemEvents.BEFORE_USE_ON_BLOCK, Actions.potBlock(this.blocks, pottedBlock));
             if (burnTime != null) {
                 builder.behavior(
                     CookingFuelItemBehavior.CODEC,

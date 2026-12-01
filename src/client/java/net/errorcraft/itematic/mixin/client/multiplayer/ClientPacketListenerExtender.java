@@ -4,7 +4,7 @@ import net.errorcraft.itematic.access.network.protocol.game.ClientGamePacketList
 import net.errorcraft.itematic.mixin.world.item.CreativeModeTabsAccessor;
 import net.errorcraft.itematic.network.protocol.game.ClientboundTwirlPacket;
 import net.errorcraft.itematic.world.action.actions.TwirlPlayerAction;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -51,7 +51,7 @@ public abstract class ClientPacketListenerExtender extends ClientCommonPacketLis
         )
     )
     private static <T> boolean hasDeathProtectionDataComponentCheckEventListener(ItemStack instance, DataComponentType<T> type) {
-        return instance.itematic$hasEventListener(ItemEvent.BEFORE_DEATH_HOLDER);
+        return instance.itematic$hasEventListener(ItemEvents.BEFORE_DEATH_HOLDER);
     }
 
     @Redirect(

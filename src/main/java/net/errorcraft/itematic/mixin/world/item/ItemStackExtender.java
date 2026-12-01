@@ -11,6 +11,8 @@ import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.access.world.item.ItemInstanceAccess;
 import net.errorcraft.itematic.access.world.item.ItemStackAccess;
 import net.errorcraft.itematic.core.component.ItematicDataComponents;
@@ -18,7 +20,8 @@ import net.errorcraft.itematic.util.ItematicUtil;
 import net.errorcraft.itematic.util.context.ItematicContextKeys;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.ItemStackExchanger;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
+import net.errorcraft.itematic.world.item.ItemInstances;
 import net.errorcraft.itematic.world.item.ItemStacks;
 import net.errorcraft.itematic.world.item.component.BlockPlacerComponent;
 import net.errorcraft.itematic.world.item.component.UseCooldownMoment;
@@ -42,6 +45,7 @@ import net.minecraft.core.component.PatchedDataComponentMap;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -82,7 +86,6 @@ import org.objectweb.asm.Opcodes;
 import org.slf4j.Logger;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -92,6 +95,7 @@ import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 @Mixin(ItemStack.class)
@@ -109,13 +113,14 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
 
     @Shadow
     @Final
-    @Mutable
     private @Nullable Holder<Item> item;
 
     @Shadow
     @Final
-    @Mutable
     private PatchedDataComponentMap components;
+
+    @Unique
+    private PatchedDataComponentMap events = new PatchedDataComponentMap(DataComponentMap.EMPTY);
 
     @Shadow
     public abstract boolean isEmpty();
@@ -125,9 +130,6 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
 
     @Shadow
     public abstract int getMaxDamage();
-
-    @Shadow
-    public abstract <T> @Nullable T set(DataComponentType<T> type, @Nullable T value);
 
     @Shadow
     public abstract <T extends TooltipProvider> void addToTooltip(DataComponentType<T> type, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> consumer, TooltipFlag flag);
@@ -159,6 +161,20 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
     @Unique
     @Nullable
     private ResourceKey<Item> failedKey;
+
+    @ModifyExpressionValue(
+        method = "lambda$static$0",
+        at = @At(
+            value = "INVOKE",
+            target = "Lcom/mojang/serialization/codecs/RecordCodecBuilder;mapCodec(Ljava/util/function/Function;)Lcom/mojang/serialization/MapCodec;"
+        )
+    )
+    private static MapCodec<ItemStack> addExtraMapCodecFields(MapCodec<ItemStack> original) {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
+            original.forGetter(Function.identity()),
+            DataComponentPatch.CODEC.optionalFieldOf(ItemInstances.FIELD_EVENTS, DataComponentPatch.EMPTY).forGetter(ItemStack::itematic$events)
+        ).apply(instance, ItemStackExtender::setEvents));
+    }
 
     @WrapOperation(
         method = {
@@ -234,6 +250,14 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
         }
 
         return item.value().components();
+    }
+
+    @Inject(
+        method = "<init>(Lnet/minecraft/core/Holder;ILnet/minecraft/core/component/PatchedDataComponentMap;)V",
+        at = @At("TAIL")
+    )
+    private void setEvents(Holder<Item> item, int count, PatchedDataComponentMap components, CallbackInfo info) {
+        this.itematic$setEvents(DataComponentPatch.EMPTY);
     }
 
     @ModifyExpressionValue(
@@ -374,7 +398,7 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
             .build();
         contextReference.set(context);
         original.call(mob, attacker);
-        this.itematic$invokeEvent(ItemEvent.HIT_ENTITY, context);
+        this.itematic$invokeEvent(ItemEvents.HIT_ENTITY, context);
         tryUpdateItemStack(attacker, usedHand, thisStack, stackExchanger);
     }
 
@@ -386,7 +410,7 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
         )
     )
     private void invokeUseWeaponItemEventAndUseActionContext(ItemStack instance, int amount, LivingEntity owner, EquipmentSlot slot, Operation<Void> original, @Local(name = "weapon") Weapon weapon, @Share("context") LocalRef<ActionContext> contextReference) {
-        this.itematic$invokeEvent(ItemEvent.USE_WEAPON, contextReference.get());
+        this.itematic$invokeEvent(ItemEvents.USE_WEAPON, contextReference.get());
         this.itematic$damage(weapon.itemDamagePerAttack(), contextReference.get());
     }
 
@@ -401,11 +425,15 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
         return original.call(player, target, hand);
     }
 
-    @ModifyReturnValue(
+    @ModifyExpressionValue(
         method = "copy",
-        at = @At("TAIL")
+        at = @At(
+            value = "NEW",
+            target = "(Lnet/minecraft/core/Holder;ILnet/minecraft/core/component/PatchedDataComponentMap;)Lnet/minecraft/world/item/ItemStack;"
+        )
     )
-    private ItemStack setFailedToLoad(ItemStack original) {
+    private ItemStack setExtraFields(ItemStack original) {
+        original.itematic$setEvents(this.itematic$events());
         if (this.failedKey != null) {
             original.itematic$setFailedKey(this.failedKey);
         }
@@ -761,7 +789,7 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
             return;
         }
 
-        this.itematic$invokeEvent(ItemEvent.DAMAGE_ITEM, ACTION_CONTEXT.get());
+        this.itematic$invokeEvent(ItemEvents.DAMAGE_ITEM, ACTION_CONTEXT.get());
     }
 
     @Inject(
@@ -776,7 +804,7 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
             return;
         }
 
-        this.itematic$invokeEvent(ItemEvent.BREAK_ITEM, ACTION_CONTEXT.get());
+        this.itematic$invokeEvent(ItemEvents.BREAK_ITEM, ACTION_CONTEXT.get());
     }
 
     @WrapOperation(
@@ -844,6 +872,19 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
     public boolean canBeEnchantedWith(Holder<Enchantment> enchantment, EnchantingContext context) {
         // Use the original implementation again
         return enchantment.value().canEnchant((ItemStack)(Object) this);
+    }
+
+    @Override
+    public DataComponentPatch itematic$events() {
+        return this.events.asPatch();
+    }
+
+    @Override
+    public void itematic$setEvents(DataComponentPatch events) {
+        DataComponentMap prototype = this.item != null && this.item.isBound()
+            ? this.item.value().itematic$events()
+            : DataComponentMap.EMPTY;
+        this.events = PatchedDataComponentMap.fromPatch(prototype, events);
     }
 
     @Override
@@ -929,28 +970,21 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
     }
 
     @Override
-    @SuppressWarnings("DataFlowIssue")
-    public boolean itematic$invokeEvent(ItemEvent event, ActionContext context) {
+    public @Nullable <T> T itematic$getEvent(DataComponentType<T> event) {
+        if (this.itematic$cannotBeInteractedWith()) {
+            return null;
+        }
+
+        return this.events.get(event);
+    }
+
+    @Override
+    public <T> boolean itematic$hasEventListener(DataComponentType<T> event) {
         if (this.itematic$cannotBeInteractedWith()) {
             return false;
         }
 
-        if (context.tryMarkEntry(this, event)) {
-            boolean result = this.item.value().itematic$invokeEvent(event, context);
-            context.unmarkEntry(this, event);
-            return result;
-        }
-
-        return false;
-    }
-
-    @Override
-    public boolean itematic$hasEventListener(ItemEvent event) {
-        if (this.item == null) {
-            return false;
-        }
-
-        return this.item.value().itematic$hasEventListener(event);
+        return this.events.has(event);
     }
 
     @Override
@@ -980,7 +1014,9 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
 
     @Unique
     private ItemStack transmuteCopyIgnoreEmpty(Holder<Item> item, int count) {
-        return new ItemStack(item, count, this.components.asPatch());
+        ItemStack stack = new ItemStack(item, count, this.components.asPatch());
+        stack.itematic$setEvents(this.itematic$events());
+        return stack;
     }
 
     @Unique
@@ -990,7 +1026,7 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
             entity.onEquippedItemBroken(stack, slot);
         }
 
-        this.itematic$invokeEvent(ItemEvent.BREAK_ITEM, context);
+        this.itematic$invokeEvent(ItemEvents.BREAK_ITEM, context);
     }
 
     @Unique
@@ -1007,8 +1043,19 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
         target.setItemInHand(hand, newStack);
     }
 
+    @Unique
+    private static ItemStack setEvents(ItemStack stack, DataComponentPatch events) {
+        stack.itematic$setEvents(events);
+        return stack;
+    }
+
     @Mixin(targets = "net/minecraft/world/item/ItemStack$1")
     public static class StreamCodecExtender {
+        @Shadow
+        @Final
+        StreamCodec<RegistryFriendlyByteBuf, DataComponentPatch> val$patchCodec;
+
+        // yoo hoo HERE
         @WrapMethod(
             method = "decode(Lnet/minecraft/network/RegistryFriendlyByteBuf;)Lnet/minecraft/world/item/ItemStack;"
         )
@@ -1019,7 +1066,19 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
 
             ResourceKey<Item> item = input.readResourceKey(Registries.ITEM);
             int count = input.readVarInt();
-            return ItemStacks.createFailed(item, count, DataComponentPatch.EMPTY);
+            return ItemStacks.createFailed(item, count, DataComponentPatch.EMPTY, DataComponentPatch.EMPTY);
+        }
+
+        @ModifyExpressionValue(
+            method = "decode(Lnet/minecraft/network/RegistryFriendlyByteBuf;)Lnet/minecraft/world/item/ItemStack;",
+            at = @At(
+                value = "NEW",
+                target = "(Lnet/minecraft/core/Holder;ILnet/minecraft/core/component/DataComponentPatch;)Lnet/minecraft/world/item/ItemStack;"
+            )
+        )
+        private ItemStack decodeExtraStreamCodecEntries(ItemStack original, RegistryFriendlyByteBuf input) {
+            original.itematic$setEvents(this.val$patchCodec.decode(input));
+            return original;
         }
 
         @WrapMethod(
@@ -1035,6 +1094,18 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
             output.writeBoolean(false);
             output.writeResourceKey(itemStack.itematic$key());
             output.writeVarInt(itemStack.count());
+        }
+
+        @Inject(
+            method = "encode(Lnet/minecraft/network/RegistryFriendlyByteBuf;Lnet/minecraft/world/item/ItemStack;)V",
+            at = @At(
+                value = "INVOKE",
+                target = "Lnet/minecraft/network/codec/StreamCodec;encode(Ljava/lang/Object;Ljava/lang/Object;)V",
+                shift = At.Shift.AFTER
+            )
+        )
+        private void encodeExtraStreamCodecEntries(RegistryFriendlyByteBuf output, ItemStack itemStack, CallbackInfo info) {
+            this.val$patchCodec.encode(output, itemStack.itematic$events());
         }
     }
 

@@ -2,20 +2,23 @@ package net.errorcraft.itematic.world.action.actions;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.errorcraft.itematic.core.registries.ItematicBuiltInRegistries;
 import net.errorcraft.itematic.world.action.Action;
 import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.action.event.EventEntry;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
-public record InvokeItemEventAction(ItemEvent event) implements Action<InvokeItemEventAction> {
+public record InvokeItemEventAction(DataComponentType<?> event) implements Action<InvokeItemEventAction> {
     public static final MapCodec<InvokeItemEventAction> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-        ItematicBuiltInRegistries.ITEM_EVENT.byNameCodec().fieldOf("event").forGetter(InvokeItemEventAction::event)
+        EventEntry.COMPONENT_CODEC.fieldOf("event").forGetter(InvokeItemEventAction::event)
     ).apply(instance, InvokeItemEventAction::new));
 
-    public static InvokeItemEventAction of(ItemEvent event) {
+    public static <T extends EventEntry> InvokeItemEventAction of(DataComponentType<T> event) {
+        DataComponentPatch.builder()
+            .build();
         return new InvokeItemEventAction(event);
     }
 
@@ -25,8 +28,9 @@ public record InvokeItemEventAction(ItemEvent event) implements Action<InvokeIte
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public boolean execute(ActionContext context) {
         return context.getOrDefault(LootContextParams.TOOL, ItemStack.EMPTY)
-            .itematic$invokeEvent(this.event, context);
+            .itematic$invokeEvent((DataComponentType<? extends EventEntry>) this.event, context);
     }
 }

@@ -10,11 +10,10 @@ import com.mojang.serialization.Codec;
 import net.errorcraft.itematic.access.world.item.ItemAccess;
 import net.errorcraft.itematic.core.component.ItematicDataComponents;
 import net.errorcraft.itematic.util.context.ItematicContextKeys;
-import net.errorcraft.itematic.world.action.ActionEventMap;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.ItemStackExchanger;
 import net.errorcraft.itematic.world.item.ItemDisplay;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.errorcraft.itematic.world.item.behavior.ItemBehaviorSet;
 import net.errorcraft.itematic.world.item.component.BlockBrusher;
 import net.errorcraft.itematic.world.item.component.BlockPlacerComponent;
@@ -107,7 +106,7 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     private DataComponentMap dataComponents;
 
     @Unique
-    private ActionEventMap<ItemEvent> events;
+    private DataComponentMap events;
 
     @WrapOperation(
         method = "<clinit>",
@@ -176,7 +175,7 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
                 .add(LootContextParams.TOOL, stack)
                 .add(ItematicContextKeys.HAND, hand)
                 .build();
-            if (stack.itematic$invokeEvent(ItemEvent.USE, context) && !result.consumesAction()) {
+            if (stack.itematic$invokeEvent(ItemEvents.USE, context) && !result.consumesAction()) {
                 result = InteractionResult.CONSUME;
             }
         }
@@ -347,14 +346,14 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
             .add(ItematicContextKeys.HAND, hand)
             .add(ItematicContextKeys.SIDE, context.getClickedFace())
             .build();
-        if (stack.itematic$invokeEvent(ItemEvent.BEFORE_USE_ON_BLOCK, actionContext) && this.cancelsOriginalCallOnSuccess(ItemEvent.BEFORE_USE_ON_BLOCK)) {
+        if (stack.itematic$invokeEvent(ItemEvents.BEFORE_USE_ON_BLOCK, actionContext)) {
             tryUpdateItemStack(user, hand, stack, stackExchanger);
             return InteractionResult.CONSUME.heldItemTransformedTo(stackExchanger.result());
         }
 
         stackExchangerReference.set(stackExchanger);
         InteractionResult result = original.call(context);
-        if (stack.itematic$invokeEvent(ItemEvent.USE_ON_BLOCK, actionContext) && !result.consumesAction()) {
+        if (stack.itematic$invokeEvent(ItemEvents.USE_ON_BLOCK, actionContext) && !result.consumesAction()) {
             result = InteractionResult.CONSUME;
         }
 
@@ -409,7 +408,7 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
             .build();
         contextReference.set(context);
         boolean result = original.call(itemStack, level, state, pos, owner);
-        itemStack.itematic$invokeEvent(ItemEvent.BROKE_BLOCK, context);
+        itemStack.itematic$invokeEvent(ItemEvents.BROKE_BLOCK, context);
         tryUpdateItemStack(owner, InteractionHand.MAIN_HAND, itemStack, stackExchanger);
         return result;
     }
@@ -422,7 +421,7 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
         )
     )
     private void invokeUseToolItemEventAndUseActionContext(ItemStack instance, int amount, LivingEntity owner, EquipmentSlot slot, Operation<Void> original, @Share("context") LocalRef<ActionContext> contextReference) {
-        instance.itematic$invokeEvent(ItemEvent.USE_TOOL, contextReference.get());
+        instance.itematic$invokeEvent(ItemEvents.USE_TOOL, contextReference.get());
         instance.itematic$damage(amount, contextReference.get());
     }
 
@@ -441,13 +440,13 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
             .add(LootContextParams.TOOL, itemStack)
             .add(ItematicContextKeys.HAND, type)
             .build();
-        if (itemStack.itematic$invokeEvent(ItemEvent.BEFORE_USE_ON_ENTITY, context) && this.cancelsOriginalCallOnSuccess(ItemEvent.BEFORE_USE_ON_ENTITY)) {
+        if (itemStack.itematic$invokeEvent(ItemEvents.BEFORE_USE_ON_ENTITY, context)) {
             tryUpdateItemStack(player, type, itemStack, stackExchanger);
             return InteractionResult.CONSUME.heldItemTransformedTo(stackExchanger.result());
         }
 
         InteractionResult result = original.call(itemStack, player, target, type);
-        if (itemStack.itematic$invokeEvent(ItemEvent.USE_ON_ENTITY, context) && !result.consumesAction()) {
+        if (itemStack.itematic$invokeEvent(ItemEvents.USE_ON_ENTITY, context) && !result.consumesAction()) {
             result = InteractionResult.CONSUME;
         }
 
@@ -524,7 +523,7 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
                 .add(LootContextParams.TOOL, itemStack)
                 .add(ItematicContextKeys.HAND, entity.getUsedItemHand())
                 .build();
-            itemStack.itematic$invokeEvent(ItemEvent.STOPPED_USING, context);
+            itemStack.itematic$invokeEvent(ItemEvents.STOPPED_USING, context);
         }
 
         tryUpdateItemStack(entity, InteractionHand.MAIN_HAND, itemStack, stackExchanger);
@@ -549,7 +548,7 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
                 .add(LootContextParams.TOOL, itemStack)
                 .add(ItematicContextKeys.HAND, entity.getUsedItemHand())
                 .build();
-            itemStack.itematic$invokeEvent(ItemEvent.FINISHED_USING, context);
+            itemStack.itematic$invokeEvent(ItemEvents.FINISHED_USING, context);
         }
 
         return stackExchanger.result();
@@ -734,33 +733,18 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     }
 
     @Override
-    public ActionEventMap<ItemEvent> itematic$events() {
+    public DataComponentMap itematic$events() {
         return this.events;
     }
 
     @Override
-    public void itematic$setEvents(ActionEventMap<ItemEvent> events) {
+    public void itematic$setEvents(DataComponentMap events) {
         this.events = events;
-    }
-
-    @Override
-    public boolean itematic$invokeEvent(ItemEvent event, ActionContext context) {
-        return this.events.invokeEvent(event, context);
-    }
-
-    @Override
-    public boolean itematic$hasEventListener(ItemEvent event) {
-        return this.events.hasListener(event);
     }
 
     @Override
     public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, EnchantingContext context) {
         return true;
-    }
-
-    @Unique
-    private boolean cancelsOriginalCallOnSuccess(ItemEvent event) {
-        return this.events.cancelsOriginalCallOnSuccess(event);
     }
 
     @Unique

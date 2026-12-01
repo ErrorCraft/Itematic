@@ -11,7 +11,7 @@ import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.sequence.handler.SequenceHandlerType;
 import net.errorcraft.itematic.world.entity.spawn.rule.EntitySpawnRule;
 import net.errorcraft.itematic.world.entity.spawn.rule.rules.Discard;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.errorcraft.itematic.world.item.behavior.ItemBehavior;
 import net.errorcraft.itematic.world.item.behavior.behaviors.StackableItemBehavior;
 import net.errorcraft.itematic.world.item.group.entry.ItemGroupEntry;
@@ -35,9 +35,9 @@ public class ItematicBuiltInRegistries {
         ItematicRegistries.ITEM_BEHAVIOR_TYPE,
         _ -> StackableItemBehavior.CODEC
     );
-    public static final Registry<ItemEvent> ITEM_EVENT = register(
+    public static final Registry<DataComponentType<?>> ITEM_EVENT = register(
         ItematicRegistries.ITEM_EVENT,
-        _ -> ItemEvent.USE
+        _ -> ItemEvents.USE
     );
     public static final Registry<ActionType<?>> ACTION_TYPE = register(
         ItematicRegistries.ACTION_TYPE,

@@ -11,7 +11,7 @@ import net.errorcraft.itematic.util.context.ItematicContextKeys;
 import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.sequence.handler.SequenceHandlerType;
 import net.errorcraft.itematic.world.entity.spawn.rule.EntitySpawnRuleTypes;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.errorcraft.itematic.world.item.behavior.ItemBehaviorTypes;
 import net.errorcraft.itematic.world.item.group.entry.ItemGroupEntryTypes;
 import net.errorcraft.itematic.world.item.holder.rule.ItemHolderRuleType;
@@ -33,7 +33,7 @@ public class Itematic implements ModInitializer {
     @Override
     public void onInitialize() {
         ItemBehaviorTypes.bootstrap(ItematicBuiltInRegistries.ITEM_BEHAVIOR_TYPE);
-        ItemEvent.init();
+        ItemEvents.init();
         ActionType.init();
         SequenceHandlerType.init();
         ItematicPredicates.bootstrap(BuiltInRegistries.LOOT_CONDITION_TYPE);

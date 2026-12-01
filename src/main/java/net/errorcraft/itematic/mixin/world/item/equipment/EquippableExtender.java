@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.errorcraft.itematic.world.action.context.ActionContext;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.errorcraft.itematic.world.item.equipment.EquipmentUtil;
 import net.minecraft.stats.Stat;
 import net.minecraft.stats.StatType;
@@ -45,7 +45,7 @@ public class EquippableExtender {
     private InteractionResult invokeEquipItemEventAndExchangeResultStack(InteractionResult original, ItemStack inHand) {
         ActionContext context = EquipmentUtil.ON_EQUIP_ACTION_CONTEXT.get();
         if (original.consumesAction()) {
-            inHand.itematic$invokeEvent(ItemEvent.EQUIP_ITEM, context);
+            inHand.itematic$invokeEvent(ItemEvents.EQUIP_ITEM, context);
         }
 
         return original.itematic$exchanged(context::exchangeStack);

@@ -8,7 +8,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.errorcraft.itematic.access.world.entity.LivingEntityAccess;
 import net.errorcraft.itematic.core.component.ItematicDataComponents;
 import net.errorcraft.itematic.world.action.context.ActionContext;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.errorcraft.itematic.world.item.equipment.Glider;
 import net.errorcraft.itematic.world.item.use.duration.UseDuration;
 import net.errorcraft.itematic.world.item.weapon.melee.WeaponAttackDamage;
@@ -96,7 +96,7 @@ public abstract class LivingEntityExtender extends Entity implements LivingEntit
     )
     @Nullable
     private <T> Object getDeathProtectionDataComponentCheckEventListener(ItemStack instance, DataComponentType<T> type, Operation<Object> original) {
-        if (instance.itematic$hasEventListener(ItemEvent.BEFORE_DEATH_HOLDER)) {
+        if (instance.itematic$hasEventListener(ItemEvents.BEFORE_DEATH_HOLDER)) {
             return DeathProtection.TOTEM_OF_UNDYING;
         }
 
@@ -132,7 +132,7 @@ public abstract class LivingEntityExtender extends Entity implements LivingEntit
             .add(LootContextParams.ORIGIN, entity.position())
             .add(LootContextParams.TOOL, itemStack)
             .build();
-        itemStack.itematic$invokeEvent(ItemEvent.BEFORE_DEATH_HOLDER, context);
+        itemStack.itematic$invokeEvent(ItemEvents.BEFORE_DEATH_HOLDER, context);
     }
 
     @Inject(
