@@ -36,6 +36,7 @@ public class ItematicDynamicRegistryProvider extends FabricDynamicRegistryProvid
         entries.add(contextFloatProviders.getOrThrow(ItematicContextFloatProviders.GLIDER_FIREWORK_ROCKET_TARGET_SPEED_FACTOR));
         HolderLookup.RegistryLookup<BlockTransformer> blockTransformers = registries.lookupOrThrow(Registries.BLOCK_TRANSFORMER);
         entries.add(blockTransformers.getOrThrow(ItematicBlockTransformers.FILL_END_PORTAL_FRAME));
+        entries.add(blockTransformers.getOrThrow(ItematicBlockTransformers.CHARGE_RESPAWN_ANCHOR));
     }
 
     @Override

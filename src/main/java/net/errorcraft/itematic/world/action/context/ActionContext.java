@@ -2,7 +2,6 @@ package net.errorcraft.itematic.world.action.context;
 
 import net.errorcraft.itematic.util.context.ItematicContextKeys;
 import net.errorcraft.itematic.world.item.ItemStacks;
-import net.errorcraft.itematic.world.item.placement.block.picker.BlockPicker;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -81,11 +80,16 @@ public class ActionContext {
         return mapper.apply(value);
     }
 
-    public <T> T getOrDefault(ContextKey<T> parameter, T defaultValue) {
-        return this.parameters.getOrDefault(parameter, defaultValue);
+    public <T, U extends T> T getOrDefault(ContextKey<? extends T> parameter, U defaultValue) {
+        T value = this.get(parameter);
+        if (value == null) {
+            return defaultValue;
+        }
+
+        return value;
     }
 
-    public <T, U extends T> U getOrDefault(ContextKey<T> parameter, Class<U> clazz, U defaultValue) {
+    public <T, U extends T> U getOrDefault(ContextKey<? extends T> parameter, Class<U> clazz, U defaultValue) {
         T value = this.get(parameter);
         if (clazz.isInstance(value)) {
             return clazz.cast(value);
@@ -94,7 +98,7 @@ public class ActionContext {
         return defaultValue;
     }
 
-    public <T, U> U getOrDefault(ContextKey<T> parameter, Function<T, U> mapper, U defaultValue) {
+    public <T, U> U getOrDefault(ContextKey<? extends T> parameter, Function<T, U> mapper, U defaultValue) {
         T value = this.get(parameter);
         if (value == null) {
             return defaultValue;
@@ -140,7 +144,7 @@ public class ActionContext {
     }
 
     @Nullable
-    public BlockPlaceContext blockPlaceContext(PositionTarget position, BlockPicker<?> block) {
+    public BlockPlaceContext blockPlaceContext(PositionTarget position) {
         Vec3 pos = this.get(position.contextParam());
         if (pos == null) {
             return null;

@@ -258,7 +258,7 @@ public class Items {
     private static final Codec<Item> UNVALIDATED_DIRECT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
         ItemDisplay.CODEC.fieldOf("display").forGetter(Item::itematic$display),
         ItemAttributeModifiers.CODEC.optionalFieldOf("attribute_modifiers", ItemAttributeModifiers.EMPTY).forGetter(Item::itematic$attributeModifiers),
-        SwingAnimation.CODEC.optionalFieldOf("interact_animation", SwingAnimation.DEFAULT).forGetter(Item::itematic$interactAnimation),
+        ItemInteractions.CODEC.optionalFieldOf("interactions", ItemInteractions.DEFAULT).forGetter(Item::itematic$interactions),
         ItemBehaviorSet.CODEC.optionalFieldOf("behavior", ItemBehaviorSet.EMPTY).forGetter(Item::itematic$behavior),
         ActionEventMap.codec(ItematicBuiltInRegistries.ITEM_EVENT).optionalFieldOf("events", ActionEventMap.empty()).forGetter(Item::itematic$events)
     ).apply(instance, Items::create));
@@ -277,11 +277,11 @@ public class Items {
         return ResourceKey.create(Registries.ITEM, id);
     }
 
-    public static Item create(ItemDisplay display, ItemAttributeModifiers attributeModifiers, SwingAnimation interactAnimation, ItemBehaviorSet behavior, ActionEventMap<ItemEvent> events) {
+    public static Item create(ItemDisplay display, ItemAttributeModifiers attributeModifiers, ItemInteractions interactions, ItemBehaviorSet behavior, ActionEventMap<ItemEvent> events) {
         Item item = new Item(new Item.Properties());
         item.itematic$setDisplay(display);
         item.itematic$setAttributeModifiers(attributeModifiers);
-        item.itematic$setInteractAnimation(interactAnimation);
+        item.itematic$setInteractions(interactions);
         item.itematic$setBehavior(behavior);
         item.itematic$setEvents(events);
         return item;
@@ -769,6 +769,15 @@ public class Items {
             this.registerBlock(BlockItemIds.OBSIDIAN);
             this.registerBlock(BlockItemIds.CRYING_OBSIDIAN);
             this.builderForBlock(BlockItemIds.GLOWSTONE)
+                .interactions(interactions -> interactions.moments(
+                    new ItemInteractions.Moments(
+                        ItemInteractions.Moment.BEFORE
+                    )
+                ))
+                .behavior(
+                    BlockTransformerItemBehavior.CODEC,
+                    BlockTransformerItemBehavior.of(this.blockTransformers.getOrThrow(ItematicBlockTransformers.CHARGE_RESPAWN_ANCHOR))
+                )
                 .behavior(
                     DispensableItemBehavior.CODEC,
                     DispensableItemBehavior.of(this.dispenseBehaviors.getOrThrow(DispenseBehaviors.CHARGE_RESPAWN_ANCHOR))

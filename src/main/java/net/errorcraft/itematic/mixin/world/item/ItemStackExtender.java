@@ -14,6 +14,7 @@ import com.mojang.serialization.DataResult;
 import net.errorcraft.itematic.access.world.item.ItemInstanceAccess;
 import net.errorcraft.itematic.access.world.item.ItemStackAccess;
 import net.errorcraft.itematic.core.component.ItematicDataComponents;
+import net.errorcraft.itematic.core.component.ComponentRunner;
 import net.errorcraft.itematic.util.ItematicUtil;
 import net.errorcraft.itematic.util.context.ItematicContextKeys;
 import net.errorcraft.itematic.world.action.context.ActionContext;
@@ -91,6 +92,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.function.BinaryOperator;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
@@ -323,6 +325,11 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
         if (this.itematic$cannotBeInteractedWith()) {
             return InteractionResult.PASS;
         }
+
+        // TODO: move this to ServerPlayerGameMode + MultiPlayerGameMode (+ GameTestHelper?)
+//        if (this.get(ItematicDataComponents.BLOCK_ITEM_INTERACTION_MOMENT) != ItemInteractions.Moment.AFTER) {
+//            return InteractionResult.PASS;
+//        }
 
         return original.call(context);
     }
@@ -976,6 +983,20 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
         }
 
         return 0.0f;
+    }
+
+    @Override
+    public ComponentRunner<InteractionResult> itematic$runInteractionComponents() {
+        return this.runComponents(
+            InteractionResult.PASS,
+            result -> !this.isEmpty() && result != InteractionResult.FAIL,
+            InteractionResult::itematic$merge
+        );
+    }
+
+    @Unique
+    private <T> ComponentRunner<T> runComponents(T initialValue, Predicate<T> applyCondition, BinaryOperator<T> merger) {
+        return new ComponentRunner<>(this, initialValue, applyCondition, merger);
     }
 
     @Unique

@@ -3,6 +3,7 @@
     "minecraft:block": {
       "block": "minecraft:glowstone"
     },
+    "minecraft:block_transformer": "minecraft:charge_respawn_anchor",
     "minecraft:dispensable": {
       "behavior": "minecraft:charge_respawn_anchor"
     },
@@ -11,5 +12,10 @@
   "display": {
     "model": "minecraft:glowstone",
     "translation_key": "block.minecraft.glowstone"
+  },
+  "interactions": {
+    "moments": {
+      "block": "before"
+    }
   }
 }

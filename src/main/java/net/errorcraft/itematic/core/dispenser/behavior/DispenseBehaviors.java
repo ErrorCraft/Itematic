@@ -5,7 +5,6 @@ import net.errorcraft.itematic.references.SoundEventIds;
 import net.errorcraft.itematic.world.action.ActionEntry;
 import net.errorcraft.itematic.world.action.Actions;
 import net.errorcraft.itematic.world.action.actions.BrushArmadilloAtPositionAction;
-import net.errorcraft.itematic.world.action.actions.ChargeRespawnAnchorAction;
 import net.errorcraft.itematic.world.action.actions.DamageItemAction;
 import net.errorcraft.itematic.world.action.actions.DecrementItemAction;
 import net.errorcraft.itematic.world.action.actions.EquipEntityAtPositionAction;
@@ -20,6 +19,7 @@ import net.errorcraft.itematic.world.action.actions.ShootProjectileFromItemActio
 import net.errorcraft.itematic.world.action.actions.SpawnEntityAction;
 import net.errorcraft.itematic.world.action.actions.SpawnEntityFromItemAction;
 import net.errorcraft.itematic.world.action.actions.TakeHoneyAction;
+import net.errorcraft.itematic.world.action.actions.TransformBlockStateFromItemAction;
 import net.errorcraft.itematic.world.action.actions.UseBucketAction;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.errorcraft.itematic.world.action.sequence.handler.handlers.FirstToPassRequirementsSequenceHandler;
@@ -46,6 +46,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.LootContext;
 
 public class DispenseBehaviors {
     public static final ResourceKey<DispenseBehavior> BRUSH = createKey("brush");
@@ -109,7 +110,7 @@ public class DispenseBehaviors {
                                 )
                         ),
                         PassingSequenceHandler.builder()
-                            .add(ChargeRespawnAnchorAction.of(PositionTarget.INTERACTED))
+                            .add(TransformBlockStateFromItemAction.of(PositionTarget.INTERACTED, LootContext.ItemStackTarget.TOOL))
                             .add(DecrementItemAction.of(1))
                     )
                 )

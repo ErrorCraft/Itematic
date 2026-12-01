@@ -15,6 +15,7 @@ import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.ItemStackExchanger;
 import net.errorcraft.itematic.world.item.ItemDisplay;
 import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemInteractions;
 import net.errorcraft.itematic.world.item.behavior.ItemBehaviorSet;
 import net.errorcraft.itematic.world.item.component.BlockBrusher;
 import net.errorcraft.itematic.world.item.component.BlockPlacerComponent;
@@ -69,7 +70,6 @@ import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.DebugStickState;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.KineticWeapon;
-import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -98,7 +98,7 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     private ItemAttributeModifiers attributeModifiers;
 
     @Unique
-    private SwingAnimation interactAnimation;
+    private ItemInteractions interactions;
 
     @Unique
     private ItemBehaviorSet behavior;
@@ -366,32 +366,73 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
         return result;
     }
 
+//    @WrapMethod(
+//        method = "useOn"
+//    )
+//    private InteractionResult useDataComponents(UseOnContext context, Operation<InteractionResult> original, @Share("stackExchanger") LocalRef<ItemStackExchanger> stackExchangerReference) {
+//        InteractionResult result = InteractionResult.PASS;
+//        ItemStack stack = context.getItemInHand();
+//        UseDuration useDuration = stack.get(ItematicDataComponents.USE_DURATION);
+//        if (useDuration != null && useDuration.canUse(stack, UseDuration.Pass.BLOCK) && context.getPlayer() != null) {
+//            result = result.itematic$merge(
+//                useDuration.tryStartUsing(context.getLevel(), stack, context.getPlayer(), context.getHand())
+//            );
+//        }
+//
+//        BlockPlacerComponent blockPlacer = stack.get(ItematicDataComponents.BLOCK_PLACER);
+//        if (blockPlacer != null && blockPlacer.canUse(BlockPlacerComponent.Pass.BLOCK)) {
+//            result = result.itematic$merge(
+//                blockPlacer.useOn(context, stackExchangerReference.get())
+//            );
+//        }
+//
+//        EntityPlacerComponent entityPlacer = stack.get(ItematicDataComponents.ENTITY_PLACER);
+//        if (entityPlacer != null && entityPlacer.canUse(EntityPlacerComponent.Pass.BLOCK)) {
+//            result = result.itematic$merge(
+//                entityPlacer.useOn(context, stackExchangerReference.get())
+//            );
+//        }
+//
+//        DebugStickState debugStickState = stack.get(DataComponents.DEBUG_STICK_STATE);
+//        if (debugStickState != null) {
+//            result = result.itematic$merge(
+//                debugStickState.itematic$cycleSelectedPropertyValue(context)
+//            );
+//        }
+//
+////        return original.call(context);
+//        return result;
+//    }
+
     @WrapMethod(
         method = "useOn"
     )
     private InteractionResult useDataComponents(UseOnContext context, Operation<InteractionResult> original, @Share("stackExchanger") LocalRef<ItemStackExchanger> stackExchangerReference) {
-        ItemStack stack = context.getItemInHand();
-        UseDuration useDuration = stack.get(ItematicDataComponents.USE_DURATION);
-        if (useDuration != null && useDuration.canUse(stack, UseDuration.Pass.BLOCK) && context.getPlayer() != null) {
-            return useDuration.tryStartUsing(context.getLevel(), stack, context.getPlayer(), context.getHand());
-        }
-
-        BlockPlacerComponent blockPlacer = stack.get(ItematicDataComponents.BLOCK_PLACER);
-        if (blockPlacer != null && blockPlacer.canUse(BlockPlacerComponent.Pass.BLOCK)) {
-            return blockPlacer.useOn(context, stackExchangerReference.get());
-        }
-
-        EntityPlacerComponent entityPlacer = stack.get(ItematicDataComponents.ENTITY_PLACER);
-        if (entityPlacer != null && entityPlacer.canUse(EntityPlacerComponent.Pass.BLOCK)) {
-            return entityPlacer.useOn(context, stackExchangerReference.get());
-        }
-
-        DebugStickState debugStickState = stack.get(DataComponents.DEBUG_STICK_STATE);
-        if (debugStickState != null) {
-            return debugStickState.itematic$cycleSelectedPropertyValue(context);
-        }
-
-        return original.call(context);
+        return context.getItemInHand().itematic$runInteractionComponents()
+            .run(
+                ItematicDataComponents.USE_DURATION,
+                useDuration -> useDuration.tryStartUsing(context)
+            )
+            .run(
+                ItematicDataComponents.BLOCK_PLACER,
+                blockPlacer -> blockPlacer.useOn(context, stackExchangerReference.get()),
+                InteractionResult::consumesAction
+            )
+            .run(
+                ItematicDataComponents.ENTITY_PLACER,
+                blockPlacer -> blockPlacer.useOn(context, stackExchangerReference.get()),
+                InteractionResult::consumesAction
+            )
+            .run(
+                DataComponents.DEBUG_STICK_STATE,
+                debugStickState -> debugStickState.itematic$cycleSelectedPropertyValue(context)
+            )
+            .run(
+                DataComponents.BLOCK_TRANSFORMER,
+                blockTransformer -> blockTransformer.value().transformBlock(context),
+                InteractionResult::consumesAction
+            )
+            .result();
     }
 
     @WrapMethod(
@@ -708,13 +749,13 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     }
 
     @Override
-    public SwingAnimation itematic$interactAnimation() {
-        return this.interactAnimation;
+    public ItemInteractions itematic$interactions() {
+        return this.interactions;
     }
 
     @Override
-    public void itematic$setInteractAnimation(SwingAnimation interactAnimation) {
-        this.interactAnimation = interactAnimation;
+    public void itematic$setInteractions(ItemInteractions interactions) {
+        this.interactions = interactions;
     }
 
     @Override
@@ -781,8 +822,8 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     private DataComponentMap createDefaultDataComponents() {
         DataComponentMap.Builder builder = DataComponentMap.builder()
             .addAll(DataComponents.COMMON_ITEM_COMPONENTS);
-        builder.set(DataComponents.INTERACT_ANIMATION, this.interactAnimation);
         this.display.addComponents(builder);
+        this.interactions.addComponents(builder);
         this.behavior.addComponents(builder);
         if (!this.attributeModifiers.modifiers().isEmpty()) {
             builder.set(DataComponents.ATTRIBUTE_MODIFIERS, this.attributeModifiers);

@@ -73,7 +73,8 @@ public record BlockPlacerComponent(BlockPicker<?> block, boolean operatorOnly, S
             return InteractionResult.SUCCESS;
         }
 
-        return InteractionResult.FAIL;
+        // TODO this was changed!
+        return InteractionResult.PASS;
     }
 
     public void addComponents(DataComponentMap.Builder builder) {

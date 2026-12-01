@@ -4,9 +4,9 @@ import net.errorcraft.itematic.world.action.ActionEventMap;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.item.ItemDisplay;
 import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemInteractions;
 import net.errorcraft.itematic.world.item.behavior.ItemBehaviorSet;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.component.SwingAnimation;
 
 public interface ItemAccess {
     default ItemDisplay itematic$display() {
@@ -17,10 +17,10 @@ public interface ItemAccess {
         throw new AssertionError("Implemented via mixin");
     }
     default void itematic$setAttributeModifiers(ItemAttributeModifiers attributeModifiers) {}
-    default SwingAnimation itematic$interactAnimation() {
+    default ItemInteractions itematic$interactions() {
         throw new AssertionError("Implemented via mixin");
     }
-    default void itematic$setInteractAnimation(SwingAnimation interactAnimation) {}
+    default void itematic$setInteractions(ItemInteractions interactions) {}
     default ItemBehaviorSet itematic$behavior() {
         throw new AssertionError("Implemented via mixin");
     }

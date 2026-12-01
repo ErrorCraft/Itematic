@@ -3,6 +3,7 @@ package net.errorcraft.itematic.core.component;
 import net.errorcraft.itematic.core.dispenser.behavior.DispenseBehavior;
 import net.errorcraft.itematic.network.codec.ItematicStreamCodecs;
 import net.errorcraft.itematic.util.ItematicCodecs;
+import net.errorcraft.itematic.world.item.ItemInteractions;
 import net.errorcraft.itematic.world.item.Items;
 import net.errorcraft.itematic.world.item.behavior.behaviors.ItemHolderItemBehavior;
 import net.errorcraft.itematic.world.item.component.BlockBrusher;
@@ -302,6 +303,11 @@ public class ItematicDataComponents {
         "preserve_damaged_item",
         builder -> builder.persistent(Unit.CODEC)
             .networkSynchronized(Unit.STREAM_CODEC)
+    );
+    public static final DataComponentType<ItemInteractions.Moment> BLOCK_ITEM_INTERACTION_MOMENT = register(
+        "block_item_interaction_moment",
+        builder -> builder.persistent(ItemInteractions.Moment.CODEC)
+            .networkSynchronized(ItemInteractions.Moment.STREAM_CODEC)
     );
 
     private ItematicDataComponents() {}

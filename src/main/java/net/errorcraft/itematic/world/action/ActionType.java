@@ -6,7 +6,6 @@ import net.errorcraft.itematic.world.action.actions.AddStatusEffectsAction;
 import net.errorcraft.itematic.world.action.actions.ApplySuspiciousStewEffectsFromItemAction;
 import net.errorcraft.itematic.world.action.actions.AttachLeashedEntitiesOnBlockAction;
 import net.errorcraft.itematic.world.action.actions.BrushArmadilloAtPositionAction;
-import net.errorcraft.itematic.world.action.actions.ChargeRespawnAnchorAction;
 import net.errorcraft.itematic.world.action.actions.ClearStatusEffectsAction;
 import net.errorcraft.itematic.world.action.actions.DamageItemAction;
 import net.errorcraft.itematic.world.action.actions.DecrementItemAction;
@@ -41,6 +40,7 @@ import net.errorcraft.itematic.world.action.actions.SwingHandAction;
 import net.errorcraft.itematic.world.action.actions.TakeHoneyAction;
 import net.errorcraft.itematic.world.action.actions.TeleportAction;
 import net.errorcraft.itematic.world.action.actions.TransformBlockStateAction;
+import net.errorcraft.itematic.world.action.actions.TransformBlockStateFromItemAction;
 import net.errorcraft.itematic.world.action.actions.TwirlPlayerAction;
 import net.errorcraft.itematic.world.action.actions.UseBucketAction;
 import net.minecraft.core.Registry;
@@ -73,6 +73,10 @@ public record ActionType<T extends Action<T>>(MapCodec<T> codec) {
     public static final ActionType<TransformBlockStateAction> TRANSFORM_BLOCK_STATE = register(
         "transform_block_state",
         new ActionType<>(TransformBlockStateAction.CODEC)
+    );
+    public static final ActionType<TransformBlockStateFromItemAction> TRANSFORM_BLOCK_STATE_FROM_ITEM = register(
+        "transform_block_state_from_item",
+        new ActionType<>(TransformBlockStateFromItemAction.CODEC)
     );
     public static final ActionType<SequenceAction> SEQUENCE = register(
         "sequence",
@@ -145,10 +149,6 @@ public record ActionType<T extends Action<T>>(MapCodec<T> codec) {
     public static final ActionType<BrushArmadilloAtPositionAction> BRUSH_ARMADILLO_AT_POSITION = register(
         "brush_armadillo_at_position",
         new ActionType<>(BrushArmadilloAtPositionAction.CODEC)
-    );
-    public static final ActionType<ChargeRespawnAnchorAction> CHARGE_RESPAWN_ANCHOR = register(
-        "charge_respawn_anchor",
-        new ActionType<>(ChargeRespawnAnchorAction.CODEC)
     );
     public static final ActionType<EquipEntityAtPositionAction> EQUIP_ENTITY_AT_POSITION = register(
         "equip_entity_at_position",

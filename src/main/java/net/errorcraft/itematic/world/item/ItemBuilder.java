@@ -10,7 +10,6 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.component.SwingAnimation;
 
 import java.util.function.BiConsumer;
 import java.util.function.UnaryOperator;
@@ -20,6 +19,7 @@ public class ItemBuilder {
     private final BiConsumer<ResourceKey<Item>, Item> bootstrapper;
     private final ItemDisplay.Builder display = ItemDisplay.builder();
     private final ItemAttributeModifiers.Builder attributeModifiers = ItemAttributeModifiers.builder();
+    private final ItemInteractions.Builder interactions = ItemInteractions.builder();
     private final ItemBehaviorSet.Builder behavior = ItemBehaviorSet.builder();
     private final ActionEventMap.Builder<ItemEvent> events = ItemEvent.mapBuilder();
 
@@ -38,7 +38,7 @@ public class ItemBuilder {
             Items.create(
                 this.display.build(this.item),
                 this.attributeModifiers.build(),
-                SwingAnimation.DEFAULT,
+                this.interactions.build(),
                 this.behavior.build(),
                 this.events.build()
             )
@@ -52,6 +52,11 @@ public class ItemBuilder {
 
     public ItemBuilder attributeModifiers(UnaryOperator<ItemAttributeModifiers.Builder> attributeModifiers) {
         attributeModifiers.apply(this.attributeModifiers);
+        return this;
+    }
+
+    public ItemBuilder interactions(UnaryOperator<ItemInteractions.Builder> interactions) {
+        interactions.apply(this.interactions);
         return this;
     }
 

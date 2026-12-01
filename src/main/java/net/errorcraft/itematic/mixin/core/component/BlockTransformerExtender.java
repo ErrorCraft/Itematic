@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -84,6 +85,17 @@ public class BlockTransformerExtender {
             .add(LootContextParams.TOOL, itemInHand)
             .build();
         itemInHandCopy.get().itematic$invokeEvent(ItemEvent.TRANSFORMED_BLOCK, actionContext);
+    }
+
+    @ModifyExpressionValue(
+        method = "playerHasBlockingItemUseIntent",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/InteractionHand;equals(Ljava/lang/Object;)Z"
+        )
+    )
+    private static boolean checkNull(boolean original, @Local(name = "player") @Nullable Player player) {
+        return original && player != null;
     }
 
     @Mixin(BlockTransformer.BlockTransformData.class)

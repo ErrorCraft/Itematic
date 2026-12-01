@@ -51,6 +51,7 @@ public class SoundEventIds {
     public static final ResourceKey<SoundEvent> MACE_SMASH_GROUND = of("item.mace.smash_ground");
     public static final ResourceKey<SoundEvent> MACE_SMASH_GROUND_HEAVY = of("item.mace.smash_ground_heavy");
     public static final ResourceKey<SoundEvent> OMINOUS_BOTTLE_DISPOSE = of("item.ominous_bottle.dispose");
+    public static final ResourceKey<SoundEvent> RESPAWN_ANCHOR_CHARGE = of("block.respawn_anchor.charge");
     public static final ResourceKey<SoundEvent> SADDLE_UNEQUIP = of("item.saddle.unequip");
     public static final ResourceKey<SoundEvent> SHIELD_BLOCK = of("item.shield.block");
     public static final ResourceKey<SoundEvent> SHIELD_BREAK = of("item.shield.break");

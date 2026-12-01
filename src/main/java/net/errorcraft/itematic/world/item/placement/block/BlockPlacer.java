@@ -58,7 +58,7 @@ public class BlockPlacer {
 
     @Nullable
     public static BlockPlacer of(ActionContext context, PositionTarget position, BlockPicker<?> block, boolean operatorOnly, @Nullable Holder<SoundEvent> placeSound) {
-        BlockPlaceContext placeContext = context.blockPlaceContext(position, block);
+        BlockPlaceContext placeContext = context.blockPlaceContext(position);
         if (placeContext == null) {
             return null;
         }

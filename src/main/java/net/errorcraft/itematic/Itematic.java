@@ -28,6 +28,12 @@ import net.errorcraft.itematic.world.level.storage.loot.providers.number.floats.
 import net.errorcraft.itematic.world.level.storage.loot.providers.number.ints.ItematicContextIntProviderTypes;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.InteractionResult;
+
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 
 public class Itematic implements ModInitializer {
     @Override
@@ -57,5 +63,54 @@ public class Itematic implements ModInitializer {
         ItematicContextFloatProviderTypes.bootstrap(BuiltInRegistries.CONTEXT_FLOAT_PROVIDER_TYPE);
         ItematicEntityDataSerializers.bootstrap();
         ItemGroupEntryTypes.bootstrap(ItematicBuiltInRegistries.ITEM_GROUP_ENTRY_TYPE);
+
+        // TODO: remove lol
+//        Map<InteractionResult, String> results = new LinkedHashMap<>();
+//        results.put(InteractionResult.FAIL, "FAIL");
+//        results.put(InteractionResult.PASS, "PASS");
+//        results.put(InteractionResult.TRY_WITH_EMPTY_HAND, "EMPT");
+//        results.put(InteractionResult.SUCCESS, "SUCC");
+//
+//        System.out.println("====== Result Merges ======");
+//        System.out.println("# Equivalents");
+//        for (Map.Entry<InteractionResult, String> entry : results.entrySet()) {
+//            InteractionResult merged = entry.getKey().itematic$merge(entry.getKey());
+//            write(entry.getValue(), entry.getValue(), results.get(merged));
+//        }
+//        System.out.println();
+//        System.out.println("# Non-equivalents");
+//        Set<Comparison> comparisons = new HashSet<>();
+//        for (Map.Entry<InteractionResult, String> first : results.entrySet()) {
+//            for (Map.Entry<InteractionResult, String> second : results.entrySet()) {
+//                yeah(comparisons, first, second, results);
+//                yeah(comparisons, second, first, results);
+//            }
+//
+//            System.out.println();
+//        }
+//        System.out.println("======");
     }
+
+//    private static void yeah(Set<Comparison> comparisons, Map.Entry<InteractionResult, String> first, Map.Entry<InteractionResult, String> second, Map<InteractionResult, String> results) {
+//        if (first.getKey() == second.getKey()) {
+//            return;
+//        }
+//
+//        Comparison comparison = new Comparison(first.getKey(), second.getKey());
+//        if (comparisons.contains(comparison)) {
+//            return;
+//        }
+//
+//        comparisons.add(comparison);
+//
+//        InteractionResult merged = first.getKey().itematic$merge(second.getKey());
+//        write(first.getValue(), second.getValue(), results.get(merged));
+//    }
+//
+//    record Comparison(InteractionResult left, InteractionResult right) {
+//    }
+//
+//    private static void write(String left, String right, String result) {
+//        System.out.println(left + " + " + right + " = " + result);
+//    }
 }
