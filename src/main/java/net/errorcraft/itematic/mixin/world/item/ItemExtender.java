@@ -1,27 +1,31 @@
 package net.errorcraft.itematic.mixin.world.item;
 
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.mojang.serialization.Codec;
 import net.errorcraft.itematic.access.world.item.ItemAccess;
 import net.errorcraft.itematic.core.component.ItematicDataComponents;
 import net.errorcraft.itematic.util.context.ItematicContextKeys;
-import net.errorcraft.itematic.world.ItemResult;
 import net.errorcraft.itematic.world.action.ActionEventMap;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.ItemStackExchanger;
 import net.errorcraft.itematic.world.item.ItemDisplay;
 import net.errorcraft.itematic.world.item.ItemEvent;
-import net.errorcraft.itematic.world.item.Items;
-import net.errorcraft.itematic.world.item.behavior.ItemBehavior;
 import net.errorcraft.itematic.world.item.behavior.ItemBehaviorSet;
-import net.errorcraft.itematic.world.item.behavior.ItemBehaviorType;
-import net.errorcraft.itematic.world.item.behavior.behaviors.BlockItemBehavior;
-import net.errorcraft.itematic.world.item.behavior.behaviors.DebugStickItemBehavior;
+import net.errorcraft.itematic.world.item.component.BlockBrusher;
+import net.errorcraft.itematic.world.item.component.BlockPlacerComponent;
+import net.errorcraft.itematic.world.item.component.BookContent;
+import net.errorcraft.itematic.world.item.component.EntityPlacerComponent;
 import net.errorcraft.itematic.world.item.component.InventoryTickListener;
+import net.errorcraft.itematic.world.item.component.RecipesComponent;
+import net.errorcraft.itematic.world.item.component.Throwable;
+import net.errorcraft.itematic.world.item.equipment.EquippableUtil;
+import net.errorcraft.itematic.world.item.holder.rule.ItemHolderRules;
 import net.errorcraft.itematic.world.item.use.duration.UseDuration;
+import net.errorcraft.itematic.world.item.weapon.shooter.method.ShooterMethod;
 import net.fabricmc.fabric.api.item.v1.EnchantingContext;
 import net.fabricmc.fabric.api.item.v1.FabricItem;
 import net.minecraft.core.BlockPos;
@@ -37,29 +41,30 @@ import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.StringUtil;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
-import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.component.BundleContents;
+import net.minecraft.world.item.component.DebugStickState;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.component.Tool;
-import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -72,7 +77,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Optional;
-import java.util.function.Consumer;
 
 @Mixin(Item.class)
 public abstract class ItemExtender implements ItemAccess, FabricItem {
@@ -145,28 +149,14 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     }
 
     @WrapMethod(
-        method = "getDefaultMaxStackSize"
+        method = "use",
+        order = 1001
     )
-    private int alsoCheckStackableItemBehavior(Operation<Integer> original) {
-        if (!this.itematic$hasBehavior(ItemBehaviorType.STACKABLE)) {
-            return Items.UNSTACKABLE_MAX_STACK_SIZE;
-        }
-
-        return original.call();
-    }
-
-    @WrapMethod(
-        method = "use"
-    )
-    public InteractionResult useItemBehavior(Level level, Player player, InteractionHand hand, Operation<InteractionResult> original) {
+    public InteractionResult invokeItemEvents(Level level, Player player, InteractionHand hand, Operation<InteractionResult> original, @Share("stackExchanger") LocalRef<ItemStackExchanger> stackExchangerReference) {
         ItemStack stack = player.getItemInHand(hand);
         ItemStackExchanger stackExchanger = ItemStackExchanger.forEntity(player, stack);
-        ItemResult result = ItemResult.PASS;
-        for (ItemBehavior<?> behavior : this.behavior) {
-            ItemResult newResult = behavior.use(level, player, hand, stack, stackExchanger);
-            result = result.max(newResult);
-        }
-
+        stackExchangerReference.set(stackExchanger);
+        InteractionResult result = original.call(level, player, hand);
         if (level instanceof ServerLevel serverLevel) {
             ActionContext context = ActionContext.builder(serverLevel)
                 .stackExchanger(stackExchanger)
@@ -175,33 +165,104 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
                 .add(LootContextParams.TOOL, stack)
                 .add(ItematicContextKeys.HAND, hand)
                 .build();
-            if (stack.itematic$invokeEvent(ItemEvent.USE, context)) {
-                result = result.max(ItemResult.CONSUME);
+            if (stack.itematic$invokeEvent(ItemEvent.USE, context) && !result.consumesAction()) {
+                result = InteractionResult.CONSUME;
             }
         }
 
-        InteractionResult trueResult = result.toActionResult();
-        if (trueResult instanceof InteractionResult.Success success) {
+        if (result instanceof InteractionResult.Success success) {
             return success.heldItemTransformedTo(stackExchanger.result());
         }
 
-        return trueResult;
+        return result;
     }
 
     @WrapMethod(
-        method = "useOn"
+        method = "use"
     )
-    public InteractionResult useItemBehavior(UseOnContext context, Operation<InteractionResult> original) {
-        Level level = context.getLevel();
-        if (level.isClientSide()) {
-            return InteractionResult.PASS;
-        }
+    private InteractionResult useDataComponents(Level level, Player player, InteractionHand hand, Operation<InteractionResult> original, @Share("stackExchanger") LocalRef<ItemStackExchanger> stackExchangerReference) {
+        ItemStack stack = player.getItemInHand(hand);
+        return stack.itematic$runInteractionComponents()
+            .runFinishing(
+                ItematicDataComponents.SHOOTER_METHOD,
+                shooterMethod -> shooterMethod.tryShoot(stack, level, player, hand),
+                _ -> InteractionResult.CONSUME
+            )
+            .runPassing(
+                DataComponents.RECIPES,
+                _ -> RecipesComponent.grantRecipes(level, player, hand)
+            )
+            .runPassing(
+                DataComponents.EQUIPPABLE,
+                Equippable::swappable,
+                equippable -> ScopedValue
+                    .where(EquippableUtil.ON_EQUIP_HAND, hand)
+                    .where(EquippableUtil.ON_EQUIP_ITEM_STACK_EXCHANGER, stackExchangerReference.get())
+                    .call(() -> equippable.swapWithEquipmentSlot(stack, player))
+            )
+            .runPassing(
+                ItematicDataComponents.THROWABLE,
+                throwable -> throwable.tryUseInstantly(level, player, stack, stackExchangerReference.get())
+                    ? InteractionResult.SUCCESS
+                    : InteractionResult.PASS
+            )
+            .runPassing(
+                ItematicDataComponents.GLIDER_FUEL,
+                gliderFuel -> gliderFuel.canBoost(player),
+                gliderFuel -> gliderFuel.boost(player, level, stack)
+            )
+            .runFinishing(
+                ItematicDataComponents.ENTITY_CONTROLLER,
+                entityController -> entityController.canControlVehicle(player, level),
+                entityController -> entityController.controlVehicle(level, player, hand, stack)
+            )
+            .runFinishing(
+                ItematicDataComponents.CASTABLE,
+                castable -> {
+                    castable.use(level, player, stack, stackExchangerReference.get());
+                    return InteractionResult.SUCCESS;
+                }
+            )
+            .runFinishing(
+                ItematicDataComponents.USE_DURATION,
+                useDuration -> useDuration.canUse(stack, UseDuration.Pass.NORMAL),
+                useDuration -> useDuration.tryStartUsing(level, stack, player, hand)
+            )
+            .runFinishing(
+                ItematicDataComponents.BLOCK_PLACER,
+                blockPlacer -> blockPlacer.canUse(BlockPlacerComponent.Pass.FLUID),
+                blockPlacer -> blockPlacer.use(level, player, hand, stack, stackExchangerReference.get())
+            )
+            .runFinishing(
+                ItematicDataComponents.ENTITY_PLACER,
+                entityPlacer -> entityPlacer.canUse(EntityPlacerComponent.Pass.FLUID),
+                entityPlacer -> entityPlacer.use(level, player, hand, stack, stackExchangerReference.get())
+            )
+            .runFinishing(
+                ItematicDataComponents.BUCKET,
+                bucket -> bucket.use(level, player, hand, stack, stackExchangerReference.get())
+            )
+            .runFinishing(
+                DataComponents.WRITABLE_BOOK_CONTENT,
+                _ -> BookContent.open(player, stack, hand)
+            )
+            .runFinishing(
+                DataComponents.WRITTEN_BOOK_CONTENT,
+                _ -> BookContent.open(player, stack, hand)
+            )
+            .result();
+    }
 
+    @WrapMethod(
+        method = "useOn",
+        order = 1001
+    )
+    public InteractionResult invokeItemEvents(UseOnContext context, Operation<InteractionResult> original, @Share("stackExchanger") LocalRef<ItemStackExchanger> stackExchangerReference) {
         ItemStackExchanger stackExchanger = context.itematic$stackExchanger();
         LivingEntity user = context.getPlayer();
         ItemStack stack = context.getItemInHand();
         InteractionHand hand = context.getHand();
-        ActionContext actionContext = ActionContext.builder(level)
+        ActionContext actionContext = ActionContext.builder(context.getLevel())
             .stackExchanger(stackExchanger)
             .addOptional(LootContextParams.THIS_ENTITY, user)
             .addOptional(LootContextParams.ORIGIN, user, Entity::position)
@@ -215,29 +276,90 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
             return InteractionResult.CONSUME.heldItemTransformedTo(stackExchanger.result());
         }
 
-        ItemResult result = ItemResult.PASS;
-        for (ItemBehavior<?> behavior : this.behavior) {
-            ItemResult newResult = behavior.useOnBlock(context, stackExchanger);
-            result = result.max(newResult);
-        }
-
-        if (stack.itematic$invokeEvent(ItemEvent.USE_ON_BLOCK, actionContext)) {
-            result = result.max(ItemResult.CONSUME);
+        stackExchangerReference.set(stackExchanger);
+        InteractionResult result = original.call(context);
+        if (stack.itematic$invokeEvent(ItemEvent.USE_ON_BLOCK, actionContext) && !result.consumesAction()) {
+            result = InteractionResult.CONSUME;
         }
 
         tryUpdateItemStack(user, hand, stack, stackExchanger);
-        InteractionResult trueResult = result.toActionResult();
-        if (trueResult instanceof InteractionResult.Success success) {
-            trueResult = success.heldItemTransformedTo(stackExchanger.result());
+        if (result instanceof InteractionResult.Success success) {
+            return success.heldItemTransformedTo(stackExchanger.result());
         }
 
-        return trueResult;
+        return result;
     }
 
     @WrapMethod(
-        method = "interactLivingEntity"
+        method = "useOn"
     )
-    public InteractionResult useItemBehavior(ItemStack itemStack, Player player, LivingEntity target, InteractionHand type, Operation<InteractionResult> original) {
+    private InteractionResult useDataComponents(UseOnContext context, Operation<InteractionResult> original, @Share("stackExchanger") LocalRef<ItemStackExchanger> stackExchangerReference) {
+        ItemStack stack = context.getItemInHand();
+        return stack.itematic$runInteractionComponents()
+            .runFinishing(
+                ItematicDataComponents.USE_DURATION,
+                useDuration -> useDuration.canUse(stack, UseDuration.Pass.BLOCK) && context.getPlayer() != null,
+                useDuration -> useDuration.tryStartUsing(context)
+            )
+            .run(
+                DataComponents.BLOCK_TRANSFORMER,
+                blockTransformer -> blockTransformer.value().transformBlock(context),
+                InteractionResult::consumesAction
+            )
+            .runFinishing(
+                DataComponents.DEBUG_STICK_STATE,
+                debugStickState -> debugStickState.itematic$cycleSelectedPropertyValue(context)
+            )
+            .runFinishing(
+                ItematicDataComponents.BLOCK_PLACER,
+                blockPlacer -> blockPlacer.canUse(BlockPlacerComponent.Pass.BLOCK),
+                blockPlacer -> blockPlacer.useOn(context, stackExchangerReference.get())
+            )
+            .runFinishing(
+                ItematicDataComponents.ENTITY_PLACER,
+                entityPlacer -> entityPlacer.canUse(EntityPlacerComponent.Pass.BLOCK),
+                entityPlacer -> entityPlacer.useOn(context, stackExchangerReference.get())
+            )
+            .result();
+    }
+
+    @WrapMethod(
+        method = "mineBlock"
+    )
+    public boolean useDataComponents(ItemStack itemStack, Level level, BlockState state, BlockPos pos, LivingEntity owner, Operation<Boolean> original, @Share("context") LocalRef<ActionContext> contextReference) {
+        ItemStackExchanger stackExchanger = ItemStackExchanger.forEntity(owner, itemStack);
+        ActionContext context = ActionContext.builder(level)
+            .stackExchanger(stackExchanger)
+            .add(LootContextParams.THIS_ENTITY, owner)
+            .add(LootContextParams.ORIGIN, owner.position())
+            .add(ItematicContextKeys.INTERACTED_POSITION, Vec3.atCenterOf(pos))
+            .add(LootContextParams.TOOL, itemStack)
+            .add(ItematicContextKeys.EQUIPMENT_SLOT, EquipmentSlot.MAINHAND)
+            .build();
+        contextReference.set(context);
+        boolean result = original.call(itemStack, level, state, pos, owner);
+        itemStack.itematic$invokeEvent(ItemEvent.BROKE_BLOCK, context);
+        tryUpdateItemStack(owner, InteractionHand.MAIN_HAND, itemStack, stackExchanger);
+        return result;
+    }
+
+    @WrapOperation(
+        method = "mineBlock",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/item/ItemStack;hurtAndBreak(ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;)V"
+        )
+    )
+    private void invokeUseToolItemEventAndUseActionContext(ItemStack instance, int amount, LivingEntity owner, EquipmentSlot slot, Operation<Void> original, @Share("context") LocalRef<ActionContext> contextReference) {
+        instance.itematic$invokeEvent(ItemEvent.USE_TOOL, contextReference.get());
+        instance.itematic$damage(amount, contextReference.get());
+    }
+
+    @WrapMethod(
+        method = "interactLivingEntity",
+        order = 1001
+    )
+    public InteractionResult invokeItemEvents(ItemStack itemStack, Player player, LivingEntity target, InteractionHand type, Operation<InteractionResult> original) {
         ItemStackExchanger stackExchanger = ItemStackExchanger.forEntity(player, itemStack);
         ActionContext context = ActionContext.builder(player.level())
             .stackExchanger(stackExchanger)
@@ -253,115 +375,74 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
             return InteractionResult.CONSUME.heldItemTransformedTo(stackExchanger.result());
         }
 
-        ItemResult result = ItemResult.PASS;
-        for (ItemBehavior<?> behavior : this.behavior) {
-            ItemResult newResult = behavior.useOnEntity(player, target, type, itemStack, stackExchanger);
-            result = result.max(newResult);
-        }
-
-        if (itemStack.itematic$invokeEvent(ItemEvent.USE_ON_ENTITY, context)) {
-            result = result.max(ItemResult.CONSUME);
+        InteractionResult result = original.call(itemStack, player, target, type);
+        if (itemStack.itematic$invokeEvent(ItemEvent.USE_ON_ENTITY, context) && !result.consumesAction()) {
+            result = InteractionResult.CONSUME;
         }
 
         tryUpdateItemStack(player, type, itemStack, stackExchanger);
-        InteractionResult trueResult = result.toActionResult();
-        if (trueResult instanceof InteractionResult.Success success) {
-            trueResult = success.heldItemTransformedTo(stackExchanger.result());
+        if (result instanceof InteractionResult.Success success) {
+            return success.heldItemTransformedTo(stackExchanger.result());
         }
 
-        return trueResult;
-    }
-
-    @WrapMethod(
-        method = "hurtEnemy"
-    )
-    public void useItemBehavior(ItemStack itemStack, LivingEntity mob, LivingEntity attacker, Operation<Void> original) {
-        ItemStackExchanger stackExchanger = ItemStackExchanger.forEntity(attacker, itemStack);
-        for (ItemBehavior<?> behavior : this.behavior) {
-            behavior.postHit(itemStack, mob, attacker, stackExchanger);
-        }
-
-        if (attacker.level() instanceof ServerLevel serverLevel) {
-            ActionContext context = ActionContext.builder(serverLevel)
-                .stackExchanger(stackExchanger)
-                .add(LootContextParams.THIS_ENTITY, attacker)
-                .add(LootContextParams.ORIGIN, attacker.position())
-                .add(LootContextParams.TARGET_ENTITY, mob)
-                .add(ItematicContextKeys.INTERACTED_POSITION, mob.position())
-                .add(LootContextParams.TOOL, itemStack)
-                .add(ItematicContextKeys.EQUIPMENT_SLOT, EquipmentSlot.MAINHAND)
-                .build();
-            itemStack.itematic$invokeEvent(ItemEvent.HIT_ENTITY, context);
-        }
-
-        tryUpdateItemStack(attacker, InteractionHand.MAIN_HAND, itemStack, stackExchanger);
-    }
-
-    @Inject(
-        method = "postHurtEnemy",
-        at = @At("HEAD")
-    )
-    private void postDamageEntityUseItemBehavior(ItemStack itemStack, LivingEntity mob, LivingEntity attacker, CallbackInfo info) {
-        this.itematic$getBehavior(ItemBehaviorType.WEAPON)
-            .ifPresent(weapon -> weapon.postDamageEntity(itemStack, mob, attacker));
-    }
-
-    @WrapMethod(
-        method = "mineBlock"
-    )
-    public boolean useItemBehavior(ItemStack itemStack, Level level, BlockState state, BlockPos pos, LivingEntity owner, Operation<Boolean> original) {
-        boolean result = false;
-        ItemStackExchanger stackExchanger = ItemStackExchanger.forEntity(owner, itemStack);
-        for (ItemBehavior<?> behavior : this.behavior) {
-            result |= behavior.postMine(itemStack, level, state, pos, owner, stackExchanger);
-        }
-
-        if (level instanceof ServerLevel serverLevel) {
-            ActionContext context = ActionContext.builder(serverLevel)
-                .stackExchanger(stackExchanger)
-                .add(LootContextParams.THIS_ENTITY, owner)
-                .add(LootContextParams.ORIGIN, owner.position())
-                .add(ItematicContextKeys.INTERACTED_POSITION, Vec3.atCenterOf(pos))
-                .add(LootContextParams.TOOL, itemStack)
-                .add(ItematicContextKeys.EQUIPMENT_SLOT, EquipmentSlot.MAINHAND)
-                .build();
-            itemStack.itematic$invokeEvent(ItemEvent.BROKE_BLOCK, context);
-        }
-
-        tryUpdateItemStack(owner, InteractionHand.MAIN_HAND, itemStack, stackExchanger);
         return result;
     }
 
     @WrapMethod(
-        method = "onUseTick"
+        method = "interactLivingEntity"
     )
-    public void useItemBehavior(Level level, LivingEntity livingEntity, ItemStack itemStack, int ticksRemaining, Operation<Void> original) {
-        int usedTicks = livingEntity.itematic$usedItemTicks();
-        for (ItemBehavior<?> behavior : this.behavior) {
-            behavior.using(itemStack, level, livingEntity, usedTicks, ticksRemaining);
+    private InteractionResult useDataComponents(ItemStack itemStack, Player player, LivingEntity target, InteractionHand type, Operation<InteractionResult> original) {
+        UseDuration useDuration = itemStack.get(ItematicDataComponents.USE_DURATION);
+        if (useDuration != null && useDuration.canUse(itemStack, UseDuration.Pass.ENTITY)) {
+            return useDuration.tryStartUsing(player.level(), itemStack, player, type);
         }
+
+        return original.call(itemStack, player, target, type);
     }
 
     @Inject(
-        method = "onDestroyed",
+        method = "onUseTick",
         at = @At("HEAD")
     )
-    private void onItemEntityDestroyedUseItemBehavior(ItemEntity itemEntity, CallbackInfo info) {
-        this.itematic$getBehavior(ItemBehaviorType.BLOCK)
-            .ifPresent(block -> block.onDestroyed(itemEntity));
-        this.itematic$getBehavior(ItemBehaviorType.ITEM_HOLDER)
-            .ifPresent(itemHolder -> itemHolder.onDestroyed(itemEntity));
+    public void useDataComponents(Level level, LivingEntity livingEntity, ItemStack itemStack, int ticksRemaining, CallbackInfo info) {
+        int usedTicks = livingEntity.itematic$usedItemTicks();
+        BlockBrusher blockBrusher = itemStack.get(ItematicDataComponents.BLOCK_BRUSHER);
+        if (blockBrusher != null) {
+            blockBrusher.brush(itemStack, level, livingEntity, usedTicks);
+        }
+
+        ItemHolderRules itemHolderRules = itemStack.get(ItematicDataComponents.ITEM_HOLDER_RULES);
+        if (itemHolderRules != null) {
+            itemHolderRules.tryDrop(itemStack, level, livingEntity, usedTicks);
+        }
+
+        ShooterMethod<?> method = itemStack.get(ItematicDataComponents.SHOOTER_METHOD);
+        if (method != null) {
+            method.hold(itemStack, level, livingEntity, usedTicks);
+        }
     }
 
     @WrapMethod(
         method = "releaseUsing"
     )
-    public boolean useItemBehavior(ItemStack itemStack, Level level, LivingEntity entity, int remainingTime, Operation<Boolean> original) {
+    public boolean useDataComponents(ItemStack itemStack, Level level, LivingEntity entity, int remainingTime, Operation<Boolean> original) {
         boolean result = false;
         int usedTicks = entity.itematic$usedItemTicks();
         ItemStackExchanger stackExchanger = ItemStackExchanger.forEntity(entity, itemStack);
-        for (ItemBehavior<?> behavior : this.behavior) {
-            result |= behavior.stopUsing(itemStack, level, entity, usedTicks, remainingTime, stackExchanger);
+        UseDuration useDuration = itemStack.get(ItematicDataComponents.USE_DURATION);
+        if (useDuration != null) {
+            useDuration.stopUsing(itemStack, level, entity, stackExchanger);
+            result = true;
+        }
+
+        ShooterMethod<?> method = itemStack.get(ItematicDataComponents.SHOOTER_METHOD);
+        if (method != null) {
+            result |= method.stop(itemStack, level, entity, usedTicks);
+        }
+
+        Throwable throwable = itemStack.get(ItematicDataComponents.THROWABLE);
+        if (throwable != null) {
+            result |= throwable.stopUsing(itemStack, level, entity, usedTicks, stackExchanger);
         }
 
         if (level instanceof ServerLevel serverLevel) {
@@ -382,11 +463,11 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     @WrapMethod(
         method = "finishUsingItem"
     )
-    public ItemStack useItemBehavior(ItemStack itemStack, Level level, LivingEntity entity, Operation<ItemStack> original) {
-        int usedTicks = entity.itematic$usedItemTicks();
+    public ItemStack useDataComponents(ItemStack itemStack, Level level, LivingEntity entity, Operation<ItemStack> original) {
         ItemStackExchanger stackExchanger = ItemStackExchanger.forEntity(entity, itemStack);
-        for (ItemBehavior<?> behavior : this.behavior) {
-            behavior.finishUsing(level, entity, itemStack, usedTicks, stackExchanger);
+        UseDuration useDuration = itemStack.get(ItematicDataComponents.USE_DURATION);
+        if (useDuration != null) {
+            useDuration.finishUsing(itemStack, level, entity, stackExchanger);
         }
 
         if (level instanceof ServerLevel serverLevel) {
@@ -400,8 +481,6 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
             itemStack.itematic$invokeEvent(ItemEvent.FINISHED_USING, context);
         }
 
-        this.itematic$getBehavior(ItemBehaviorType.CONSUMABLE)
-            .ifPresent(consumable -> consumable.consume(entity, itemStack, stackExchanger, level, entity.getUsedItemHand()));
         return stackExchanger.result();
     }
 
@@ -417,56 +496,48 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     @WrapMethod(
         method = "overrideStackedOnOther"
     )
-    public boolean useItemBehavior(ItemStack self, Slot slot, ClickAction clickAction, Player player, Operation<Boolean> original) {
-        boolean result = false;
-        for (ItemBehavior<?> behavior : this.behavior) {
-            result |= behavior.clickOnSlot(self, slot, clickAction, player);
+    public boolean useDataComponents(ItemStack self, Slot slot, ClickAction clickAction, Player player, Operation<Boolean> original) {
+        ItemHolderRules itemHolderRules = self.get(ItematicDataComponents.ITEM_HOLDER_RULES);
+        if (itemHolderRules == null) {
+            return false;
         }
 
-        return result;
+        return itemHolderRules.clickOnSlot(self, slot, clickAction, player);
     }
 
     @WrapMethod(
         method = "overrideOtherStackedOnMe"
     )
-    public boolean useItemBehavior(ItemStack self, ItemStack other, Slot slot, ClickAction clickAction, Player player, SlotAccess carriedItem, Operation<Boolean> original) {
-        boolean result = false;
-        ItemStackExchanger stackExchanger = ItemStackExchanger.forEntityAlways(player, other);
-        for (ItemBehavior<?> behavior : this.behavior) {
-            result |= behavior.clickedOnWithStack(self, other, slot, clickAction, player, stackExchanger);
+    public boolean useDataComponents(ItemStack self, ItemStack other, Slot slot, ClickAction clickAction, Player player, SlotAccess carriedItem, Operation<Boolean> original) {
+        ItemHolderRules itemHolderRules = self.get(ItematicDataComponents.ITEM_HOLDER_RULES);
+        if (itemHolderRules == null) {
+            return false;
         }
 
-        carriedItem.set(stackExchanger.result());
-        return result;
-    }
+        ItemStackExchanger stackExchanger = ItemStackExchanger.forEntityAlways(player, other);
+        if (itemHolderRules.clickedOnWithStack(self, other, slot, clickAction, player, stackExchanger)) {
+            carriedItem.set(stackExchanger.result());
+            return true;
+        }
 
-    @ModifyReturnValue(
-        method = "getAttackDamageBonus",
-        at = @At("TAIL")
-    )
-    private float getBonusAttackDamageUseItemBehavior(float original, Entity victim, float damage, DamageSource damageSource) {
-        return this.itematic$getBehavior(ItemBehaviorType.WEAPON)
-            .map(weapon -> weapon.bonusAttackDamage(victim, damage, damageSource))
-            .orElse(0.0f);
+        return false;
     }
 
     @Inject(
         method = "onCraftedPostProcess",
         at = @At("HEAD")
     )
-    public void onCraft(ItemStack itemStack, Level level, CallbackInfo info) {
-        for (ItemBehavior<?> behavior : this.behavior) {
-            behavior.onCraft(itemStack, level);
-        }
+    public void useDataComponents(ItemStack itemStack, Level level, CallbackInfo info) {
+        Items.FILLED_MAP.onCraftedPostProcess(itemStack, level);
     }
 
     @WrapMethod(
         method = "canDestroyBlock"
     )
-    private boolean useDebugStickItemBehavior(ItemStack itemStack, BlockState state, Level level, BlockPos pos, LivingEntity user, Operation<Boolean> original) {
-        Optional<DebugStickItemBehavior> debugStick = this.itematic$getBehavior(ItemBehaviorType.DEBUG_STICK);
-        if (debugStick.isPresent()) {
-            debugStick.get().use(user, state, level, pos, itemStack);
+    private boolean useDataComponents(ItemStack itemStack, BlockState state, Level level, BlockPos pos, LivingEntity user, Operation<Boolean> original) {
+        DebugStickState debugStickState = itemStack.get(DataComponents.DEBUG_STICK_STATE);
+        if (debugStickState != null) {
+            debugStickState.itematic$cycleProperty(user, state, level, pos, itemStack);
             return false;
         }
 
@@ -496,33 +567,16 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     }
 
     @WrapMethod(
-        method = "canFitInsideContainerItems"
-    )
-    public boolean useItemBehavior(Operation<Boolean> original) {
-        return this.itematic$getBehavior(ItemBehaviorType.BLOCK)
-            .map(BlockItemBehavior::canBeNested)
-            .orElse(true);
-    }
-
-    @WrapMethod(
         method = "getUseAnimation"
     )
-    public ItemUseAnimation getUseActionUseItemBehavior(ItemStack itemStack, Operation<ItemUseAnimation> original) {
-        if (!this.itematic$hasBehavior(ItemBehaviorType.USEABLE)) {
-            return ItemUseAnimation.NONE;
-        }
-
+    public ItemUseAnimation getUseActionUseDataComponent(ItemStack itemStack, Operation<ItemUseAnimation> original) {
         return itemStack.getOrDefault(ItematicDataComponents.USE_ANIMATION, ItemUseAnimation.NONE);
     }
 
     @WrapMethod(
         method = "getUseDuration"
     )
-    public int useItemBehavior(ItemStack itemStack, LivingEntity user, Operation<Integer> original) {
-        if (!this.itematic$hasBehavior(ItemBehaviorType.USEABLE)) {
-            return 0;
-        }
-
+    public int getUseDurationUseDataComponent(ItemStack itemStack, LivingEntity user, Operation<Integer> original) {
         UseDuration useDuration = itemStack.get(ItematicDataComponents.USE_DURATION);
         if (useDuration == null) {
             return 0;
@@ -541,17 +595,15 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     @WrapMethod(
         method = "getName(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/network/chat/Component;"
     )
-    public Component checkBehavior(ItemStack itemStack, Operation<Component> original) {
-        Optional<String> potionHolderTranslationKey = this.itematic$getBehavior(ItemBehaviorType.POTION_HOLDER)
-            .map(potionHolder -> potionHolder.translationKey(itemStack, this.display.translationKey()));
-        if (potionHolderTranslationKey.isPresent()) {
-            return Component.translatable(potionHolderTranslationKey.get());
+    public Component getNameUseDataComponents(ItemStack itemStack, Operation<Component> original) {
+        PotionContents potionContents = itemStack.get(DataComponents.POTION_CONTENTS);
+        if (potionContents != null) {
+            return potionContents.getName(this.display.translationKey() + ".effect.");
         }
 
-        Optional<String> bannerPatternHolderTranslationKey = this.itematic$getBehavior(ItemBehaviorType.BANNER_PATTERN_HOLDER)
-            .flatMap(bannerPatternHolder -> bannerPatternHolder.translationKey(itemStack, this.display.translationKey()));
-        if (bannerPatternHolderTranslationKey.isPresent()) {
-            return Component.translatable(bannerPatternHolderTranslationKey.get());
+        DyeColor baseColor = itemStack.get(DataComponents.BASE_COLOR);
+        if (baseColor != null) {
+            return Component.translatable(this.display.translationKey() + "." + baseColor.getName());
         }
 
         return original.call(itemStack);
@@ -560,30 +612,13 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     @WrapMethod(
         method = "getTooltipImage"
     )
-    public Optional<TooltipComponent> useItemBehavior(ItemStack itemStack, Operation<Optional<TooltipComponent>> original) {
-        return this.itematic$getBehavior(ItemBehaviorType.ITEM_HOLDER)
-            .flatMap(itemHolder -> itemHolder.tooltipData(itemStack));
-    }
-
-    @WrapMethod(
-        method = "getName(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/network/chat/Component;"
-    )
-    private Component alsoCheckTextHolderItemBehavior(ItemStack itemStack, Operation<Component> original) {
-        if (!itemStack.itematic$hasBehavior(ItemBehaviorType.TEXT_HOLDER)) {
-            return original.call(itemStack);
+    public Optional<TooltipComponent> getTooltipImageUseDataComponents(ItemStack itemStack, Operation<Optional<TooltipComponent>> original) {
+        BundleContents bundleContents = itemStack.get(DataComponents.BUNDLE_CONTENTS);
+        if (bundleContents != null) {
+            return bundleContents.itematic$tooltipImage(itemStack);
         }
 
-        WrittenBookContent writtenBookContent = itemStack.get(DataComponents.WRITTEN_BOOK_CONTENT);
-        if (writtenBookContent == null) {
-            return original.call(itemStack);
-        }
-
-        String title = writtenBookContent.title().raw();
-        if (StringUtil.isBlank(title)) {
-            return original.call(itemStack);
-        }
-
-        return Component.literal(title);
+        return original.call(itemStack);
     }
 
     @Override
@@ -628,24 +663,6 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     }
 
     @Override
-    public <T extends ItemBehavior<T>> boolean itematic$hasBehavior(ItemBehaviorType<T> type) {
-        if (this.behavior == null) {
-            return false;
-        }
-
-        return this.behavior.has(type);
-    }
-
-    @Override
-    public <T extends ItemBehavior<T>> Optional<T> itematic$getBehavior(ItemBehaviorType<T> type) {
-        if (this.behavior == null) {
-            return Optional.empty();
-        }
-
-        return this.behavior.get(type);
-    }
-
-    @Override
     public ActionEventMap<ItemEvent> itematic$events() {
         return this.events;
     }
@@ -663,21 +680,6 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     @Override
     public boolean itematic$hasEventListener(ItemEvent event) {
         return this.events.hasListener(event);
-    }
-
-    @Override
-    public void itematic$addTooltip(ItemStack stack, Item.TooltipContext context, Consumer<Component> builder, TooltipFlag tooltipFlag) {
-        this.display.tooltip().ifPresent(tooltip -> tooltip.forEach(builder));
-        for (ItemBehavior<?> behavior : this.behavior) {
-            behavior.appendTooltip(stack, context, builder, tooltipFlag);
-        }
-    }
-
-    @Override
-    public boolean itematic$mayStartUsing(Level level, Player user, InteractionHand hand, ItemStack stack) {
-        return this.itematic$getBehavior(ItemBehaviorType.FOOD)
-            .map(food -> food.mayStartUsing(user, stack))
-            .orElse(true);
     }
 
     @Override
@@ -710,10 +712,7 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
             .addAll(DataComponents.COMMON_ITEM_COMPONENTS);
         builder.set(DataComponents.INTERACT_ANIMATION, this.interactAnimation);
         this.display.addComponents(builder);
-        for (ItemBehavior<?> behavior : this.behavior) {
-            behavior.addComponents(builder);
-        }
-
+        this.behavior.addComponents(builder);
         if (!this.attributeModifiers.modifiers().isEmpty()) {
             builder.set(DataComponents.ATTRIBUTE_MODIFIERS, this.attributeModifiers);
         }
