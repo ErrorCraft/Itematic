@@ -15,7 +15,10 @@
       "passes": [
         "block"
       ],
-      "ticks": 200
+      "ticks": {
+        "type": "minecraft:brush",
+        "amount": 200
+      }
     }
   },
   "display": {

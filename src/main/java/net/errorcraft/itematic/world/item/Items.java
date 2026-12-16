@@ -110,6 +110,7 @@ import net.errorcraft.itematic.world.item.holder.rule.rules.FractionItemHolderRu
 import net.errorcraft.itematic.world.item.holder.rule.rules.OccupancyHeldItemsWithPenaltyItemHolderRule;
 import net.errorcraft.itematic.world.item.holder.rule.rules.RejectItemHolderRule;
 import net.errorcraft.itematic.world.item.use.duration.UseDuration;
+import net.errorcraft.itematic.world.item.use.duration.provider.providers.Brush;
 import net.errorcraft.itematic.world.item.use.duration.provider.providers.Playable;
 import net.errorcraft.itematic.world.item.use.duration.provider.providers.Shooter;
 import net.errorcraft.itematic.world.item.use.duration.provider.providers.Trident;
@@ -2037,7 +2038,7 @@ public class Items {
                 .behavior(
                     UseableItemBehavior.CODEC,
                     UseableItemBehavior.builder()
-                        .useFor(BrushItemAccessor.useDuration())
+                        .useFor(Brush.of(BrushItemAccessor.useDuration()))
                         .animation(ItemUseAnimation.BRUSH)
                         .passes(UseDuration.Pass.BLOCK)
                         .build()

@@ -1,5 +1,6 @@
 package net.errorcraft.itematic.world.item.use.duration.provider;
 
+import net.errorcraft.itematic.world.item.use.duration.provider.providers.Brush;
 import net.errorcraft.itematic.world.item.use.duration.provider.providers.Condition;
 import net.errorcraft.itematic.world.item.use.duration.provider.providers.Constant;
 import net.errorcraft.itematic.world.item.use.duration.provider.providers.Indefinite;
@@ -20,5 +21,6 @@ public class UseDurationProviderTypes {
         Registry.register(registry, "playable", Playable.TYPE);
         Registry.register(registry, "shooter", Shooter.TYPE);
         Registry.register(registry, "trident", Trident.TYPE);
+        Registry.register(registry, "brush", Brush.TYPE);
     }
 }
