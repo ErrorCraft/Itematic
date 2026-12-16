@@ -9,7 +9,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.storage.WritableLevelData;
@@ -34,7 +33,7 @@ public abstract class LevelExtender implements LevelReaderAccess, LevelAccess {
         method = "<init>",
         at = @At("TAIL")
     )
-    private void constructorSetItemAccess(WritableLevelData levelData, ResourceKey<Level> dimension, RegistryAccess registryAccess, Holder<DimensionType> dimensionTypeRegistration, boolean isClientSide, boolean isDebug, long biomeZoomSeed, int maxChainedNeighborUpdates, CallbackInfo info) {
+    private void setItemAccess(WritableLevelData levelData, ResourceKey<Level> dimension, RegistryAccess registryAccess, Holder<DimensionType> dimensionTypeRegistration, boolean isClientSide, boolean isDebug, int maxChainedNeighborUpdates, CallbackInfo info) {
         this.itemAccess = new ItemAccess(registryAccess);
     }
 
@@ -44,7 +43,7 @@ public abstract class LevelExtender implements LevelReaderAccess, LevelAccess {
     }
 
     @Override
-    public void itematic$playSound(@Nullable Player source, Vec3 pos, SoundEvent sound, SoundSource category, float volume, float pitch) {
-        this.playSound(source, pos.x(), pos.y(), pos.z(), sound, category, volume, pitch);
+    public void itematic$playSound(@Nullable Entity except, Vec3 pos, SoundEvent sound, SoundSource source, float volume, float pitch) {
+        this.playSound(except, pos.x(), pos.y(), pos.z(), sound, source, volume, pitch);
     }
 }
