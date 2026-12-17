@@ -1,0 +1,19 @@
+{
+  "behavior": {
+    "minecraft:dispensable": {
+      "behavior": "minecraft:shoot_projectile"
+    },
+    "minecraft:projectile": {
+      "entity": "minecraft:ice_ball"
+    },
+    "minecraft:stackable": 16,
+    "minecraft:throwable": {
+      "angle_offset": 0.0,
+      "speed": 1.5
+    }
+  },
+  "display": {
+    "model": "minecraft:ice_ball",
+    "translation_key": "item.minecraft.ice_ball"
+  }
+}

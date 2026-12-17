@@ -210,6 +210,7 @@
     "world.entity.projectile.arrow.SpectralArrowExtender",
     "world.entity.projectile.arrow.ThrownTridentExtender",
     "world.entity.projectile.hurtingprojectile.FireballExtender",
+    "world.entity.projectile.throwableitemprojectile.IceBallExtender",
     "world.entity.projectile.throwableitemprojectile.SnowballExtender",
     "world.entity.projectile.throwableitemprojectile.ThrowableItemProjectileExtender",
     "world.entity.projectile.throwableitemprojectile.ThrownEggExtender",

@@ -1284,6 +1284,10 @@ public class ItemTagProvider extends FabricTagsProvider<Item> {
             .add(ItemIds.EGG)
             .add(ItemIds.BROWN_EGG)
             .add(ItemIds.BLUE_EGG);
+        this.builder(ItemGroupItemTags.THROWABLE_PROJECTILES)
+            .add(ItemIds.SNOWBALL)
+            .add(ItemIds.ICE_BALL)
+            .addTag(ItemGroupItemTags.EGGS);
         this.builder(ItemGroupItemTags.FOOD)
             .add(ItemIds.APPLE)
             .add(ItemIds.GOLDEN_APPLE)

@@ -22,8 +22,8 @@ import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -107,17 +107,29 @@ public class BlockPlacer {
         }
 
         stack.itematic$invokeEvent(ItemEvent.PLACED_BLOCK, this.context);
-        SoundType blockSoundGroup = blockState.getSoundType();
-        level.playSound(placer, pos, this.placeSound(blockSoundGroup), SoundSource.BLOCKS, (blockSoundGroup.getVolume() + 1.0F) / 2.0F, blockSoundGroup.getPitch() * 0.8F);
+        BlockSoundSet blockSoundSet = blockState.getSounds(level);
+        Holder<SoundEvent> placeSound = this.placeSound(blockSoundSet);
+        if (placeSound != null) {
+            level.playSound(
+                placer,
+                pos,
+                placeSound,
+                SoundSource.BLOCKS,
+                (blockSoundSet.volume() + 1.0f) / 2.0f,
+                blockSoundSet.pitch() * 0.8f
+            );
+        }
+
         level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(placer, blockState));
     }
 
-    private SoundEvent placeSound(SoundType group) {
+    @Nullable
+    private Holder<SoundEvent> placeSound(BlockSoundSet blockSoundSet) {
         if (this.placeSound != null) {
-            return this.placeSound.value();
+            return this.placeSound;
         }
 
-        return group.getPlaceSound();
+        return blockSoundSet.placeSound().orElse(null);
     }
 
     @Nullable

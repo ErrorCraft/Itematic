@@ -767,6 +767,8 @@ public class Items {
             this.registerBlock(BlockItemIds.CALCITE);
             this.registerBlock(BlockItemIds.DRIPSTONE_BLOCK);
             this.registerBlock(BlockItemIds.POINTED_DRIPSTONE);
+            this.registerBlock(BlockItemIds.ICE_CRYSTAL);
+            this.registerBlock(BlockItemIds.ICICLE);
             this.registerBlock(BlockItemIds.OBSIDIAN);
             this.registerBlock(BlockItemIds.CRYING_OBSIDIAN);
             this.builderForBlock(BlockItemIds.GLOWSTONE)
@@ -2511,6 +2513,7 @@ public class Items {
             this.registerSpawnEgg(ItemIds.EVOKER_SPAWN_EGG, EntityTypeIds.EVOKER);
             this.registerSpawnEgg(ItemIds.FOX_SPAWN_EGG, EntityTypeIds.FOX);
             this.registerSpawnEgg(ItemIds.FROG_SPAWN_EGG, EntityTypeIds.FROG);
+            this.registerSpawnEgg(ItemIds.FROSTBITE_SPAWN_EGG, EntityTypeIds.FROSTBITE);
             this.registerSpawnEgg(ItemIds.GHAST_SPAWN_EGG, EntityTypeIds.GHAST);
             this.registerSpawnEgg(ItemIds.GLOW_SQUID_SPAWN_EGG, EntityTypeIds.GLOW_SQUID);
             this.registerSpawnEgg(ItemIds.GOAT_SPAWN_EGG, EntityTypeIds.GOAT);
@@ -2659,6 +2662,16 @@ public class Items {
                 )
                 .register();
             this.builderForProjectile(ItemIds.SNOWBALL, EntityTypeIds.SNOWBALL, 16)
+                .behavior(
+                    DispensableItemBehavior.CODEC,
+                    DispensableItemBehavior.of(this.dispenseBehaviors.getOrThrow(DispenseBehaviors.SHOOT_PROJECTILE))
+                )
+                .behavior(
+                    ThrowableItemBehavior.CODEC,
+                    ThrowableItemBehavior.of(1.5f)
+                )
+                .register();
+            this.builderForProjectile(ItemIds.ICE_BALL, EntityTypeIds.ICE_BALL, 16)
                 .behavior(
                     DispensableItemBehavior.CODEC,
                     DispensableItemBehavior.of(this.dispenseBehaviors.getOrThrow(DispenseBehaviors.SHOOT_PROJECTILE))

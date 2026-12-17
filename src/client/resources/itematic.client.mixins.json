@@ -38,7 +38,6 @@
     "multiplayer.ClientPacketListenerExtender",
     "particle.BreakingItemParticleExtender$CobwebProviderExtender",
     "particle.BreakingItemParticleExtender$SlimeProviderExtender",
-    "particle.BreakingItemParticleExtender$SnowballProviderExtender",
     "player.AbstractClientPlayerExtender",
     "player.FirstPersonHandsAndItemsExtender",
     "renderer.FirstPersonHandsAndItemsRendererExtender",

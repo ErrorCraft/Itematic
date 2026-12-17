@@ -149,6 +149,7 @@ public class ItemGroupItemTags {
     public static final TagKey<Item> NAUTILUS_ARMOR = of("nautilus_armor");
     public static final TagKey<Item> NUGGETS = of("nuggets");
     public static final TagKey<Item> EGGS = of("eggs");
+    public static final TagKey<Item> THROWABLE_PROJECTILES = of("throwable_projectiles");
     public static final TagKey<Item> FOOD = of("food");
     public static final TagKey<Item> DYES = of("dyes");
     public static final TagKey<Item> BREWING_INGREDIENTS = of("brewing_ingredients");

@@ -1,0 +1,7 @@
+{
+  "values": [
+    "minecraft:snowball",
+    "minecraft:ice_ball",
+    "#minecraft:item_group/eggs"
+  ]
+}
