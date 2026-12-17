@@ -35,6 +35,7 @@
     "minecraft:equipment": {
       "asset_id": "minecraft:netherite",
       "equip_sound": "minecraft:item.armor.equip_netherite",
+      "shearing_sound": "minecraft:item.shears.snip",
       "slot": "feet"
     },
     "minecraft:immune_to_damage": {

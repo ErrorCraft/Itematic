@@ -8,11 +8,10 @@ import net.errorcraft.itematic.client.resources.item.bar.ItemBarStyleManager;
 import net.errorcraft.itematic.core.component.ItematicDataComponents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import org.joml.Matrix3x2fStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -29,10 +28,10 @@ public abstract class GuiGraphicsExtractorExtender {
     private ItemBarStyleManager itemBarStyles;
 
     @Inject(
-        method = "<init>(Lnet/minecraft/client/Minecraft;Lorg/joml/Matrix3x2fStack;Lnet/minecraft/client/renderer/state/gui/GuiRenderState;II)V",
+        method = "<init>",
         at = @At("TAIL")
     )
-    private void setItemBarStyles(Minecraft minecraft, Matrix3x2fStack pose, GuiRenderState guiRenderState, int mouseX, int mouseY, CallbackInfo info) {
+    private void setItemBarStyles(Minecraft minecraft, GuiRenderState guiRenderState, int mouseX, int mouseY, CallbackInfo info) {
         this.itemBarStyles = minecraft.itematic$itemBarStyles();
     }
 

@@ -10,6 +10,7 @@
     "minecraft:equipment": {
       "asset_id": "minecraft:elytra",
       "equip_sound": "minecraft:item.armor.equip_elytra",
+      "shearing_sound": "minecraft:item.shears.snip",
       "slot": "chest"
     },
     "minecraft:glider": {

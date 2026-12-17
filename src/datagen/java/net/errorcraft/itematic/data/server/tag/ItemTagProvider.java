@@ -430,6 +430,13 @@ public class ItemTagProvider extends FabricTagsProvider<Item> {
             .add(BlockItemIds.SULFUR_BRICK_STAIRS.item())
             .add(BlockItemIds.SULFUR_BRICK_SLAB.item())
             .add(BlockItemIds.SULFUR_BRICK_WALL.item());
+        this.builder(ItemGroupItemTags.PACKED_ICE_BUILDING_BLOCKS)
+            .add(BlockItemIds.PACKED_ICE.item())
+            .add(BlockItemIds.PACKED_ICE_BRICKS.item())
+            .add(BlockItemIds.PACKED_ICE_BRICK_STAIRS.item())
+            .add(BlockItemIds.PACKED_ICE_BRICK_SLAB.item())
+            .add(BlockItemIds.PACKED_ICE_BRICK_WALL.item())
+            .add(BlockItemIds.CHISELED_PACKED_ICE.item());
         this.builder(ItemGroupItemTags.PRISMARINE_BUILDING_BLOCKS)
             .add(BlockItemIds.PRISMARINE.item())
             .add(BlockItemIds.PRISMARINE_STAIRS.item())
@@ -529,6 +536,7 @@ public class ItemTagProvider extends FabricTagsProvider<Item> {
             .add(BlockItemIds.CHISELED_SULFUR.item())
             .addTag(ItemGroupItemTags.POLISHED_SULFUR_BUILDING_BLOCKS)
             .addTag(ItemGroupItemTags.SULFUR_BRICK_BUILDING_BLOCKS)
+            .addTag(ItemGroupItemTags.PACKED_ICE_BUILDING_BLOCKS)
             .add(BlockItemIds.SEA_LANTERN.item())
             .addTag(ItemGroupItemTags.PRISMARINE_BUILDING_BLOCKS)
             .addTag(ItemGroupItemTags.PRISMARINE_BRICK_BUILDING_BLOCKS)

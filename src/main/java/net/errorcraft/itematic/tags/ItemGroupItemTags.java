@@ -52,6 +52,7 @@ public class ItemGroupItemTags {
     public static final TagKey<Item> SULFUR_BUILDING_BLOCKS = of("sulfur_building_blocks");
     public static final TagKey<Item> POLISHED_SULFUR_BUILDING_BLOCKS = of("polished_sulfur_building_blocks");
     public static final TagKey<Item> SULFUR_BRICK_BUILDING_BLOCKS = of("sulfur_brick_building_blocks");
+    public static final TagKey<Item> PACKED_ICE_BUILDING_BLOCKS = of("packed_ice_building_blocks");
     public static final TagKey<Item> PRISMARINE_BUILDING_BLOCKS = of("prismarine_building_blocks");
     public static final TagKey<Item> PRISMARINE_BRICK_BUILDING_BLOCKS = of("prismarine_brick_building_blocks");
     public static final TagKey<Item> DARK_PRISMARINE_BUILDING_BLOCKS = of("dark_prismarine_building_blocks");

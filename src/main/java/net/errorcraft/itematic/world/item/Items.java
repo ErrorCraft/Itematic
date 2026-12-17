@@ -1557,6 +1557,8 @@ public class Items {
             this.registerBlock(BlockItemIds.PETRIFIED_OAK_SLAB);
             this.registerBlock(BlockItemIds.ICE);
             this.registerBlock(BlockItemIds.PACKED_ICE);
+            CutoutCollection.registerItems(ItematicBlockItemIds.PACKED_ICE_BRICKS, this);
+            this.registerBlock(BlockItemIds.CHISELED_PACKED_ICE);
             this.registerBlock(BlockItemIds.BLUE_ICE);
             this.registerBlock(BlockItemIds.BRITTLE_ICE);
             this.registerBlock(BlockItemIds.SNOW);

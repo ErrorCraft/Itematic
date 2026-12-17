@@ -62,15 +62,15 @@ public abstract class StatsScreenExtender implements StatsScreenAccess {
     public static class ItemStatisticsListExtender extends ContainerObjectSelectionList {
         @Shadow
         @Final
+        private static List<StatType<Item>> ITEM_COLUMNS;
+
+        @Shadow
+        @Final
+        private static List<StatType<Block>> BLOCK_COLUMNS;
+
+        @Shadow
+        @Final
         StatsScreen this$0;
-
-        @Shadow
-        @Final
-        protected List<StatType<Item>> itemColumns;
-
-        @Shadow
-        @Final
-        protected List<StatType<Block>> blockColumns;
 
         public ItemStatisticsListExtender(Minecraft minecraft, int width, int height, int y, int itemHeight) {
             super(minecraft, width, height, y, itemHeight);
@@ -135,7 +135,7 @@ public abstract class StatsScreenExtender implements StatsScreenAccess {
             Registry<Item> items = registries.lookupOrThrow(Registries.ITEM);
             Registry<Block> blocks = registries.lookupOrThrow(Registries.BLOCK);
             for (Holder<Item> item : items.asHolderIdMap()) {
-                for (StatType<Item> statType : this.itemColumns) {
+                for (StatType<Item> statType : ITEM_COLUMNS) {
                     if (this.hasNoStatFor(statType, item, statHandler)) {
                         continue;
                     }
@@ -146,7 +146,7 @@ public abstract class StatsScreenExtender implements StatsScreenAccess {
             }
 
             for (Holder<Block> block : blocks.asHolderIdMap()) {
-                for (StatType<Block> statType : this.blockColumns) {
+                for (StatType<Block> statType : BLOCK_COLUMNS) {
                     if (this.hasNoStatFor(statType, block, statHandler)) {
                         continue;
                     }
@@ -252,8 +252,8 @@ public abstract class StatsScreenExtender implements StatsScreenAccess {
                 slice = @Slice(
                     from = @At(
                         value = "FIELD",
-                        target = "Lnet/minecraft/client/gui/screens/achievement/StatsScreen$ItemStatisticsList;blockColumns:Ljava/util/List;",
-                        opcode = Opcodes.GETFIELD
+                        target = "Lnet/minecraft/client/gui/screens/achievement/StatsScreen$ItemStatisticsList;BLOCK_COLUMNS:Ljava/util/List;",
+                        opcode = Opcodes.GETSTATIC
                     ),
                     to = @At(
                         value = "FIELD:LAST",
@@ -276,8 +276,8 @@ public abstract class StatsScreenExtender implements StatsScreenAccess {
                 slice = @Slice(
                     from = @At(
                         value = "FIELD",
-                        target = "Lnet/minecraft/client/gui/screens/achievement/StatsScreen$ItemStatisticsList;blockColumns:Ljava/util/List;",
-                        opcode = Opcodes.GETFIELD
+                        target = "Lnet/minecraft/client/gui/screens/achievement/StatsScreen$ItemStatisticsList;BLOCK_COLUMNS:Ljava/util/List;",
+                        opcode = Opcodes.GETSTATIC
                     ),
                     to = @At(
                         value = "FIELD:LAST",
@@ -426,8 +426,8 @@ public abstract class StatsScreenExtender implements StatsScreenAccess {
                 slice = @Slice(
                     from = @At(
                         value = "FIELD",
-                        target = "Lnet/minecraft/client/gui/screens/achievement/StatsScreen$ItemStatisticsList;blockColumns:Ljava/util/List;",
-                        opcode = Opcodes.GETFIELD
+                        target = "Lnet/minecraft/client/gui/screens/achievement/StatsScreen$ItemStatisticsList;BLOCK_COLUMNS:Ljava/util/List;",
+                        opcode = Opcodes.GETSTATIC
                     )
                 )
             )
@@ -445,8 +445,8 @@ public abstract class StatsScreenExtender implements StatsScreenAccess {
                 slice = @Slice(
                     from = @At(
                         value = "FIELD",
-                        target = "Lnet/minecraft/client/gui/screens/achievement/StatsScreen$ItemStatisticsList;itemColumns:Ljava/util/List;",
-                        opcode = Opcodes.GETFIELD
+                        target = "Lnet/minecraft/client/gui/screens/achievement/StatsScreen$ItemStatisticsList;ITEM_COLUMNS:Ljava/util/List;",
+                        opcode = Opcodes.GETSTATIC
                     )
                 )
             )

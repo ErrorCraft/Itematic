@@ -69,7 +69,7 @@ public abstract class WanderingTraderExtender extends MobExtender {
     }
 
     @WrapOperation(
-        method = "getConsumeSound",
+        method = "getConsumeSoundOverride",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;is(Ljava/lang/Object;)Z"
