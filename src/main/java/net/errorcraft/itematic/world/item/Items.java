@@ -1563,6 +1563,7 @@ public class Items {
             this.registerBlock(BlockItemIds.BRITTLE_ICE);
             this.registerBlock(BlockItemIds.SNOW);
             this.registerBlock(BlockItemIds.SNOW_BLOCK);
+            CutoutCollection.registerItems(ItematicBlockItemIds.SNOW_BRICKS, this);
             this.registerBlock(BlockItemIds.SPAWNER);
             this.registerBlock(BlockItemIds.TRIAL_SPAWNER);
             this.registerItem(ItemIds.TRIAL_KEY);

@@ -43,6 +43,7 @@ public class ItematicBlockItemIds {
     public static final CutoutCollection<BlockItemId> POLISHED_SULFUR = createCutout("polished_sulfur");
     public static final CutoutCollection<BlockItemId> SULFUR_BRICKS = createCutout("sulfur_brick", builder -> builder.block("sulfur_bricks"));
     public static final CutoutCollection<BlockItemId> PACKED_ICE_BRICKS = createCutout("packed_ice_brick", builder -> builder.block("packed_ice_bricks"));
+    public static final CutoutCollection<BlockItemId> SNOW_BRICKS = createCutout("snow_brick", builder -> builder.block("snow_bricks"));
     public static final CutoutCollection<BlockItemId> PRISMARINE = createCutout("prismarine");
     public static final CutoutCollection<BlockItemId> PRISMARINE_BRICKS = createCutout("prismarine_brick", builder -> builder.block("prismarine_bricks").noWall());
     public static final CutoutCollection<BlockItemId> DARK_PRISMARINE = createCutout("dark_prismarine", CutoutCollection.Builder::noWall);

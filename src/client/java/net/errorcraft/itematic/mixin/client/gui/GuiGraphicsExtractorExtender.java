@@ -2,13 +2,12 @@ package net.errorcraft.itematic.mixin.client.gui;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
 import net.errorcraft.itematic.client.resources.item.bar.ItemBarStyle;
 import net.errorcraft.itematic.client.resources.item.bar.ItemBarStyleManager;
 import net.errorcraft.itematic.core.component.ItematicDataComponents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -22,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(GuiGraphicsExtractor.class)
 public abstract class GuiGraphicsExtractorExtender {
     @Shadow
-    public abstract void blitSprite(RenderPipeline renderPipeline, Identifier location, int x, int y, int width, int height, int color);
+    public abstract void blitSprite(GuiPipeline guiPipeline, Identifier location, int x, int y, int width, int height, int color);
 
     @Unique
     private ItemBarStyleManager itemBarStyles;
@@ -54,7 +53,7 @@ public abstract class GuiGraphicsExtractorExtender {
         }
 
         this.blitSprite(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             itemBarStyle.progressTexture(itemStack),
             x,
             y,

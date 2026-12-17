@@ -39,7 +39,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.network.chat.Component;
 import net.minecraft.references.BlockItemIds;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.DependantName;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -130,6 +130,29 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
     )
     @Nullable
     private ResourceKey<Item> doNotGetItemIdToPreventNullPointerException(Item.Properties instance, Operation<ResourceKey<Item>> original) {
+        return null;
+    }
+
+    @WrapOperation(
+        method = "<init>",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/resources/DependantName;get(Lnet/minecraft/resources/ResourceKey;)Ljava/lang/Object;"
+        )
+    )
+    @Nullable
+    private <V> V doNotGetDescriptionIdToPreventNullPointerException(DependantName<Item, String> instance, ResourceKey<Item> id, Operation<V> original) {
+        return null;
+    }
+
+    @WrapOperation(
+        method = "<init>",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/item/Item$Properties;finalizeInitializer()Lnet/minecraft/core/component/DataComponentInitializers$Initializer;"
+        )
+    )
+    private DataComponentInitializers.@Nullable Initializer<Item> doNotFinalizeDataComponentInitializer(Item.Properties instance, Operation<ResourceKey<Item>> original) {
         return null;
     }
 
@@ -731,22 +754,6 @@ public abstract class ItemExtender implements ItemAccess, FabricItem {
         )
         private Item.Properties doNotUseToPreventCreatingNewItemStackTemplateWithItem(Item item, Operation<Item.Properties> original) {
             return (Item.Properties) (Object) this;
-        }
-
-        @WrapMethod(
-            method = "effectiveDescriptionId"
-        )
-        @Nullable
-        private String effectiveDescriptionIdUseNull(Operation<String> original) {
-            return null;
-        }
-
-        @WrapMethod(
-            method = "effectiveModel"
-        )
-        @Nullable
-        private Identifier effectiveModelUseNull(Operation<Identifier> original) {
-            return null;
         }
     }
 }
