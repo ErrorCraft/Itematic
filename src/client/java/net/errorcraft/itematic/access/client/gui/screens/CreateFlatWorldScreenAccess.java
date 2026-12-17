@@ -1,16 +1,16 @@
 package net.errorcraft.itematic.access.client.gui.screens;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.world.item.Item;
 
 public interface CreateFlatWorldScreenAccess {
-    default HolderLookup.RegistryLookup<Item> itematic$items() {
+    default HolderGetter<Item> itematic$items() {
         throw new AssertionError("Implemented via mixin");
     }
-    default void itematic$setItems(HolderLookup.RegistryLookup<Item> items) {}
+    default void itematic$setItems(HolderGetter<Item> items) {}
 
     interface DetailsListAccess {
-        default HolderLookup.RegistryLookup<Item> itematic$items() {
+        default HolderGetter<Item> itematic$items() {
             throw new AssertionError("Implemented via mixin");
         }
     }

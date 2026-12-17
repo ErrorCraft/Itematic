@@ -2,7 +2,7 @@ package net.errorcraft.itematic.mixin.client.gui.screens;
 
 import net.errorcraft.itematic.access.client.gui.screens.CreateFlatWorldScreenAccess;
 import net.minecraft.client.gui.screens.CreateFlatWorldScreen;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -17,15 +17,15 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(CreateFlatWorldScreen.class)
 public class CreateFlatWorldScreenExtender implements CreateFlatWorldScreenAccess {
     @Unique
-    private HolderLookup.RegistryLookup<Item> items;
+    private HolderGetter<Item> items;
 
     @Override
-    public HolderLookup.RegistryLookup<Item> itematic$items() {
+    public HolderGetter<Item> itematic$items() {
         return this.items;
     }
 
     @Override
-    public void itematic$setItems(HolderLookup.RegistryLookup<Item> items) {
+    public void itematic$setItems(HolderGetter<Item> items) {
         this.items = items;
     }
 
@@ -36,7 +36,7 @@ public class CreateFlatWorldScreenExtender implements CreateFlatWorldScreenAcces
         CreateFlatWorldScreen this$0;
 
         @Override
-        public HolderLookup.RegistryLookup<Item> itematic$items() {
+        public HolderGetter<Item> itematic$items() {
             return this.this$0.itematic$items();
         }
 
@@ -54,7 +54,7 @@ public class CreateFlatWorldScreenExtender implements CreateFlatWorldScreenAcces
                 )
             )
             private ItemStack createItemStackUseRegistryEntry(@Coerce Object instance, BlockState blockState) {
-                HolderLookup.RegistryLookup<Item> itemLookup = this.this$1.itematic$items();
+                HolderGetter<Item> itemLookup = this.this$1.itematic$items();
                 return itemLookup.get(blockState.getBlock().itematic$asItemId())
                     .map(ItemStack::new)
                     .orElse(ItemStack.EMPTY);

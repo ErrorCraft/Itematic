@@ -113,7 +113,7 @@ public abstract class CreativeModeInventoryScreenExtender extends AbstractContai
         method = "handleHotbarLoadOrSave",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/client/player/inventory/Hotbar;load(Lnet/minecraft/core/HolderLookup$Provider;)Ljava/util/List;"
+            target = "Lnet/minecraft/client/player/inventory/Hotbar;load(Lnet/minecraft/core/HolderGetter$Provider;)Ljava/util/List;"
         )
     )
     private static List<ItemStack> removeUnsuccessfullyLoadedItemsOnLoad(List<ItemStack> original) {

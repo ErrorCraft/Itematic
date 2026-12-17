@@ -437,6 +437,9 @@ public class ItemTagProvider extends FabricTagsProvider<Item> {
             .add(BlockItemIds.PACKED_ICE_BRICK_SLAB.item())
             .add(BlockItemIds.PACKED_ICE_BRICK_WALL.item())
             .add(BlockItemIds.CHISELED_PACKED_ICE.item());
+        this.builder(ItemGroupItemTags.SNOW_BUILDING_BLOCKS)
+            .add(BlockItemIds.SNOW.item())
+            .add(BlockItemIds.SNOW_BLOCK.item());
         this.builder(ItemGroupItemTags.SNOW_BRICK_BUILDING_BLOCKS)
             .add(BlockItemIds.SNOW_BRICKS.item())
             .add(BlockItemIds.SNOW_BRICK_STAIRS.item())
@@ -558,6 +561,7 @@ public class ItemTagProvider extends FabricTagsProvider<Item> {
             .addTag(ItemGroupItemTags.POLISHED_SULFUR_BUILDING_BLOCKS)
             .addTag(ItemGroupItemTags.SULFUR_BRICK_BUILDING_BLOCKS)
             .addTag(ItemGroupItemTags.PACKED_ICE_BUILDING_BLOCKS)
+            .addTag(ItemGroupItemTags.SNOW_BUILDING_BLOCKS)
             .addTag(ItemGroupItemTags.SNOW_BRICK_BUILDING_BLOCKS)
             .addTag(ItemGroupItemTags.CALCITE_BUILDING_BLOCKS)
             .addTag(ItemGroupItemTags.POLISHED_CALCITE_BUILDING_BLOCKS)

@@ -30,7 +30,6 @@ inject-interface    net/minecraft/client/gui/screens/recipebook/RecipeBookCompon
 inject-interface    net/minecraft/client/renderer/state/level/FirstPersonHandsAndItemsRenderState    net/errorcraft/itematic/access/client/renderer/state/level/FirstPersonHandsAndItemsRenderStateAccess
 inject-interface    net/minecraft/client/resources/model/ModelBakery$BakingResult    net/errorcraft/itematic/access/client/resources/model/ModelBakeryAccess$BakingResultAccess
 inject-interface    net/minecraft/client/resources/model/ModelManager    net/errorcraft/itematic/access/client/resources/model/ModelManagerAccess
-inject-interface    net/minecraft/commands/arguments/ObjectiveCriteriaArgument    net/errorcraft/itematic/access/commands/arguments/ObjectiveCriteriaArgumentAccess
 inject-interface    net/minecraft/core/Holder    net/errorcraft/itematic/access/core/HolderAccess<TT;>
 inject-interface    net/minecraft/core/HolderSet    net/errorcraft/itematic/access/core/HolderSetAccess<TT;>
 inject-interface    net/minecraft/core/component/BlockTransformer$BlockTransformData    net/errorcraft/itematic/access/core/component/BlockTransformerAccess$BlockTransformDataAccess

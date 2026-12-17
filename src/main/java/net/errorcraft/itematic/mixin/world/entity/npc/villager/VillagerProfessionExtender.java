@@ -1,6 +1,8 @@
 package net.errorcraft.itematic.mixin.world.entity.npc.villager;
 
+import com.google.common.collect.ImmutableSet;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.errorcraft.itematic.access.world.entity.npc.villager.VillagerProfessionAccess;
 import net.errorcraft.itematic.tags.ItematicItemTags;
 import net.minecraft.tags.TagKey;
@@ -18,14 +20,17 @@ public class VillagerProfessionExtender implements VillagerProfessionAccess {
     private TagKey<Item> gatherableItems;
 
     @ModifyExpressionValue(
-        method = "bootstrap",
+        method = "register(Lnet/minecraft/core/WritableRegistry;Lnet/minecraft/resources/ResourceKey;Ljava/util/function/Predicate;Ljava/util/function/Predicate;Lcom/google/common/collect/ImmutableSet;Lcom/google/common/collect/ImmutableSet;Lnet/minecraft/sounds/SoundEvent;Lit/unimi/dsi/fastutil/ints/Int2ObjectMap;)V",
         at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/world/entity/npc/villager/VillagerProfession;register(Lnet/minecraft/core/Registry;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceKey;Lcom/google/common/collect/ImmutableSet;Lcom/google/common/collect/ImmutableSet;Lnet/minecraft/sounds/SoundEvent;Lit/unimi/dsi/fastutil/ints/Int2ObjectMap;)Lnet/minecraft/world/entity/npc/villager/VillagerProfession;"
+            value = "NEW",
+            target = "(Lnet/minecraft/network/chat/Component;Ljava/util/function/Predicate;Ljava/util/function/Predicate;Lcom/google/common/collect/ImmutableSet;Lcom/google/common/collect/ImmutableSet;Lnet/minecraft/sounds/SoundEvent;Lit/unimi/dsi/fastutil/ints/Int2ObjectMap;)Lnet/minecraft/world/entity/npc/villager/VillagerProfession;"
         )
     )
-    private static VillagerProfession setGatherableItemsTag(VillagerProfession original) {
-        original.itematic$setGatherableItems(ItematicItemTags.FARMER_VILLAGER_GATHERABLE_ITEMS);
+    private static VillagerProfession setGatherableItemsTag(VillagerProfession original, @Local(name = "requestedItems", argsOnly = true) ImmutableSet<Item> requestedItems) {
+        if (!requestedItems.isEmpty()) {
+            original.itematic$setGatherableItems(ItematicItemTags.FARMER_VILLAGER_GATHERABLE_ITEMS);
+        }
+
         return original;
     }
 
