@@ -2,12 +2,12 @@ package net.errorcraft.itematic.world.action.sequence.handler.handlers;
 
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
 import net.errorcraft.itematic.world.action.ActionEntry;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.sequence.handler.SequenceHandler;
-import net.errorcraft.itematic.world.action.sequence.handler.SequenceHandlerType;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
@@ -16,10 +16,12 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
-public record PassingSequenceHandler(List<Entry> entries) implements SequenceHandler<PassingSequenceHandler> {
-    public static final Codec<PassingSequenceHandler> CODEC = Entry.CODEC.listOf().xmap(
-        PassingSequenceHandler::new,
-        PassingSequenceHandler::entries
+public record Passing(List<Entry> entries) implements SequenceHandler<Passing> {
+    public static final MapCodec<Passing> CODEC = SequenceHandler.entriesCodec(
+        Entry.CODEC.listOf().xmap(
+            Passing::new,
+            Passing::entries
+        )
     );
 
     public static Builder builder() {
@@ -27,8 +29,8 @@ public record PassingSequenceHandler(List<Entry> entries) implements SequenceHan
     }
 
     @Override
-    public SequenceHandlerType<PassingSequenceHandler> type() {
-        return SequenceHandlerType.PASSING;
+    public MapCodec<Passing> codec() {
+        return CODEC;
     }
 
     @Override
@@ -47,12 +49,12 @@ public record PassingSequenceHandler(List<Entry> entries) implements SequenceHan
         return this.entries.stream().map(Entry::entry);
     }
 
-    public static class Builder implements SequenceHandler.Builder<PassingSequenceHandler, Builder> {
+    public static class Builder implements SequenceHandler.Builder<Passing, Builder> {
         private final List<Entry> entries = new ArrayList<>();
 
         @Override
-        public PassingSequenceHandler build() {
-            return new PassingSequenceHandler(this.entries);
+        public Passing build() {
+            return new Passing(this.entries);
         }
 
         @Override
@@ -76,11 +78,11 @@ public record PassingSequenceHandler(List<Entry> entries) implements SequenceHan
     }
 
     public record Entry(Holder<ActionEntry> entry, boolean optional) {
-        public static final Codec<Entry> ELEMENT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final Codec<Entry> FULL_CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ActionEntry.CODEC.fieldOf("entry").forGetter(Entry::entry),
             Codec.BOOL.optionalFieldOf("optional", false).forGetter(Entry::optional)
         ).apply(instance, Entry::new));
-        public static final Codec<Entry> CODEC = Codec.either(ELEMENT_CODEC, ActionEntry.CODEC)
+        public static final Codec<Entry> CODEC = Codec.either(FULL_CODEC, ActionEntry.CODEC)
             .xmap(
                 either -> either.map(Function.identity(), Entry::required),
                 entry -> entry.optional ? Either.left(entry) : Either.right(entry.entry)

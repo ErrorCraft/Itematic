@@ -10,7 +10,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.references.ItemIds;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.equine.Horse;
@@ -29,7 +28,7 @@ import net.minecraft.world.level.block.RespawnAnchorBlock;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.material.FluidIds;
 
 public class DispenserBehaviorTestSuite {
     private static final BlockPos DISPENSER_POSITION = new BlockPos(2, 1, 3);
@@ -245,7 +244,7 @@ public class DispenserBehaviorTestSuite {
             .thenExecute(() -> helper.pressButton(BUTTON_POSITION))
             .thenExecuteAfter(4, () -> {
                 Assert.fluidState(helper, OUTPUT_POSITION)
-                    .is(FluidTags.WATER);
+                    .is(FluidIds.WATER);
                 Assert.itemStack(helper, blockEntity.getItem(0))
                     .is(ItemIds.BUCKET);
             })
@@ -305,7 +304,7 @@ public class DispenserBehaviorTestSuite {
             .thenExecute(() -> helper.pressButton(BUTTON_POSITION))
             .thenExecuteAfter(4, () -> {
                 Assert.fluidState(helper, OUTPUT_POSITION)
-                    .is(FluidTags.WATER);
+                    .is(FluidIds.WATER);
                 helper.assertEntityPresent(EntityTypes.SALMON);
                 Assert.itemStack(helper, blockEntity.getItem(0))
                     .is(ItemIds.BUCKET);
@@ -336,7 +335,7 @@ public class DispenserBehaviorTestSuite {
             .thenExecute(() -> helper.pressButton(BUTTON_POSITION))
             .thenExecuteAfter(4, () -> {
                 Assert.fluidState(helper, OUTPUT_POSITION)
-                    .is(Fluids.EMPTY);
+                    .is(FluidIds.EMPTY);
                 Assert.itemStack(helper, blockEntity.getItem(0))
                     .is(ItemIds.WATER_BUCKET);
             })

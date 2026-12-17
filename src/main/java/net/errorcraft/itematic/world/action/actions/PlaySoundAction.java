@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.util.RandomRange;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.minecraft.core.Holder;
@@ -69,8 +68,8 @@ public record PlaySoundAction(PositionTarget position, Holder<SoundEvent> sound,
     }
 
     @Override
-    public ActionType<PlaySoundAction> type() {
-        return ActionType.PLAY_SOUND;
+    public MapCodec<PlaySoundAction> codec() {
+        return CODEC;
     }
 
     @Override

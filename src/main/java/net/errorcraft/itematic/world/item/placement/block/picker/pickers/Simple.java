@@ -3,7 +3,6 @@ package net.errorcraft.itematic.world.item.placement.block.picker.pickers;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.item.placement.block.picker.BlockPicker;
-import net.errorcraft.itematic.world.item.placement.block.picker.BlockPickerType;
 import net.errorcraft.itematic.world.level.block.Blocks;
 import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -13,18 +12,19 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
-public record SimpleBlockPicker(Holder<Block> block) implements BlockPicker<SimpleBlockPicker> {
-    public static final MapCodec<SimpleBlockPicker> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-        Blocks.CODEC.fieldOf("block").forGetter(SimpleBlockPicker::block)
-    ).apply(instance, SimpleBlockPicker::new));
-    public static final StreamCodec<RegistryFriendlyByteBuf, SimpleBlockPicker> STREAM_CODEC = Blocks.STREAM_CODEC.map(
-        SimpleBlockPicker::new,
-        SimpleBlockPicker::block
+public record Simple(Holder<Block> block) implements BlockPicker<Simple> {
+    public static final MapCodec<Simple> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+        Blocks.CODEC.fieldOf("block").forGetter(Simple::block)
+    ).apply(instance, Simple::new));
+    public static final StreamCodec<RegistryFriendlyByteBuf, Simple> STREAM_CODEC = Blocks.STREAM_CODEC.map(
+        Simple::new,
+        Simple::block
     );
+    public static final Type<Simple> TYPE = new Type<>(CODEC, STREAM_CODEC);
 
     @Override
-    public BlockPickerType<SimpleBlockPicker> type() {
-        return BlockPickerType.SIMPLE;
+    public Type<Simple> type() {
+        return TYPE;
     }
 
     @Override

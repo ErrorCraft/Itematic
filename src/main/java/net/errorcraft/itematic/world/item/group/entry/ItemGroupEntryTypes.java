@@ -12,12 +12,12 @@ import net.minecraft.core.Registry;
 public class ItemGroupEntryTypes {
     private ItemGroupEntryTypes() {}
 
-    public static void bootstrap(Registry<MapCodec<? extends ItemGroupEntry<?>>> registry) {
+    public static MapCodec<? extends ItemGroupEntry<?>> bootstrap(Registry<MapCodec<? extends ItemGroupEntry<?>>> registry) {
         Registry.register(registry, "item", ItemEntry.CODEC);
         Registry.register(registry, "enchantment", EnchantmentEntry.CODEC);
         Registry.register(registry, "potion", PotionEntry.CODEC);
         Registry.register(registry, "instrument", InstrumentEntry.CODEC);
         Registry.register(registry, "painting_variant", PaintingVariantEntry.CODEC);
-        Registry.register(registry, "suspicious_effect_ingredient", SuspiciousEffectIngredientEntry.CODEC);
+        return Registry.register(registry, "suspicious_effect_ingredient", SuspiciousEffectIngredientEntry.CODEC);
     }
 }

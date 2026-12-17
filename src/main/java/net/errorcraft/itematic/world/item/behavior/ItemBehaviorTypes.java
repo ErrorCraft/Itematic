@@ -54,7 +54,7 @@ import net.minecraft.core.Registry;
 public class ItemBehaviorTypes {
     private ItemBehaviorTypes() {}
 
-    public static void bootstrap(Registry<Codec<? extends ItemBehavior>> registry) {
+    public static Codec<? extends ItemBehavior> bootstrap(Registry<Codec<? extends ItemBehavior>> registry) {
         // Common behavior
         Registry.register(registry, "stackable", StackableItemBehavior.CODEC);
         Registry.register(registry, "damageable", DamageableItemBehavior.CODEC);
@@ -109,6 +109,6 @@ public class ItemBehaviorTypes {
         Registry.register(registry, "smithing_template_display", SmithingTemplateDisplayItemBehavior.CODEC);
         Registry.register(registry, "trim_material_provider", TrimMaterialProviderItemBehavior.CODEC);
         Registry.register(registry, "decorated_pot_pattern", DecoratedPotPatternItemBehavior.CODEC);
-        Registry.register(registry, "suspicious_effect_ingredient", SuspiciousEffectIngredientItemBehavior.CODEC);
+        return Registry.register(registry, "suspicious_effect_ingredient", SuspiciousEffectIngredientItemBehavior.CODEC);
     }
 }

@@ -3,7 +3,6 @@ package net.errorcraft.itematic.world.action.actions;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.errorcraft.itematic.world.item.ItemStacks;
@@ -27,8 +26,8 @@ public record EquipEntityAtPositionAction(PositionTarget position) implements Ac
     }
 
     @Override
-    public ActionType<EquipEntityAtPositionAction> type() {
-        return ActionType.EQUIP_ENTITY_AT_POSITION;
+    public MapCodec<EquipEntityAtPositionAction> codec() {
+        return CODEC;
     }
 
     @Override

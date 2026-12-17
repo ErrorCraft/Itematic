@@ -1,29 +1,31 @@
 package net.errorcraft.itematic.world.action.sequence.handler.handlers;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.errorcraft.itematic.world.action.ActionEntry;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.sequence.handler.SequenceHandler;
-import net.errorcraft.itematic.world.action.sequence.handler.SequenceHandlerType;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
-public record UncheckedSequenceHandler(HolderSet<ActionEntry> entries) implements SequenceHandler<UncheckedSequenceHandler> {
-    public static final Codec<UncheckedSequenceHandler> CODEC = ActionEntry.LIST_CODEC.xmap(
-        UncheckedSequenceHandler::new,
-        UncheckedSequenceHandler::entries
+public record Unchecked(HolderSet<ActionEntry> entries) implements SequenceHandler<Unchecked> {
+    public static final Codec<Unchecked> INLINE_CODEC = ActionEntry.LIST_CODEC.xmap(
+        Unchecked::new,
+        Unchecked::entries
     );
+    public static final MapCodec<Unchecked> CODEC = SequenceHandler.entriesCodec(INLINE_CODEC);
 
     public static Builder builder() {
         return new Builder();
     }
 
     @Override
-    public SequenceHandlerType<UncheckedSequenceHandler> type() {
-        return SequenceHandlerType.UNCHECKED;
+    public MapCodec<Unchecked> codec() {
+        return CODEC;
     }
 
     @Override
@@ -41,12 +43,12 @@ public record UncheckedSequenceHandler(HolderSet<ActionEntry> entries) implement
         return this.entries.stream();
     }
 
-    public static class Builder implements SequenceHandler.Builder<UncheckedSequenceHandler, Builder> {
+    public static class Builder implements SequenceHandler.Builder<Unchecked, Builder> {
         private final List<Holder<ActionEntry>> entries = new ArrayList<>();
 
         @Override
-        public UncheckedSequenceHandler build() {
-            return new UncheckedSequenceHandler(HolderSet.direct(this.entries));
+        public Unchecked build() {
+            return new Unchecked(HolderSet.direct(this.entries));
         }
 
         @Override

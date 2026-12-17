@@ -12,7 +12,7 @@ import net.minecraft.core.Registry;
 public class IntProviders {
     private IntProviders() {}
 
-    public static void bootstrap(Registry<IntProvider.Type<?, ?>> registry) {
+    public static IntProvider.Type<?, ?> bootstrap(Registry<IntProvider.Type<?, ?>> registry) {
         Registry.register(registry, "max_stack_size", MaxStackSizeProvider.TYPE);
         Registry.register(registry, "max_damage", MaxDamageProvider.TYPE);
         Registry.register(registry, "damage", DamageProvider.TYPE);
@@ -20,6 +20,6 @@ public class IntProviders {
         Registry.register(registry, "food", FoodProvider.TYPE);
         Registry.register(registry, "enchantments", EnchantmentLevelProvider.Enchantments.TYPE);
         Registry.register(registry, "stored_enchantments", EnchantmentLevelProvider.StoredEnchantments.TYPE);
-        Registry.register(registry, "custom_data", CustomDataProvider.TYPE);
+        return Registry.register(registry, "custom_data", CustomDataProvider.TYPE);
     }
 }

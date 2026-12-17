@@ -732,7 +732,8 @@ public class ItemTagProvider extends FabricTagsProvider<Item> {
         this.builder(ItemGroupItemTags.ICE_BLOCKS)
             .add(BlockItemIds.ICE.item())
             .add(BlockItemIds.PACKED_ICE.item())
-            .add(BlockItemIds.BLUE_ICE.item());
+            .add(BlockItemIds.BLUE_ICE.item())
+            .add(BlockItemIds.BRITTLE_ICE.item());
         this.builder(ItemGroupItemTags.SNOW_BLOCKS)
             .add(BlockItemIds.SNOW_BLOCK.item())
             .add(BlockItemIds.SNOW.item());

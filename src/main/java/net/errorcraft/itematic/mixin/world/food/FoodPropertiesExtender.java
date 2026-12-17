@@ -5,7 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.errorcraft.itematic.util.context.ItematicContextKeys;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.ItemStackExchanger;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.errorcraft.itematic.world.item.component.UseableListener;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -46,6 +46,6 @@ public abstract class FoodPropertiesExtender implements UseableListener.Finished
             .add(LootContextParams.TOOL, stack)
             .add(ItematicContextKeys.HAND, user.getUsedItemHand())
             .build();
-        stack.itematic$invokeEvent(ItemEvent.EAT_ITEM, context);
+        stack.itematic$invokeEvent(ItemEvents.EAT_ITEM, context);
     }
 }

@@ -8,24 +8,24 @@ import net.errorcraft.itematic.network.codec.ItematicStreamCodecs;
 import net.errorcraft.itematic.world.item.behavior.behaviors.ItemHolderItemBehavior;
 import net.errorcraft.itematic.world.item.holder.BundleContentsUtil;
 import net.errorcraft.itematic.world.item.holder.rule.ItemHolderRule;
-import net.errorcraft.itematic.world.item.holder.rule.ItemHolderRuleType;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemInstance;
 import org.apache.commons.lang3.math.Fraction;
 
-public record OccupancyHeldItemsWithPenaltyItemHolderRule(Fraction penalty) implements ItemHolderRule {
-    public static final MapCodec<OccupancyHeldItemsWithPenaltyItemHolderRule> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-        ItemHolderItemBehavior.CAPACITY_CODEC.fieldOf("penalty").forGetter(OccupancyHeldItemsWithPenaltyItemHolderRule::penalty)
-    ).apply(instance, OccupancyHeldItemsWithPenaltyItemHolderRule::new));
-    public static final StreamCodec<ByteBuf, OccupancyHeldItemsWithPenaltyItemHolderRule> STREAM_CODEC = ItematicStreamCodecs.FRACTION.map(OccupancyHeldItemsWithPenaltyItemHolderRule::new, OccupancyHeldItemsWithPenaltyItemHolderRule::penalty);
+public record OccupancyHeldItemsWithPenaltyRule(Fraction penalty) implements ItemHolderRule {
+    public static final MapCodec<OccupancyHeldItemsWithPenaltyRule> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+        ItemHolderItemBehavior.CAPACITY_CODEC.fieldOf("penalty").forGetter(OccupancyHeldItemsWithPenaltyRule::penalty)
+    ).apply(instance, OccupancyHeldItemsWithPenaltyRule::new));
+    public static final StreamCodec<ByteBuf, OccupancyHeldItemsWithPenaltyRule> STREAM_CODEC = ItematicStreamCodecs.FRACTION.map(OccupancyHeldItemsWithPenaltyRule::new, OccupancyHeldItemsWithPenaltyRule::penalty);
+    public static final Type<OccupancyHeldItemsWithPenaltyRule> TYPE = new Type<>(CODEC, STREAM_CODEC);
 
-    public static OccupancyHeldItemsWithPenaltyItemHolderRule of(Fraction fraction) {
-        return new OccupancyHeldItemsWithPenaltyItemHolderRule(fraction);
+    public static OccupancyHeldItemsWithPenaltyRule of(Fraction fraction) {
+        return new OccupancyHeldItemsWithPenaltyRule(fraction);
     }
 
     @Override
-    public ItemHolderRuleType<?> type() {
-        return ItemHolderRuleType.OCCUPANCY_HELD_ITEMS_WITH_PENALTY;
+    public Type<?> type() {
+        return TYPE;
     }
 
     @Override

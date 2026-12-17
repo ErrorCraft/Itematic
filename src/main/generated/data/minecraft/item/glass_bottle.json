@@ -55,7 +55,7 @@
         "position": "interacted",
         "predicate": {
           "fluid": {
-            "fluids": "#minecraft:water"
+            "fluids": "minecraft:water"
           }
         }
       }

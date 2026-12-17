@@ -7,8 +7,8 @@ import net.minecraft.core.Registry;
 public class ShooterMethods {
     private ShooterMethods() {}
 
-    public static void bootstrap(Registry<ShooterMethod<?>> registry) {
+    public static ShooterMethod<?> bootstrap(Registry<ShooterMethod<?>> registry) {
         Registry.register(registry, "direct", Direct.INSTANCE);
-        Registry.register(registry, "chargeable", Chargeable.INSTANCE);
+        return Registry.register(registry, "chargeable", Chargeable.INSTANCE);
     }
 }

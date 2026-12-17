@@ -22,11 +22,11 @@ import net.errorcraft.itematic.world.action.actions.SpawnEntityFromItemAction;
 import net.errorcraft.itematic.world.action.actions.TakeHoneyAction;
 import net.errorcraft.itematic.world.action.actions.UseBucketAction;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
-import net.errorcraft.itematic.world.action.sequence.handler.handlers.FirstToPassRequirementsSequenceHandler;
-import net.errorcraft.itematic.world.action.sequence.handler.handlers.FirstToSucceedSequenceHandler;
-import net.errorcraft.itematic.world.action.sequence.handler.handlers.PassingSequenceHandler;
-import net.errorcraft.itematic.world.action.sequence.handler.handlers.UncheckedSequenceHandler;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.action.sequence.handler.handlers.FirstToPassRequirements;
+import net.errorcraft.itematic.world.action.sequence.handler.handlers.FirstToSucceed;
+import net.errorcraft.itematic.world.action.sequence.handler.handlers.Passing;
+import net.errorcraft.itematic.world.action.sequence.handler.handlers.Unchecked;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.errorcraft.itematic.world.level.storage.loot.predicates.LocationCheckPredicates;
 import net.minecraft.advancements.predicates.BlockPredicate;
 import net.minecraft.advancements.predicates.LocationPredicate;
@@ -85,7 +85,7 @@ public class DispenseBehaviors {
             BRUSH,
             DispenseBehavior
                 .builder(
-                    PassingSequenceHandler.builder()
+                    Passing.builder()
                         .add(BrushArmadilloAtPositionAction.of(PositionTarget.INTERACTED))
                         .add(DamageItemAction.of(16))
                 )
@@ -108,7 +108,7 @@ public class DispenseBehaviors {
                                         )
                                 )
                         ),
-                        PassingSequenceHandler.builder()
+                        Passing.builder()
                             .add(ChargeRespawnAnchorAction.of(PositionTarget.INTERACTED))
                             .add(DecrementItemAction.of(1))
                     )
@@ -119,7 +119,7 @@ public class DispenseBehaviors {
         registerable.register(
             EQUIP_CHEST,
             DispenseBehavior.of(
-                PassingSequenceHandler.builder()
+                Passing.builder()
                     .add(EquipHorseWithChestAtPositionAction.of(PositionTarget.INTERACTED))
                     .add(DecrementItemAction.of(1))
             )
@@ -127,7 +127,7 @@ public class DispenseBehaviors {
         registerable.register(
             EQUIP_ENTITY,
             DispenseBehavior.of(
-                PassingSequenceHandler.builder()
+                Passing.builder()
                     .add(EquipEntityAtPositionAction.of(PositionTarget.INTERACTED))
                     .add(DecrementItemAction.of(1))
             )
@@ -136,7 +136,7 @@ public class DispenseBehaviors {
             EQUIP_ENTITY_HEAD,
             DispenseBehavior
                 .builder(
-                    PassingSequenceHandler.builder()
+                    Passing.builder()
                         .add(EquipEntityAtPositionAction.of(PositionTarget.INTERACTED))
                         .add(DecrementItemAction.of(1))
                 )
@@ -146,7 +146,7 @@ public class DispenseBehaviors {
         registerable.register(
             GLASS_BOTTLE,
             DispenseBehavior.of(
-                FirstToPassRequirementsSequenceHandler.builder()
+                FirstToPassRequirements.builder()
                     .add(
                         LocationCheckPredicates.builder(
                             PositionTarget.INTERACTED,
@@ -159,11 +159,11 @@ public class DispenseBehaviors {
                                         )
                                 )
                         ),
-                        UncheckedSequenceHandler.builder()
+                        Unchecked.builder()
                             .add(TakeHoneyAction.of(PositionTarget.INTERACTED))
                             .add(ExchangeItemAction.of(items.getOrThrow(ItemIds.HONEY_BOTTLE)))
                     )
-                    .add(InvokeItemEventAction.of(ItemEvent.USE_ON_BLOCK))
+                    .add(InvokeItemEventAction.of(ItemEvents.USE_ON_BLOCK))
             )
         );
         registerable.register(
@@ -177,9 +177,9 @@ public class DispenseBehaviors {
             PLACE_CARVED_PUMPKIN,
             DispenseBehavior
                 .builder(
-                    PassingSequenceHandler.builder()
+                    Passing.builder()
                         .add(
-                            FirstToSucceedSequenceHandler.builder()
+                            FirstToSucceed.builder()
                                 .add(PlaceCarvedPumpkinAction.of(PositionTarget.INTERACTED))
                                 .add(EquipEntityAtPositionAction.of(PositionTarget.INTERACTED))
                         )
@@ -192,7 +192,7 @@ public class DispenseBehaviors {
             SHEAR,
             DispenseBehavior
                 .builder(
-                    PassingSequenceHandler.builder()
+                    Passing.builder()
                         .add(ShearAtPositionAction.of(PositionTarget.INTERACTED))
                         .add(DamageItemAction.of(1))
                 )
@@ -233,7 +233,7 @@ public class DispenseBehaviors {
         registerable.register(
             SPAWN_ENTITY_FROM_ITEM,
             DispenseBehavior.of(
-                PassingSequenceHandler.builder()
+                Passing.builder()
                     .add(SpawnEntityFromItemAction.of(PositionTarget.INTERACTED))
                     .add(DecrementItemAction.of(1))
             )
@@ -241,7 +241,7 @@ public class DispenseBehaviors {
         registerable.register(
             SPAWN_TNT,
             DispenseBehavior.of(
-                PassingSequenceHandler.builder()
+                Passing.builder()
                     .add(
                         SpawnEntityAction.of(
                             entityTypes.getOrThrow(EntityTypeIds.TNT),
@@ -265,26 +265,26 @@ public class DispenseBehaviors {
         registerable.register(
             USE_ITEM_ON_BLOCK,
             DispenseBehavior
-                .builder(InvokeItemEventAction.of(ItemEvent.USE_ON_BLOCK))
+                .builder(InvokeItemEventAction.of(ItemEvents.USE_ON_BLOCK))
                 .doNotDispenseOnFailure()
                 .build()
         );
         registerable.register(
             USE_ITEM_ON_BLOCK_OR_DISPENSE_ITEM,
-            DispenseBehavior.of(InvokeItemEventAction.of(ItemEvent.USE_ON_BLOCK))
+            DispenseBehavior.of(InvokeItemEventAction.of(ItemEvents.USE_ON_BLOCK))
         );
         registerable.register(
             WAX_BLOCK,
             DispenseBehavior.of(
-                PassingSequenceHandler.builder()
+                Passing.builder()
                     .add(actions.getOrThrow(Actions.WAX_BLOCK))
                     .add(DecrementItemAction.of(1))
             )
         );
     }
     
-    private static PassingSequenceHandler.Builder shootProjectile(float power, float uncertainty) {
-        return PassingSequenceHandler.builder()
+    private static Passing.Builder shootProjectile(float power, float uncertainty) {
+        return Passing.builder()
             .add(ShootProjectileFromItemAction.of(PositionTarget.INTERACTED, power, uncertainty))
             .add(DecrementItemAction.of(1));
     }

@@ -1,34 +1,36 @@
 package net.errorcraft.itematic.world.action.sequence.handler.handlers;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.errorcraft.itematic.world.action.ActionEntry;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.sequence.handler.SequenceHandler;
-import net.errorcraft.itematic.world.action.sequence.handler.SequenceHandlerType;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-public record FirstToPassRequirementsSequenceHandler(HolderSet<ActionEntry> entries) implements SequenceHandler<FirstToPassRequirementsSequenceHandler> {
-    public static final Codec<FirstToPassRequirementsSequenceHandler> CODEC = ActionEntry.LIST_CODEC.xmap(
-        FirstToPassRequirementsSequenceHandler::new,
-        FirstToPassRequirementsSequenceHandler::entries
+public record FirstToPassRequirements(HolderSet<ActionEntry> entries) implements SequenceHandler<FirstToPassRequirements> {
+    public static final MapCodec<FirstToPassRequirements> CODEC = SequenceHandler.entriesCodec(
+        ActionEntry.LIST_CODEC.xmap(
+            FirstToPassRequirements::new,
+            FirstToPassRequirements::entries
+        )
     );
 
     public static Builder builder() {
         return new Builder();
     }
 
-    public static FirstToPassRequirementsSequenceHandler of(HolderSet<ActionEntry> entries) {
-        return new FirstToPassRequirementsSequenceHandler(entries);
+    public static FirstToPassRequirements of(HolderSet<ActionEntry> entries) {
+        return new FirstToPassRequirements(entries);
     }
 
     @Override
-    public SequenceHandlerType<FirstToPassRequirementsSequenceHandler> type() {
-        return SequenceHandlerType.FIRST_TO_PASS_REQUIREMENTS;
+    public MapCodec<FirstToPassRequirements> codec() {
+        return CODEC;
     }
 
     @Override
@@ -48,14 +50,14 @@ public record FirstToPassRequirementsSequenceHandler(HolderSet<ActionEntry> entr
         return this.entries.stream();
     }
 
-    public static class Builder implements SequenceHandler.Builder<FirstToPassRequirementsSequenceHandler, Builder> {
+    public static class Builder implements SequenceHandler.Builder<FirstToPassRequirements, Builder> {
         private final List<Holder<ActionEntry>> entries = new ArrayList<>();
 
         private Builder() {}
 
         @Override
-        public FirstToPassRequirementsSequenceHandler build() {
-            return new FirstToPassRequirementsSequenceHandler(HolderSet.direct(this.entries));
+        public FirstToPassRequirements build() {
+            return new FirstToPassRequirements(HolderSet.direct(this.entries));
         }
 
         @Override

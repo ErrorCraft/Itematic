@@ -13,13 +13,13 @@ import net.minecraft.core.Registry;
 public class EntitySpawnRuleTypes {
     private EntitySpawnRuleTypes() {}
 
-    public static void bootstrap(Registry<MapCodec<? extends EntitySpawnRule<?>>> registry) {
+    public static MapCodec<? extends EntitySpawnRule<?>> bootstrap(Registry<MapCodec<? extends EntitySpawnRule<?>>> registry) {
         Registry.register(registry, "discard", Discard.CODEC);
         Registry.register(registry, "fits_in_volume", FitsInVolume.CODEC);
         Registry.register(registry, "align_yaw", AlignYaw.CODEC);
         Registry.register(registry, "offset_spawn_position", OffsetSpawnPosition.CODEC);
         Registry.register(registry, "rests_on_top_of_face", RestsOnTopOfFace.CODEC);
         Registry.register(registry, "set_spawn_position_to_interacted_position", SetSpawnPositionToInteractedPosition.CODEC);
-        Registry.register(registry, "offset_spawn_position_by_interacted_side", OffsetSpawnPositionByInteractedSide.CODEC);
+        return Registry.register(registry, "offset_spawn_position_by_interacted_side", OffsetSpawnPositionByInteractedSide.CODEC);
     }
 }

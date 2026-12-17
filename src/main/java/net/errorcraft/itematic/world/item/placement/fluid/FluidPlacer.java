@@ -11,7 +11,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.Entity;
@@ -75,7 +74,7 @@ public class FluidPlacer {
         }
 
         LivingEntity filler = this.context.get(LootContextParams.THIS_ENTITY, LivingEntity.class);
-        return !fluidFillable.canPlaceLiquid(filler, level, pos, state, this.fluid.value());
+        return !fluidFillable.canPlaceLiquid(filler, level, pos, state, this.fluid.value().defaultFluidState());
     }
 
     private boolean tryPlaceFluid(BlockPos pos) {
@@ -101,7 +100,7 @@ public class FluidPlacer {
             return false;
         }
 
-        if (!this.fluid.is(FluidTags.WATER)) {
+        if (!this.fluid.is(FluidIds.WATER)) {
             return false;
         }
 
@@ -138,7 +137,7 @@ public class FluidPlacer {
             return false;
         }
 
-        fluidFillable.placeLiquid(this.context.level(), pos, blockState, flowableFluid.getSource(false));
+        fluidFillable.placeLiquid(this.context.level(), pos, blockState, flowableFluid.getSource());
         this.playPlaceSound(pos);
         return true;
     }

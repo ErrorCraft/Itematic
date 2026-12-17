@@ -17,5 +17,5 @@ public class ItematicContextKeys {
 
     private ItematicContextKeys() {}
 
-    public static void init() {}
+    public static void bootstrap() {}
 }

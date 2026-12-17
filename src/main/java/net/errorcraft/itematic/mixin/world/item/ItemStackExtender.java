@@ -20,6 +20,7 @@ import net.errorcraft.itematic.util.context.ItematicContextKeys;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.ItemStackExchanger;
 import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.errorcraft.itematic.world.item.ItemStacks;
 import net.errorcraft.itematic.world.item.component.BlockPlacerComponent;
 import net.errorcraft.itematic.world.item.component.UseCooldownMoment;
@@ -376,7 +377,7 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
             .build();
         contextReference.set(context);
         original.call(mob, attacker);
-        this.itematic$invokeEvent(ItemEvent.HIT_ENTITY, context);
+        this.itematic$invokeEvent(ItemEvents.HIT_ENTITY, context);
         tryUpdateItemStack(attacker, usedHand, thisStack, stackExchanger);
     }
 
@@ -388,7 +389,7 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
         )
     )
     private void invokeUseWeaponItemEventAndUseActionContext(ItemStack instance, int amount, LivingEntity owner, EquipmentSlot slot, Operation<Void> original, @Local(name = "weapon") Weapon weapon, @Share("context") LocalRef<ActionContext> contextReference) {
-        this.itematic$invokeEvent(ItemEvent.USE_WEAPON, contextReference.get());
+        this.itematic$invokeEvent(ItemEvents.USE_WEAPON, contextReference.get());
         this.itematic$damage(weapon.itemDamagePerAttack(), contextReference.get());
     }
 
@@ -763,7 +764,7 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
             return;
         }
 
-        this.itematic$invokeEvent(ItemEvent.DAMAGE_ITEM, ACTION_CONTEXT.get());
+        this.itematic$invokeEvent(ItemEvents.DAMAGE_ITEM, ACTION_CONTEXT.get());
     }
 
     @Inject(
@@ -778,7 +779,7 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
             return;
         }
 
-        this.itematic$invokeEvent(ItemEvent.BREAK_ITEM, ACTION_CONTEXT.get());
+        this.itematic$invokeEvent(ItemEvents.BREAK_ITEM, ACTION_CONTEXT.get());
     }
 
     @WrapOperation(
@@ -1002,7 +1003,7 @@ public abstract class ItemStackExtender implements DataComponentHolder, ItemInst
             entity.onEquippedItemBroken(stack, slot);
         }
 
-        this.itematic$invokeEvent(ItemEvent.BREAK_ITEM, context);
+        this.itematic$invokeEvent(ItemEvents.BREAK_ITEM, context);
     }
 
     @Unique

@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.core.component.ItematicDataComponents;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.errorcraft.itematic.world.item.component.EntityPlacerComponent;
@@ -21,8 +20,8 @@ public record SpawnEntityFromItemAction(PositionTarget position) implements Acti
     }
 
     @Override
-    public ActionType<SpawnEntityFromItemAction> type() {
-        return ActionType.SPAWN_ENTITY_FROM_ITEM;
+    public MapCodec<SpawnEntityFromItemAction> codec() {
+        return CODEC;
     }
 
     @Override

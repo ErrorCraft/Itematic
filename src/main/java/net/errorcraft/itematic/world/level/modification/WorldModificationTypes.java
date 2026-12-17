@@ -9,10 +9,10 @@ import net.minecraft.core.Registry;
 public class WorldModificationTypes {
     private WorldModificationTypes() {}
 
-    public static void bootstrap(Registry<WorldModification.Type<?>> registry) {
+    public static WorldModification.Type<?> bootstrap(Registry<WorldModification.Type<?>> registry) {
         Registry.register(registry, "drain_fluid", DrainFluid.TYPE);
         Registry.register(registry, "place_fluid", PlaceFluid.TYPE);
         Registry.register(registry, "place_block", PlaceBlock.TYPE);
-        Registry.register(registry, "none", None.TYPE);
+        return Registry.register(registry, "none", None.TYPE);
     }
 }

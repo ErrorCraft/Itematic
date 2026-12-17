@@ -3,7 +3,6 @@ package net.errorcraft.itematic.world.action.actions;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.errorcraft.itematic.world.item.ItemStacks;
@@ -27,8 +26,8 @@ public record EquipHorseWithChestAtPositionAction(PositionTarget position) imple
     }
 
     @Override
-    public ActionType<EquipHorseWithChestAtPositionAction> type() {
-        return ActionType.EQUIP_HORSE_WITH_CHEST_AT_POSITION;
+    public MapCodec<EquipHorseWithChestAtPositionAction> codec() {
+        return CODEC;
     }
 
     @Override

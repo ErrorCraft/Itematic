@@ -9,10 +9,10 @@ import net.minecraft.core.Registry;
 public class FloatProviders {
     private FloatProviders() {}
 
-    public static void bootstrap(Registry<FloatProvider.Type<?, ?>> registry) {
+    public static FloatProvider.Type<?, ?> bootstrap(Registry<FloatProvider.Type<?, ?>> registry) {
         Registry.register(registry, "food", FoodProvider.TYPE);
         Registry.register(registry, "damage", DamageProvider.TYPE);
         Registry.register(registry, "custom_data", CustomDataProvider.TYPE);
-        Registry.register(registry, "custom_model_data", CustomModelDataProvider.TYPE);
+        return Registry.register(registry, "custom_model_data", CustomModelDataProvider.TYPE);
     }
 }

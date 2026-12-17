@@ -3,7 +3,6 @@ package net.errorcraft.itematic.world.action.actions;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.minecraft.core.BlockPos;
@@ -24,8 +23,8 @@ public record SetBlockStateAction(PositionTarget position, BlockState state) imp
     }
 
     @Override
-    public ActionType<SetBlockStateAction> type() {
-        return ActionType.SET_BLOCK_STATE;
+    public MapCodec<SetBlockStateAction> codec() {
+        return CODEC;
     }
 
     @Override

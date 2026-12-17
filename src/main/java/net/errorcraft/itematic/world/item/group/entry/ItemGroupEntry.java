@@ -13,9 +13,9 @@ import net.minecraft.world.item.Item;
 import java.util.function.Function;
 
 public interface ItemGroupEntry<T extends ItemGroupEntry<T>> {
-    Codec<ItemGroupEntry<?>> ELEMENT_CODEC = ItematicBuiltInRegistries.ITEM_GROUP_ENTRY_TYPE.byNameCodec()
+    Codec<ItemGroupEntry<?>> FULL_CODEC = ItematicBuiltInRegistries.ITEM_GROUP_ENTRY_TYPE.byNameCodec()
         .dispatch(ItemGroupEntry::codec, Function.identity());
-    Codec<ItemGroupEntry<?>> CODEC = Codec.either(ELEMENT_CODEC, Items.LIST_CODEC)
+    Codec<ItemGroupEntry<?>> CODEC = Codec.either(FULL_CODEC, Items.LIST_CODEC)
         .xmap(
             either -> either.map(
                 Function.identity(),

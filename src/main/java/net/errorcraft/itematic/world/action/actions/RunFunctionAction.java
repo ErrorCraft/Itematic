@@ -3,7 +3,6 @@ package net.errorcraft.itematic.world.action.actions;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.minecraft.commands.CommandResultCallback;
@@ -25,8 +24,8 @@ public record RunFunctionAction(Identifier function, Optional<LootContext.Entity
     ).apply(instance, RunFunctionAction::new));
 
     @Override
-    public ActionType<RunFunctionAction> type() {
-        return ActionType.RUN_FUNCTION;
+    public MapCodec<RunFunctionAction> codec() {
+        return CODEC;
     }
 
     @Override

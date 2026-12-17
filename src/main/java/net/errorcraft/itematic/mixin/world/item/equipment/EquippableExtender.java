@@ -6,7 +6,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.errorcraft.itematic.util.context.ItematicContextKeys;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.ItemStackExchanger;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.errorcraft.itematic.world.item.equipment.EquippableUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stat;
@@ -57,7 +57,7 @@ public class EquippableExtender {
                 .add(LootContextParams.TOOL, inHand)
                 .add(ItematicContextKeys.HAND, EquippableUtil.ON_EQUIP_HAND.get())
                 .build();
-            inHand.itematic$invokeEvent(ItemEvent.EQUIP_ITEM, context);
+            inHand.itematic$invokeEvent(ItemEvents.EQUIP_ITEM, context);
         }
 
         return original.itematic$exchanged(stackExchanger::exchange);

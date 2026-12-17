@@ -15,16 +15,21 @@ import java.util.function.UnaryOperator;
 public class MeleeWeaponComponents {
     public static final Codec<DataComponentType<?>> COMPONENT_CODEC = Codec.lazyInitialized(ItematicBuiltInRegistries.MELEE_WEAPON_COMPONENT_TYPE::byNameCodec);
     public static final Codec<DataComponentMap> CODEC = DataComponentMap.makeCodec(COMPONENT_CODEC);
-    public static final DataComponentType<SmashingMeleeWeapon> SMASHING = register("smashing", builder -> builder.persistent(SmashingMeleeWeapon.CODEC));
-    public static final DataComponentType<KineticMeleeWeapon> KINETIC = register("kinetic", builder -> builder.persistent(KineticMeleeWeapon.CODEC));
-    public static final DataComponentType<PiercingMeleeWeapon> PIERCING = register("piercing", builder -> builder.persistent(PiercingMeleeWeapon.CODEC));
-    public static final DataComponentType<DisablesBlockingMeleeWeapon> DISABLES_BLOCKING = register("disables_blocking", builder -> builder.persistent(DisablesBlockingMeleeWeapon.CODEC));
+    public static final DataComponentType<SmashingMeleeWeapon> SMASHING = create(builder -> builder.persistent(SmashingMeleeWeapon.CODEC));
+    public static final DataComponentType<KineticMeleeWeapon> KINETIC = create(builder -> builder.persistent(KineticMeleeWeapon.CODEC));
+    public static final DataComponentType<PiercingMeleeWeapon> PIERCING = create(builder -> builder.persistent(PiercingMeleeWeapon.CODEC));
+    public static final DataComponentType<DisablesBlockingMeleeWeapon> DISABLES_BLOCKING = create(builder -> builder.persistent(DisablesBlockingMeleeWeapon.CODEC));
 
     private MeleeWeaponComponents() {}
 
-    public static void init() {}
+    public static DataComponentType<?> bootstrap(Registry<DataComponentType<?>> registry) {
+        Registry.register(registry, "smashing", SMASHING);
+        Registry.register(registry, "kinetic", KINETIC);
+        Registry.register(registry, "piercing", PIERCING);
+        return Registry.register(registry, "disables_blocking", DISABLES_BLOCKING);
+    }
 
-    private static <T> DataComponentType<T> register(String id, UnaryOperator<DataComponentType.Builder<T>> builder) {
-        return Registry.register(ItematicBuiltInRegistries.MELEE_WEAPON_COMPONENT_TYPE, id, builder.apply(DataComponentType.builder()).build());
+    private static <T> DataComponentType<T> create(UnaryOperator<DataComponentType.Builder<T>> builder) {
+        return builder.apply(DataComponentType.builder()).build();
     }
 }

@@ -3,7 +3,6 @@ package net.errorcraft.itematic.world.action.actions;
 import com.mojang.serialization.MapCodec;
 import net.errorcraft.itematic.network.protocol.game.ClientboundTwirlPacket;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.item.ItemStacks;
 import net.minecraft.core.Holder;
@@ -29,8 +28,8 @@ public class TwirlPlayerAction implements Action<TwirlPlayerAction> {
     private TwirlPlayerAction() {}
 
     @Override
-    public ActionType<TwirlPlayerAction> type() {
-        return ActionType.TWIRL_PLAYER;
+    public MapCodec<TwirlPlayerAction> codec() {
+        return CODEC;
     }
 
     @Override

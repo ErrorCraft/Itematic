@@ -3,7 +3,6 @@ package net.errorcraft.itematic.world.action.actions;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.minecraft.core.Holder;
@@ -12,6 +11,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.phys.Vec3;
+
 import java.util.Optional;
 
 public record InvokeGameEventAction(Holder<GameEvent> event, PositionTarget position, Optional<LootContext.EntityTarget> entity) implements Action<InvokeGameEventAction> {
@@ -26,8 +26,8 @@ public record InvokeGameEventAction(Holder<GameEvent> event, PositionTarget posi
     }
 
     @Override
-    public ActionType<InvokeGameEventAction> type() {
-        return ActionType.INVOKE_GAME_EVENT;
+    public MapCodec<InvokeGameEventAction> codec() {
+        return CODEC;
     }
 
     @Override
