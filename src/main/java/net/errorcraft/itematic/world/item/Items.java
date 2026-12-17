@@ -592,6 +592,19 @@ public class Items {
             CutoutCollection.registerItems(ItematicBlockItemIds.SULFUR_BRICKS, this);
             this.registerBlock(BlockItemIds.CHISELED_SULFUR);
             this.registerBlock(BlockItemIds.SULFUR_SPIKE);
+            this.registerBlock(BlockItemIds.ICE);
+            this.registerBlock(BlockItemIds.PACKED_ICE);
+            CutoutCollection.registerItems(ItematicBlockItemIds.PACKED_ICE_BRICKS, this);
+            this.registerBlock(BlockItemIds.CHISELED_PACKED_ICE);
+            this.registerBlock(BlockItemIds.BLUE_ICE);
+            this.registerBlock(BlockItemIds.BRITTLE_ICE);
+            this.registerBlock(BlockItemIds.SNOW);
+            this.registerBlock(BlockItemIds.SNOW_BLOCK);
+            CutoutCollection.registerItems(ItematicBlockItemIds.SNOW_BRICKS, this);
+            CutoutCollection.registerItems(ItematicBlockItemIds.CALCITE, this);
+            this.registerBlock(BlockItemIds.CALCITE_PILLAR);
+            CutoutCollection.registerItems(ItematicBlockItemIds.POLISHED_CALCITE, this);
+            CutoutCollection.registerItems(ItematicBlockItemIds.POLISHED_CALCITE_BRICKS, this);
             CutoutCollection.registerItems(ItematicBlockItemIds.PRISMARINE, this);
             CutoutCollection.registerItems(ItematicBlockItemIds.PRISMARINE_BRICKS, this);
             CutoutCollection.registerItems(ItematicBlockItemIds.DARK_PRISMARINE, this);
@@ -614,6 +627,7 @@ public class Items {
             this.registerBlock(BlockItemIds.POLISHED_BLACKSTONE_PRESSURE_PLATE);
             CutoutCollection.registerItems(ItematicBlockItemIds.POLISHED_BLACKSTONE_BRICKS, this);
             this.registerBlock(BlockItemIds.CRACKED_POLISHED_BLACKSTONE_BRICKS);
+            this.registerBlock(BlockItemIds.CHISELED_SOULSHALE);
             this.registerBlock(BlockItemIds.END_STONE);
             CutoutCollection.registerItems(ItematicBlockItemIds.END_STONE_BRICKS, this);
             this.registerBlock(BlockItemIds.END_PORTAL_FRAME);
@@ -763,7 +777,6 @@ public class Items {
                     )
                     .register()
             );
-            this.registerBlock(BlockItemIds.CALCITE);
             this.registerBlock(BlockItemIds.DRIPSTONE_BLOCK);
             this.registerBlock(BlockItemIds.POINTED_DRIPSTONE);
             this.registerBlock(BlockItemIds.ICE_CRYSTAL);
@@ -1555,15 +1568,6 @@ public class Items {
             this.registerBlock(BlockItemIds.WET_SPONGE);
             this.registerBlock(BlockItemIds.COBWEB);
             this.registerBlock(BlockItemIds.PETRIFIED_OAK_SLAB);
-            this.registerBlock(BlockItemIds.ICE);
-            this.registerBlock(BlockItemIds.PACKED_ICE);
-            CutoutCollection.registerItems(ItematicBlockItemIds.PACKED_ICE_BRICKS, this);
-            this.registerBlock(BlockItemIds.CHISELED_PACKED_ICE);
-            this.registerBlock(BlockItemIds.BLUE_ICE);
-            this.registerBlock(BlockItemIds.BRITTLE_ICE);
-            this.registerBlock(BlockItemIds.SNOW);
-            this.registerBlock(BlockItemIds.SNOW_BLOCK);
-            CutoutCollection.registerItems(ItematicBlockItemIds.SNOW_BRICKS, this);
             this.registerBlock(BlockItemIds.SPAWNER);
             this.registerBlock(BlockItemIds.TRIAL_SPAWNER);
             this.registerItem(ItemIds.TRIAL_KEY);
@@ -2788,6 +2792,7 @@ public class Items {
             this.registerMusicDisc(ItemIds.MUSIC_DISC_CREATOR, Rarity.RARE, JukeboxSongs.CREATOR);
             this.registerMusicDisc(ItemIds.MUSIC_DISC_CREATOR_MUSIC_BOX, Rarity.UNCOMMON, JukeboxSongs.CREATOR_MUSIC_BOX);
             this.registerMusicDisc(ItemIds.MUSIC_DISC_FAR, Rarity.UNCOMMON, JukeboxSongs.FAR);
+            this.registerMusicDisc(ItemIds.MUSIC_DISC_FLURRY, Rarity.UNCOMMON, JukeboxSongs.FLURRY);
             this.registerMusicDisc(ItemIds.MUSIC_DISC_LAVA_CHICKEN, Rarity.RARE, JukeboxSongs.LAVA_CHICKEN);
             this.registerMusicDisc(ItemIds.MUSIC_DISC_MALL, Rarity.UNCOMMON, JukeboxSongs.MALL);
             this.registerMusicDisc(ItemIds.MUSIC_DISC_MELLOHI, Rarity.UNCOMMON, JukeboxSongs.MELLOHI);

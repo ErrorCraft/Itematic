@@ -1,0 +1,12 @@
+{
+  "behavior": {
+    "minecraft:block": {
+      "block": "minecraft:calcite_slab"
+    },
+    "minecraft:stackable": 64
+  },
+  "display": {
+    "model": "minecraft:calcite_slab",
+    "translation_key": "block.minecraft.calcite_slab"
+  }
+}

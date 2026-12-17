@@ -33,7 +33,7 @@ public abstract class LevelExtender implements LevelReaderAccess, LevelAccess {
         method = "<init>",
         at = @At("TAIL")
     )
-    private void setItemAccess(WritableLevelData levelData, ResourceKey<Level> dimension, RegistryAccess registryAccess, Holder<DimensionType> dimensionTypeRegistration, boolean isClientSide, boolean isDebug, int maxChainedNeighborUpdates, CallbackInfo info) {
+    private void setItemAccess(WritableLevelData levelData, ResourceKey<Level> dimension, RegistryAccess registryAccess, Holder<DimensionType> dimensionTypeRegistration, boolean isClientSide, int maxChainedNeighborUpdates, CallbackInfo info) {
         this.itemAccess = new ItemAccess(registryAccess);
     }
 

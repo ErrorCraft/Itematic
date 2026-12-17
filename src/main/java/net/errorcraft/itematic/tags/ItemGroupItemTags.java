@@ -54,6 +54,9 @@ public class ItemGroupItemTags {
     public static final TagKey<Item> SULFUR_BRICK_BUILDING_BLOCKS = of("sulfur_brick_building_blocks");
     public static final TagKey<Item> PACKED_ICE_BUILDING_BLOCKS = of("packed_ice_building_blocks");
     public static final TagKey<Item> SNOW_BRICK_BUILDING_BLOCKS = of("snow_brick_building_blocks");
+    public static final TagKey<Item> CALCITE_BUILDING_BLOCKS = of("calcite_building_blocks");
+    public static final TagKey<Item> POLISHED_CALCITE_BUILDING_BLOCKS = of("polished_calcite_building_blocks");
+    public static final TagKey<Item> POLISHED_CALCITE_BRICKS_BUILDING_BLOCKS = of("polished_calcite_bricks_building_blocks");
     public static final TagKey<Item> PRISMARINE_BUILDING_BLOCKS = of("prismarine_building_blocks");
     public static final TagKey<Item> PRISMARINE_BRICK_BUILDING_BLOCKS = of("prismarine_brick_building_blocks");
     public static final TagKey<Item> DARK_PRISMARINE_BUILDING_BLOCKS = of("dark_prismarine_building_blocks");
