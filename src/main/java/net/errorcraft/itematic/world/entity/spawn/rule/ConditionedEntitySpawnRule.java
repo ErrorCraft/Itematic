@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.entity.spawn.EntitySpawnContext;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+
 import java.util.Optional;
 
 public record ConditionedEntitySpawnRule(EntitySpawnRule<?> rule, Optional<LootItemCondition> condition) {

@@ -44,17 +44,6 @@ public abstract class VillagerExtender extends MobExtender {
         return itemStack.is(requestedItems);
     }
 
-    @Redirect(
-        method = "mobInteract",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/world/item/ItemStack;is(Ljava/lang/Object;)Z"
-        )
-    )
-    private boolean isVillagerSpawnEggCheckId(ItemStack instance, Object o) {
-        return instance.is(ItemIds.VILLAGER_SPAWN_EGG);
-    }
-
     @Override
     protected @Nullable ResourceKey<Item> pickResultItem() {
         return ItemIds.VILLAGER_SPAWN_EGG;

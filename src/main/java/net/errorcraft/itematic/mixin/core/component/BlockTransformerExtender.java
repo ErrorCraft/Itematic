@@ -67,8 +67,8 @@ public class BlockTransformerExtender {
         method = "transformBlock",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/world/level/Level;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z",
-            shift = At.Shift.AFTER
+            target = "Lnet/minecraft/core/component/BlockTransformer$TransformParticle;send(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;)V",
+            ordinal = 0
         )
     )
     private void invokeTransformedBlockItemEvent(UseOnContext context, CallbackInfoReturnable<InteractionResult> info, @Local(name = "pos") BlockPos pos, @Local(name = "level") Level level, @Local(name = "player") Player player, @Local(name = "itemInHand") ItemStack itemInHand, @Local(name = "oldBlockState") BlockState oldBlockState, @Share("itemInHandCopy") LocalRef<ItemStack> itemInHandCopy) {
