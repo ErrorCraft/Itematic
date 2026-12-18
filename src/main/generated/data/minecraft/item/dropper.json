@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:dropper"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

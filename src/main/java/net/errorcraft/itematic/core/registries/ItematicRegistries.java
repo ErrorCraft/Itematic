@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.errorcraft.itematic.core.component.provider.number.floats.FloatProvider;
 import net.errorcraft.itematic.core.component.provider.number.ints.IntProvider;
-import net.errorcraft.itematic.core.dispenser.behavior.DispenseBehavior;
 import net.errorcraft.itematic.world.action.Action;
 import net.errorcraft.itematic.world.action.ActionEntry;
 import net.errorcraft.itematic.world.action.sequence.handler.SequenceHandler;
@@ -27,7 +26,6 @@ import net.minecraft.resources.ResourceKey;
 
 public class ItematicRegistries {
     public static final ResourceKey<Registry<Codec<? extends ItemBehavior>>> ITEM_BEHAVIOR_TYPE = createKey("item_behavior_type");
-    public static final ResourceKey<Registry<DispenseBehavior>> DISPENSE_BEHAVIOR = createKey("dispense_behavior");
     public static final ResourceKey<Registry<ItemEvent>> ITEM_EVENT = createKey("item_event");
     public static final ResourceKey<Registry<MapCodec<? extends Action<? extends Action<?>>>>> ACTION_TYPE = createKey("action_type");
     public static final ResourceKey<Registry<ItemGroupEntryProvider>> ITEM_GROUP_ENTRY_PROVIDER = createKey("item_group_entry_provider");

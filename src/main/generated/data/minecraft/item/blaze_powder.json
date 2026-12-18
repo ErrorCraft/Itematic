@@ -4,6 +4,9 @@
       "speed_multiplier": "minecraft:brewing/speed_default",
       "uses": "minecraft:brewing/uses_default"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

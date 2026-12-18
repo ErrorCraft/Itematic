@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:polished_calcite_bricks"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

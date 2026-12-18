@@ -1,8 +1,14 @@
-{
-  "entry": {
+[
+  {
+    "type": "minecraft:action",
     "action": {
-      "type": "minecraft:use_bucket",
-      "position": "interacted"
+      "action": {
+        "type": "minecraft:use_bucket",
+        "position": "interacted"
+      }
     }
+  },
+  {
+    "type": "minecraft:drop_item"
   }
-}
+]

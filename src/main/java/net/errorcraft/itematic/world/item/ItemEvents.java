@@ -2,6 +2,7 @@ package net.errorcraft.itematic.world.item;
 
 import net.errorcraft.itematic.world.action.ActionEventMap;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 
 public class ItemEvents {
     public static final ItemEvent USE = new ItemEvent();
@@ -28,7 +29,11 @@ public class ItemEvents {
 
     private ItemEvents() {}
 
-    public static ItemEvent bootstrap(Registry<ItemEvent> registry) {
+    public static ActionEventMap.Builder<ItemEvent> mapBuilder() {
+        return ActionEventMap.builder();
+    }
+
+    public static void bootstrap(WritableRegistry<ItemEvent> registry) {
         Registry.register(registry, "use", USE);
         Registry.register(registry, "stopped_using", STOPPED_USING);
         Registry.register(registry, "finished_using", FINISHED_USING);
@@ -49,10 +54,6 @@ public class ItemEvents {
         Registry.register(registry, "equip_item", EQUIP_ITEM);
         Registry.register(registry, "consume_item", CONSUME_ITEM);
         Registry.register(registry, "throw_projectile", THROW_PROJECTILE);
-        return Registry.register(registry, "before_death_holder", BEFORE_DEATH_HOLDER);
-    }
-
-    public static ActionEventMap.Builder<ItemEvent> mapBuilder() {
-        return ActionEventMap.builder();
+        Registry.register(registry, "before_death_holder", BEFORE_DEATH_HOLDER);
     }
 }

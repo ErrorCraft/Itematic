@@ -4,6 +4,9 @@
       "layers": "minecraft:compostable/always_add_one"
     },
     "minecraft:consumable": {},
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:food": {
       "nutrition": 8,
       "saturation": 4.8

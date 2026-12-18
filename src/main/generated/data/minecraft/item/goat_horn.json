@@ -1,5 +1,8 @@
 {
   "behavior": {
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:playable": {
       "default_instrument": "minecraft:ponder_goat_horn"
     },

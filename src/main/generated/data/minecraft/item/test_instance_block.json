@@ -4,6 +4,9 @@
       "block": "minecraft:test_instance_block",
       "operator_only": true
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

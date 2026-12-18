@@ -15,6 +15,9 @@
       "burn_time": "minecraft:cooking/time_wood_blocks",
       "speed_multiplier": "minecraft:cooking/speed_default"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 16
   },
   "display": {

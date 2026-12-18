@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:raw_gold_block"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

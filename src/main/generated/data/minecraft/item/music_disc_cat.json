@@ -1,5 +1,8 @@
 {
   "behavior": {
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:playable_song": "minecraft:cat",
     "minecraft:stackable": 1
   },

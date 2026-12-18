@@ -1,6 +1,6 @@
 package net.errorcraft.itematic.mixin.data.registries;
 
-import net.errorcraft.itematic.core.dispenser.behavior.DispenseBehaviors;
+import net.errorcraft.itematic.core.dispenser.ItematicDispenseBehaviors;
 import net.errorcraft.itematic.core.registries.ItematicRegistries;
 import net.errorcraft.itematic.world.action.Actions;
 import net.errorcraft.itematic.world.entity.spawn.rule.EntitySpawnRuleSets;
@@ -31,7 +31,7 @@ public class VanillaRegistriesExtender {
         WORLD_BUILDER.add(Registries.ITEM, Items::bootstrap)
             .add(ItematicRegistries.ITEM_GROUP_ENTRY_PROVIDER, ItemGroupEntryProviders::bootstrap)
             .add(ItematicRegistries.ACTION, Actions::bootstrap)
-            .add(ItematicRegistries.DISPENSE_BEHAVIOR, DispenseBehaviors::bootstrap)
+            .add(Registries.DISPENSE_BEHAVIOR, ItematicDispenseBehaviors::bootstrap)
             .add(ItematicRegistries.ENTITY_SPAWN_RULE_SET, EntitySpawnRuleSets::bootstrap)
             .add(ItematicRegistries.ITEM_GROUP, ItemGroups::bootstrap)
             .add(Registries.BLOCK_TRANSFORMER, ItematicBlockTransformers::bootstrap);

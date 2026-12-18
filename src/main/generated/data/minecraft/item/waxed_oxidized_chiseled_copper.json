@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:waxed_oxidized_chiseled_copper"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

@@ -4,6 +4,9 @@
       "block": "minecraft:repeating_command_block",
       "operator_only": true
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

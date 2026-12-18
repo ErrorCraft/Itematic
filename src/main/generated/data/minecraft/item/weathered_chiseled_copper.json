@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:weathered_chiseled_copper"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

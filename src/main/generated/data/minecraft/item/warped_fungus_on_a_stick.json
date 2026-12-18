@@ -3,6 +3,9 @@
     "minecraft:damageable": {
       "durability": 100
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 1,
     "minecraft:steering": {
       "target": "#minecraft:warped_fungus_on_a_stick_control_targets"

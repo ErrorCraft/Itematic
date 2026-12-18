@@ -1,7 +1,7 @@
 {
   "behavior": {
     "minecraft:dispensable": {
-      "behavior": "minecraft:glass_bottle"
+      "behavior": "minecraft:fill_glass_bottle"
     },
     "minecraft:stackable": 64
   },

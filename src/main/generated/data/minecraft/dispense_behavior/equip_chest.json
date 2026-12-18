@@ -1,22 +1,28 @@
-{
-  "entry": {
+[
+  {
+    "type": "minecraft:action",
     "action": {
-      "type": "minecraft:sequence",
-      "handler": "minecraft:passing",
-      "entries": [
-        {
-          "action": {
-            "type": "minecraft:equip_horse_with_chest_at_position",
-            "position": "interacted"
+      "action": {
+        "type": "minecraft:sequence",
+        "handler": "minecraft:passing",
+        "entries": [
+          {
+            "action": {
+              "type": "minecraft:equip_horse_with_chest_at_position",
+              "position": "interacted"
+            }
+          },
+          {
+            "action": {
+              "type": "minecraft:decrement_item",
+              "amount": 1
+            }
           }
-        },
-        {
-          "action": {
-            "type": "minecraft:decrement_item",
-            "amount": 1
-          }
-        }
-      ]
+        ]
+      }
     }
+  },
+  {
+    "type": "minecraft:drop_item"
   }
-}
+]

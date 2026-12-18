@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:deepslate_lapis_ore"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

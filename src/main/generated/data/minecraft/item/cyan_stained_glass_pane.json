@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:cyan_stained_glass_pane"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

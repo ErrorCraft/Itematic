@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:lightning_rod"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

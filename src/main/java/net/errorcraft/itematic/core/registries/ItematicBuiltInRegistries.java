@@ -8,6 +8,7 @@ import net.errorcraft.itematic.core.component.provider.number.floats.FloatProvid
 import net.errorcraft.itematic.core.component.provider.number.floats.FloatProviders;
 import net.errorcraft.itematic.core.component.provider.number.ints.IntProvider;
 import net.errorcraft.itematic.core.component.provider.number.ints.IntProviders;
+import net.errorcraft.itematic.core.dispenser.ItematicDispenseBehaviorTypes;
 import net.errorcraft.itematic.mixin.core.registries.BuiltInRegistriesAccessor;
 import net.errorcraft.itematic.util.context.ItematicContextKeySets;
 import net.errorcraft.itematic.world.action.Action;
@@ -115,5 +116,6 @@ public class ItematicBuiltInRegistries {
         ItematicEntitySubPredicates.bootstrap(BuiltInRegistries.ENTITY_SUB_PREDICATE_TYPE);
         ItematicBlockPredicateTypes.bootstrap(BuiltInRegistries.BLOCK_PREDICATE_TYPE);
         ItematicBlockStateProviderTypes.bootstrap(BuiltInRegistries.BLOCK_STATE_PROVIDER_TYPE);
+        ItematicDispenseBehaviorTypes.bootstrap(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE);
     }
 }

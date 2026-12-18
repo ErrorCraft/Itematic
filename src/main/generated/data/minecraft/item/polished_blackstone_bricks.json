@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:polished_blackstone_bricks"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

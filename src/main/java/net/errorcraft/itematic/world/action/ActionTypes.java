@@ -43,11 +43,12 @@ import net.errorcraft.itematic.world.action.actions.TransformBlockStateAction;
 import net.errorcraft.itematic.world.action.actions.TwirlPlayerAction;
 import net.errorcraft.itematic.world.action.actions.UseBucketAction;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 
 public class ActionTypes {
     private ActionTypes() {}
 
-    public static MapCodec<? extends Action<?>> bootstrap(Registry<MapCodec<? extends Action<?>>> registry) {
+    public static void bootstrap(WritableRegistry<MapCodec<? extends Action<?>>> registry) {
         // Items
         Registry.register(registry, "damage_item", DamageItemAction.CODEC);
         Registry.register(registry, "decrement_item", DecrementItemAction.CODEC);
@@ -99,6 +100,6 @@ public class ActionTypes {
 
         // Miscellaneous
         Registry.register(registry, "run_function", RunFunctionAction.CODEC);
-        return Registry.register(registry, "sequence", SequenceAction.CODEC);
+        Registry.register(registry, "sequence", SequenceAction.CODEC);
     }
 }

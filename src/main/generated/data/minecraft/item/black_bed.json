@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:black_bed"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 1
   },
   "display": {

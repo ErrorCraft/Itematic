@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:waxed_exposed_copper_golem_statue"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

@@ -1,6 +1,5 @@
 package net.errorcraft.itematic.core.component;
 
-import net.errorcraft.itematic.core.dispenser.behavior.DispenseBehavior;
 import net.errorcraft.itematic.network.codec.ItematicStreamCodecs;
 import net.errorcraft.itematic.util.ItematicCodecs;
 import net.errorcraft.itematic.world.item.Items;
@@ -66,10 +65,6 @@ public class ItematicDataComponents {
     public static final DataComponentType<Holder<Item>> GRIND_RESULT_ITEM = create(
         builder -> builder.persistent(Item.CODEC)
             .networkSynchronized(Item.STREAM_CODEC)
-    );
-    public static final DataComponentType<Holder<DispenseBehavior>> DISPENSE_BEHAVIOR = create(
-        builder -> builder.persistent(DispenseBehavior.CODEC)
-            .networkSynchronized(DispenseBehavior.STREAM_CODEC)
     );
     public static final DataComponentType<UseDuration> USE_DURATION = create(
         builder -> builder.persistent(UseDuration.CODEC)
@@ -260,13 +255,16 @@ public class ItematicDataComponents {
 
     private ItematicDataComponents() {}
 
+    private static <T> DataComponentType<T> create(UnaryOperator<DataComponentType.Builder<T>> builder) {
+        return builder.apply(DataComponentType.builder()).build();
+    }
+
     public static void bootstrap(Registry<DataComponentType<?>> registry) {
         // Common item data
         Registry.register(registry, "item_bar_style", ITEM_BAR_STYLE);
         Registry.register(registry, "preserve_damaged_item", PRESERVE_DAMAGED_ITEM);
         Registry.register(registry, "enchant_result_item", ENCHANT_RESULT_ITEM);
         Registry.register(registry, "grind_result_item", GRIND_RESULT_ITEM);
-        Registry.register(registry, "dispense_behavior", DISPENSE_BEHAVIOR);
         Registry.register(registry, "use_duration", USE_DURATION);
         Registry.register(registry, "use_passes", USE_PASSES);
         Registry.register(registry, "has_use_particles", HAS_USE_PARTICLES);
@@ -315,9 +313,5 @@ public class ItematicDataComponents {
         Registry.register(registry, "smithing_template_display", SMITHING_TEMPLATE_DISPLAY);
         Registry.register(registry, "provides_suspicious_stew_effects", PROVIDES_SUSPICIOUS_STEW_EFFECTS);
         Registry.register(registry, "banner_base_color", BANNER_BASE_COLOR);
-    }
-
-    private static <T> DataComponentType<T> create(UnaryOperator<DataComponentType.Builder<T>> builder) {
-        return builder.apply(DataComponentType.builder()).build();
     }
 }

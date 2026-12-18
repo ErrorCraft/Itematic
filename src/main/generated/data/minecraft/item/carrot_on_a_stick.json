@@ -3,6 +3,9 @@
     "minecraft:damageable": {
       "durability": 25
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 1,
     "minecraft:steering": {
       "damage_per_use": 7,

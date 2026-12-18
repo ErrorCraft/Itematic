@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:netherite_block"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:immune_to_damage": {
       "damage": "#minecraft:is_fire"
     },

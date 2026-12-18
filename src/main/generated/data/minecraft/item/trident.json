@@ -4,6 +4,9 @@
       "durability": 250,
       "preserve_item": true
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:enchantable": {
       "enchantability": 1
     },

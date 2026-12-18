@@ -7,6 +7,7 @@ import net.errorcraft.itematic.world.item.weapon.melee.behavior.component.Kineti
 import net.errorcraft.itematic.world.item.weapon.melee.behavior.component.PiercingMeleeWeapon;
 import net.errorcraft.itematic.world.item.weapon.melee.behavior.component.SmashingMeleeWeapon;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentType;
 
@@ -22,14 +23,14 @@ public class MeleeWeaponComponents {
 
     private MeleeWeaponComponents() {}
 
-    public static DataComponentType<?> bootstrap(Registry<DataComponentType<?>> registry) {
+    private static <T> DataComponentType<T> create(UnaryOperator<DataComponentType.Builder<T>> builder) {
+        return builder.apply(DataComponentType.builder()).build();
+    }
+
+    public static void bootstrap(WritableRegistry<DataComponentType<?>> registry) {
         Registry.register(registry, "smashing", SMASHING);
         Registry.register(registry, "kinetic", KINETIC);
         Registry.register(registry, "piercing", PIERCING);
-        return Registry.register(registry, "disables_blocking", DISABLES_BLOCKING);
-    }
-
-    private static <T> DataComponentType<T> create(UnaryOperator<DataComponentType.Builder<T>> builder) {
-        return builder.apply(DataComponentType.builder()).build();
+        Registry.register(registry, "disables_blocking", DISABLES_BLOCKING);
     }
 }

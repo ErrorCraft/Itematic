@@ -8,16 +8,17 @@ import net.errorcraft.itematic.world.item.group.entry.entries.PaintingVariantEnt
 import net.errorcraft.itematic.world.item.group.entry.entries.PotionEntry;
 import net.errorcraft.itematic.world.item.group.entry.entries.SuspiciousEffectIngredientEntry;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 
 public class ItemGroupEntryTypes {
     private ItemGroupEntryTypes() {}
 
-    public static MapCodec<? extends ItemGroupEntry<?>> bootstrap(Registry<MapCodec<? extends ItemGroupEntry<?>>> registry) {
+    public static void bootstrap(WritableRegistry<MapCodec<? extends ItemGroupEntry<?>>> registry) {
         Registry.register(registry, "item", ItemEntry.CODEC);
         Registry.register(registry, "enchantment", EnchantmentEntry.CODEC);
         Registry.register(registry, "potion", PotionEntry.CODEC);
         Registry.register(registry, "instrument", InstrumentEntry.CODEC);
         Registry.register(registry, "painting_variant", PaintingVariantEntry.CODEC);
-        return Registry.register(registry, "suspicious_effect_ingredient", SuspiciousEffectIngredientEntry.CODEC);
+        Registry.register(registry, "suspicious_effect_ingredient", SuspiciousEffectIngredientEntry.CODEC);
     }
 }
