@@ -8,10 +8,7 @@ accessible    class    net/minecraft/client/gui/screens/achievement/StatsScreen$
 accessible    class    net/minecraft/client/gui/screens/achievement/StatsScreen$ItemStatisticsList$ItemRow
 accessible    class    net/minecraft/client/gui/screens/achievement/StatsScreen$ItemStatisticsList$ItemRow$ItemRowWidget
 accessible    class    net/minecraft/client/gui/screens/debug/GameModeSwitcherScreen$GameModeIcon
-accessible    class    net/minecraft/client/gui/screens/recipebook/OverlayRecipeComponent$OverlayRecipeButton
-accessible    class    net/minecraft/client/gui/screens/recipebook/OverlayRecipeComponent$OverlayRecipeButton$Pos
 accessible    class    net/minecraft/client/resources/model/ModelBakery$ModelBakerImpl
-accessible    class    net/minecraft/world/entity/animal/feline/Ocelot$OcelotTemptGoal
 accessible    method    net/minecraft/world/item/CreativeModeTab$Builder type (Lnet/minecraft/world/item/CreativeModeTab$Type;)Lnet/minecraft/world/item/CreativeModeTab$Builder;
 accessible    class    net/minecraft/world/level/storage/loot/functions/CopyComponentsFunction$DirectSource
 
