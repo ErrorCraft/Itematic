@@ -1,5 +1,8 @@
 {
   "behavior": {
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:item_holder": {
       "capacity": {
         "denominator": 1,

@@ -3,7 +3,6 @@ package net.errorcraft.itematic.world.action.actions;
 import com.mojang.serialization.MapCodec;
 import net.errorcraft.itematic.world.action.Action;
 import net.errorcraft.itematic.world.action.ActionEntry;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.sequence.handler.SequenceHandler;
 import net.minecraft.core.Holder;
@@ -22,8 +21,8 @@ public record SequenceAction(SequenceHandler<?> handler) implements Action<Seque
     }
 
     @Override
-    public ActionType<SequenceAction> type() {
-        return ActionType.SEQUENCE;
+    public MapCodec<SequenceAction> codec() {
+        return CODEC;
     }
 
     @Override

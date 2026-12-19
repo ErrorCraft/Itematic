@@ -28,6 +28,7 @@
     "minecraft:equipment": {
       "asset_id": "minecraft:diamond",
       "equip_sound": "minecraft:item.armor.equip_diamond",
+      "shearing_sound": "minecraft:item.shears.snip",
       "slot": "chest"
     },
     "minecraft:repairable": {

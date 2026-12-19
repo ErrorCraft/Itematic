@@ -1,5 +1,8 @@
 {
   "behavior": {
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:enchantment_holder": {
       "grind_result_item": "minecraft:book"
     },

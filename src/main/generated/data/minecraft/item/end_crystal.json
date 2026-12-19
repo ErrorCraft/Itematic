@@ -1,5 +1,8 @@
 {
   "behavior": {
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:entity": {
       "entity": {
         "entity": "minecraft:end_crystal",

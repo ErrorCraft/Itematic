@@ -1,0 +1,24 @@
+{
+  "behavior": {
+    "minecraft:dispensable": {
+      "behavior": "minecraft:spawn_entity_from_item"
+    },
+    "minecraft:entity": {
+      "allow_spawner_modification": true,
+      "allow_spawning_offspring": true,
+      "entity": {
+        "allow_item_data": true,
+        "entity": "minecraft:frostbite"
+      },
+      "passes": [
+        "block",
+        "fluid"
+      ]
+    },
+    "minecraft:stackable": 64
+  },
+  "display": {
+    "model": "minecraft:frostbite_spawn_egg",
+    "translation_key": "item.minecraft.frostbite_spawn_egg"
+  }
+}

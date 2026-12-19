@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.LodestoneTracker;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -15,8 +16,9 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Optional;
+import java.util.Set;
 
-public class SetItemPointerLocationItemModifier extends LootItemConditionalFunction {
+public class SetItemPointerLocationItemModifier extends LootItemConditionalFunction.ContextUser {
     public static final MapCodec<SetItemPointerLocationItemModifier> CODEC = RecordCodecBuilder.mapCodec(instance -> commonFields(instance).and(
         PositionTarget.CODEC.fieldOf("position").forGetter(setItemPointerLocation -> setItemPointerLocation.position)
     ).apply(instance, SetItemPointerLocationItemModifier::new));
@@ -33,7 +35,7 @@ public class SetItemPointerLocationItemModifier extends LootItemConditionalFunct
     }
 
     @Override
-    public MapCodec<? extends LootItemConditionalFunction> codec() {
+    public MapCodec<? extends ContextUser> codec() {
         return CODEC;
     }
 
@@ -55,5 +57,10 @@ public class SetItemPointerLocationItemModifier extends LootItemConditionalFunct
             )
         );
         return stack;
+    }
+
+    @Override
+    public Set<ContextKey<?>> getRequiredParams() {
+        return Set.of(this.position.contextParam());
     }
 }

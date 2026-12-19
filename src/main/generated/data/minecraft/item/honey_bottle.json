@@ -1,6 +1,9 @@
 {
   "behavior": {
     "minecraft:consumable": {},
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:food": {
       "can_always_eat": true,
       "nutrition": 6,

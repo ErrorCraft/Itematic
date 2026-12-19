@@ -5,7 +5,7 @@ import net.errorcraft.itematic.core.component.ItematicDataComponents;
 import net.errorcraft.itematic.world.entity.spawn.EntitySpawner;
 import net.errorcraft.itematic.world.item.behavior.ItemBehavior;
 import net.errorcraft.itematic.world.item.component.Bucket;
-import net.errorcraft.itematic.world.item.placement.block.picker.pickers.SimpleBlockPicker;
+import net.errorcraft.itematic.world.item.placement.block.picker.pickers.Simple;
 import net.errorcraft.itematic.world.level.modification.modifications.DrainFluid;
 import net.errorcraft.itematic.world.level.modification.modifications.None;
 import net.errorcraft.itematic.world.level.modification.modifications.PlaceBlock;
@@ -67,7 +67,7 @@ public record BucketItemBehavior(Bucket bucket) implements ItemBehavior {
     public static BucketItemBehavior placeBlock(Holder<Block> block, Holder<SoundEvent> placeSound, HolderGetter<Item> items) {
         return new BucketItemBehavior(
             new Bucket(
-                new PlaceBlock(new SimpleBlockPicker(block), placeSound, items.getOrThrow(ItemIds.BUCKET)),
+                new PlaceBlock(new Simple(block), placeSound, items.getOrThrow(ItemIds.BUCKET)),
                 Optional.empty()
             )
         );

@@ -1,37 +1,39 @@
-{
-  "dispense_as_item_on_failure": false,
-  "entry": {
+[
+  {
+    "type": "minecraft:action",
     "action": {
-      "type": "minecraft:sequence",
-      "handler": "minecraft:passing",
-      "entries": [
-        {
-          "action": {
-            "type": "minecraft:sequence",
-            "handler": "minecraft:first_to_succeed",
-            "entries": [
-              {
-                "action": {
-                  "type": "minecraft:place_carved_pumpkin",
-                  "position": "interacted"
+      "action": {
+        "type": "minecraft:sequence",
+        "handler": "minecraft:passing",
+        "entries": [
+          {
+            "action": {
+              "type": "minecraft:sequence",
+              "handler": "minecraft:first_to_succeed",
+              "entries": [
+                {
+                  "action": {
+                    "type": "minecraft:place_carved_pumpkin",
+                    "position": "interacted"
+                  }
+                },
+                {
+                  "action": {
+                    "type": "minecraft:equip_entity_at_position",
+                    "position": "interacted"
+                  }
                 }
-              },
-              {
-                "action": {
-                  "type": "minecraft:equip_entity_at_position",
-                  "position": "interacted"
-                }
-              }
-            ]
+              ]
+            }
+          },
+          {
+            "action": {
+              "type": "minecraft:decrement_item",
+              "amount": 1
+            }
           }
-        },
-        {
-          "action": {
-            "type": "minecraft:decrement_item",
-            "amount": 1
-          }
-        }
-      ]
+        ]
+      }
     }
   }
-}
+]

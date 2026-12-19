@@ -1,9 +1,11 @@
-{
-  "dispense_as_item_on_failure": false,
-  "entry": {
+[
+  {
+    "type": "minecraft:action",
     "action": {
-      "type": "minecraft:invoke_item_event",
-      "event": "minecraft:use_on_block"
+      "action": {
+        "type": "minecraft:invoke_item_event",
+        "event": "minecraft:use_on_block"
+      }
     }
   }
-}
+]

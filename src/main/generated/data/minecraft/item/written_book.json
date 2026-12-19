@@ -1,5 +1,8 @@
 {
   "behavior": {
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 16
   },
   "display": {

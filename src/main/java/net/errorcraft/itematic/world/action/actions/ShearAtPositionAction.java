@@ -2,9 +2,8 @@ package net.errorcraft.itematic.world.action.actions;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.errorcraft.itematic.mixin.core.dispenser.ShearsDispenseItemBehaviorAccessor;
+import net.errorcraft.itematic.mixin.core.dispenser.ShearDispenseBehaviorAccessor;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.errorcraft.itematic.world.item.ItemStacks;
@@ -23,8 +22,8 @@ public record ShearAtPositionAction(PositionTarget position) implements Action<S
     }
 
     @Override
-    public ActionType<ShearAtPositionAction> type() {
-        return ActionType.SHEAR_AT_POSITION;
+    public MapCodec<ShearAtPositionAction> codec() {
+        return CODEC;
     }
 
     @Override
@@ -39,7 +38,7 @@ public record ShearAtPositionAction(PositionTarget position) implements Action<S
         }
 
         ItemStack tool = context.getOrDefault(LootContextParams.TOOL, ItemStacks::fromItemInstance, ItemStack.EMPTY);
-        return ShearsDispenseItemBehaviorAccessor.tryShearBeehive(level, tool, pos)
-            || ShearsDispenseItemBehaviorAccessor.tryShearEntity(level, pos, tool);
+        return ShearDispenseBehaviorAccessor.tryShearBeehive(level, tool, pos)
+            || ShearDispenseBehaviorAccessor.tryShearEntity(level, pos, tool);
     }
 }

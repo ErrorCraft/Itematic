@@ -56,7 +56,7 @@ public class BrushTestSuite {
         player.setItemInHand(InteractionHand.MAIN_HAND, brush);
         level.addFreshEntity(player);
         TestUtil.interactWithBlock(helper, player, Direction.UP, BLOCK_POSITION);
-        helper.succeedOnTickWhen(1, () -> Assert.isFalse(
+        helper.succeedIf(() -> Assert.isFalse(
             helper,
             player.isUsingItem(),
             () -> "Expected Player not to have started using a Brush"

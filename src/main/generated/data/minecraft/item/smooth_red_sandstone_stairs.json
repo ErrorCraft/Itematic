@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:smooth_red_sandstone_stairs"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

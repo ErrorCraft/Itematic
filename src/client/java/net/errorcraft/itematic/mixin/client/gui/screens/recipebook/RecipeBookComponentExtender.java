@@ -2,8 +2,10 @@ package net.errorcraft.itematic.mixin.client.gui.screens.recipebook;
 
 import net.errorcraft.itematic.access.client.gui.screens.recipebook.RecipeBookComponentAccess;
 import net.errorcraft.itematic.world.level.ItemAccess;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.gui.screens.recipebook.SearchRecipeBookCategory;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.references.ItemIds;
 import net.minecraft.resources.ResourceKey;
@@ -20,7 +22,43 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Optional;
 
+@Mixin(RecipeBookComponent.class)
 public class RecipeBookComponentExtender {
+    @Redirect(
+        method = {
+            "lambda$updateTabs$0",
+            "lambda$updateTabs$1"
+        },
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent$TabInfo;primaryIcon()Lnet/minecraft/world/item/ItemStack;"
+        )
+    )
+    private static ItemStack primaryIcon(RecipeBookComponent.TabInfo instance) {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null) {
+            return ItemStack.EMPTY;
+        }
+
+        return instance.itematic$primaryIconItem(level.itematic$itemAccess());
+    }
+
+    @Redirect(
+        method = "updateTabs",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent$TabInfo;secondaryIcon()Ljava/util/Optional;"
+        )
+    )
+    private Optional<ItemStack> secondaryIcon(RecipeBookComponent.TabInfo instance) {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null) {
+            return Optional.empty();
+        }
+
+        return instance.itematic$secondaryIconItem(level.itematic$itemAccess());
+    }
+
     @Mixin(RecipeBookComponent.TabInfo.class)
     public static class TabInfoExtender implements RecipeBookComponentAccess.TabInfoAccess {
         @Unique

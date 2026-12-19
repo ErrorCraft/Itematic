@@ -1,0 +1,51 @@
+[
+  {
+    "type": "minecraft:action",
+    "action": {
+      "action": {
+        "type": "minecraft:sequence",
+        "handler": "minecraft:first_to_pass_requirements",
+        "entries": [
+          {
+            "action": [
+              {
+                "action": {
+                  "type": "minecraft:take_honey",
+                  "position": "interacted"
+                }
+              },
+              {
+                "action": {
+                  "type": "minecraft:exchange_item",
+                  "item": {
+                    "id": "minecraft:honey_bottle"
+                  }
+                }
+              }
+            ],
+            "requirements": {
+              "type": "minecraft:location_check",
+              "position": "interacted",
+              "predicate": {
+                "block": {
+                  "state": {
+                    "honey_level": "5"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "action": {
+              "type": "minecraft:invoke_item_event",
+              "event": "minecraft:use_on_block"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "minecraft:drop_item"
+  }
+]

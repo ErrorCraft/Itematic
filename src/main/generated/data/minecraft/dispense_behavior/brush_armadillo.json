@@ -1,0 +1,25 @@
+[
+  {
+    "type": "minecraft:action",
+    "action": {
+      "action": {
+        "type": "minecraft:sequence",
+        "handler": "minecraft:passing",
+        "entries": [
+          {
+            "action": {
+              "type": "minecraft:brush_armadillo_at_position",
+              "position": "interacted"
+            }
+          },
+          {
+            "action": {
+              "type": "minecraft:damage_item",
+              "amount": 16
+            }
+          }
+        ]
+      }
+    }
+  }
+]

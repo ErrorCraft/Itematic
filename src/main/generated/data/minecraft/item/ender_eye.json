@@ -1,6 +1,9 @@
 {
   "behavior": {
     "minecraft:block_transformer": "minecraft:fill_end_portal_frame",
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:projectile": {
       "entity": "minecraft:eye_of_ender"
     },

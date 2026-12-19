@@ -8,6 +8,9 @@
         "other_block": "minecraft:dead_bubble_coral_wall_fan"
       }
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

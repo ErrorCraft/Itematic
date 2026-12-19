@@ -3,7 +3,6 @@ package net.errorcraft.itematic.world.action.actions;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.minecraft.core.BlockPos;
@@ -25,8 +24,8 @@ public record LightEndPortalAction(PositionTarget position) implements Action<Li
     }
 
     @Override
-    public ActionType<LightEndPortalAction> type() {
-        return ActionType.LIGHT_END_PORTAL;
+    public MapCodec<LightEndPortalAction> codec() {
+        return CODEC;
     }
 
     @Override

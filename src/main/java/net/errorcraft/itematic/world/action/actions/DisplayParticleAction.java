@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.util.ItematicCodecs;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.errorcraft.itematic.world.phys.Vec3Provider;
@@ -33,8 +32,8 @@ public record DisplayParticleAction(PositionTarget position, ParticleOptions par
     }
 
     @Override
-    public ActionType<DisplayParticleAction> type() {
-        return ActionType.DISPLAY_PARTICLE;
+    public MapCodec<DisplayParticleAction> codec() {
+        return CODEC;
     }
 
     @Override

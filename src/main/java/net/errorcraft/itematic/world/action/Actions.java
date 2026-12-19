@@ -18,10 +18,10 @@ import net.errorcraft.itematic.world.action.actions.SetBlockStateAction;
 import net.errorcraft.itematic.world.action.actions.SwingHandAction;
 import net.errorcraft.itematic.world.action.actions.TransformBlockStateAction;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
-import net.errorcraft.itematic.world.action.sequence.handler.handlers.FirstToPassRequirementsSequenceHandler;
-import net.errorcraft.itematic.world.action.sequence.handler.handlers.FirstToSucceedSequenceHandler;
-import net.errorcraft.itematic.world.action.sequence.handler.handlers.PassingSequenceHandler;
-import net.errorcraft.itematic.world.action.sequence.handler.handlers.UncheckedSequenceHandler;
+import net.errorcraft.itematic.world.action.sequence.handler.handlers.FirstToPassRequirements;
+import net.errorcraft.itematic.world.action.sequence.handler.handlers.FirstToSucceed;
+import net.errorcraft.itematic.world.action.sequence.handler.handlers.Passing;
+import net.errorcraft.itematic.world.action.sequence.handler.handlers.Unchecked;
 import net.errorcraft.itematic.world.item.component.BlockItemStatePropertiesBuilder;
 import net.errorcraft.itematic.world.level.levelgen.feature.stateproviders.ApplyPropertiesProvider;
 import net.errorcraft.itematic.world.level.levelgen.feature.stateproviders.MapBlockProvider;
@@ -107,7 +107,7 @@ public class Actions {
                                 )
                         )
                 ),
-                PassingSequenceHandler.builder()
+                Passing.builder()
                     .add(
                         TransformBlockStateAction.of(
                             PositionTarget.INTERACTED,
@@ -125,7 +125,7 @@ public class Actions {
                             .build()
                     )
                     .add(
-                        FirstToPassRequirementsSequenceHandler.builder()
+                        FirstToPassRequirements.builder()
                             .add(
                                 LocationCheckPredicates.builder(
                                     PositionTarget.INTERACTED,
@@ -147,7 +147,7 @@ public class Actions {
             FLATTEN_GROUND,
             ActionEntry.of(
                 setBlockConditions(blocks, builder -> builder.of(blocks, ItematicBlockTags.FLATTENABLE_INTO_DIRT_PATH)),
-                PassingSequenceHandler.builder()
+                Passing.builder()
                     .add(
                         SetBlockStateAction.of(
                             PositionTarget.INTERACTED,
@@ -166,9 +166,9 @@ public class Actions {
         context.register(
             LIGHT_BLOCK,
             ActionEntry.of(
-            PassingSequenceHandler.builder()
+            Passing.builder()
                 .add(
-                    FirstToPassRequirementsSequenceHandler.builder()
+                    FirstToPassRequirements.builder()
                         .add(
                             AllOfCondition.allOf(
                                 LocationCheckPredicates.builder(
@@ -210,7 +210,7 @@ public class Actions {
                                     .setBlock(BlockPredicate.Builder.block()
                                         .of(blocks, blocks.getOrThrow(BlockItemIds.TNT.block()).value()))
                             ),
-                            PassingSequenceHandler.builder()
+                            Passing.builder()
                                 .add(PrimeTntAction.of(PositionTarget.INTERACTED))
                                 .add(
                                     PlaySoundAction.of(
@@ -228,7 +228,7 @@ public class Actions {
         context.register(
             MARK_BANNER_ON_MAP,
             ActionEntry.of(
-                PassingSequenceHandler.builder()
+                Passing.builder()
                     .add(MarkBannerOnItemAction.of(PositionTarget.INTERACTED))
                     .add(SwingHandAction.of(LootContext.EntityTarget.THIS))
             )
@@ -236,7 +236,7 @@ public class Actions {
         context.register(
             SCRAPE_COPPER_OFF,
             ActionEntry.of(
-                PassingSequenceHandler.builder()
+                Passing.builder()
                     .add(
                         mapBlocks(
                             WeatheringCopper.PREVIOUS_BY_BLOCK.get().entrySet(),
@@ -255,7 +255,7 @@ public class Actions {
         context.register(
             STRIP_WOOD,
             ActionEntry.of(
-                PassingSequenceHandler.builder()
+                Passing.builder()
                     .add(
                         TransformBlockStateAction.of(
                             PositionTarget.INTERACTED,
@@ -322,7 +322,7 @@ public class Actions {
                                 .of(blocks, blocks.getOrThrow(BlockItemIds.ROOTED_DIRT.block()).value())
                         )
                 ),
-                PassingSequenceHandler.builder()
+                Passing.builder()
                     .add(
                         SetBlockStateAction.of(
                             PositionTarget.INTERACTED,
@@ -341,8 +341,8 @@ public class Actions {
         context.register(
             UNWAX_BLOCK,
             ActionEntry.of(
-                PassingSequenceHandler.builder()
-                    .add(FirstToSucceedSequenceHandler.of(actions.getOrThrow(ActionTags.UNWAX_BLOCK)))
+                Passing.builder()
+                    .add(FirstToSucceed.of(actions.getOrThrow(ActionTags.UNWAX_BLOCK)))
                     .add(
                         PlaySoundAction.of(
                             PositionTarget.INTERACTED,
@@ -364,8 +364,8 @@ public class Actions {
         context.register(
             USE_AXE_ON_BLOCK,
             ActionEntry.of(
-                PassingSequenceHandler.builder()
-                    .add(FirstToSucceedSequenceHandler.of(actions.getOrThrow(ActionTags.USE_AXE_ON_BLOCK)))
+                Passing.builder()
+                    .add(FirstToSucceed.of(actions.getOrThrow(ActionTags.USE_AXE_ON_BLOCK)))
                     .add(DamageItemAction.of(1))
                     .add(SwingHandAction.of(LootContext.EntityTarget.THIS))
             )
@@ -373,8 +373,8 @@ public class Actions {
         context.register(
             USE_HOE_ON_BLOCK,
             ActionEntry.of(
-                PassingSequenceHandler.builder()
-                    .add(FirstToPassRequirementsSequenceHandler.of(actions.getOrThrow(ActionTags.USE_HOE_ON_BLOCK)))
+                Passing.builder()
+                    .add(FirstToPassRequirements.of(actions.getOrThrow(ActionTags.USE_HOE_ON_BLOCK)))
                     .add(DamageItemAction.of(1))
                     .add(SwingHandAction.of(LootContext.EntityTarget.THIS))
                     .add(PlaySoundAction.of(PositionTarget.INTERACTED, soundEvents.getOrThrow(SoundEventIds.HOE_TILL), SoundSource.BLOCKS))
@@ -386,8 +386,8 @@ public class Actions {
                 InvertedLootItemCondition.invert(
                     SideCheckPredicate.builder(Direction.DOWN)
                 ),
-                PassingSequenceHandler.builder()
-                    .add(FirstToPassRequirementsSequenceHandler.of(actions.getOrThrow(ActionTags.USE_SHOVEL_ON_BLOCK)))
+                Passing.builder()
+                    .add(FirstToPassRequirements.of(actions.getOrThrow(ActionTags.USE_SHOVEL_ON_BLOCK)))
                     .add(DamageItemAction.of(1))
                     .add(SwingHandAction.of(LootContext.EntityTarget.THIS))
             )
@@ -395,8 +395,8 @@ public class Actions {
         context.register(
             WAX_BLOCK,
             ActionEntry.of(
-                PassingSequenceHandler.builder()
-                    .add(FirstToSucceedSequenceHandler.of(actions.getOrThrow(ActionTags.WAX_BLOCK)))
+                Passing.builder()
+                    .add(FirstToSucceed.of(actions.getOrThrow(ActionTags.WAX_BLOCK)))
                     .add(
                         PlaySoundAction.of(
                             PositionTarget.INTERACTED,
@@ -430,7 +430,7 @@ public class Actions {
                             )
                     )
             ),
-            PassingSequenceHandler.builder()
+            Passing.builder()
                 .add(SetBlockStateAction.of(PositionTarget.INTERACTED, blocks.getOrThrow(pottedBlock)))
                 .add(InvokeGameEventAction.of(GameEvent.BLOCK_CHANGE, PositionTarget.INTERACTED, LootContext.EntityTarget.THIS))
                 .add(IncrementStatAction.of(LootContext.EntityTarget.THIS, Stats.CUSTOM.get(Stats.POT_FLOWER)))
@@ -461,9 +461,9 @@ public class Actions {
         );
     }
 
-    private static UncheckedSequenceHandler.Builder campfireParticles(boolean signal) {
+    private static Unchecked.Builder campfireParticles(boolean signal) {
         SimpleParticleType type = signal ? ParticleTypes.CAMPFIRE_SIGNAL_SMOKE : ParticleTypes.CAMPFIRE_COSY_SMOKE;
-        return UncheckedSequenceHandler.builder()
+        return Unchecked.builder()
             .add(DisplayParticleAction.builder(PositionTarget.INTERACTED, type)
                 .count(20)
                 .offset(Vec3Provider.of(

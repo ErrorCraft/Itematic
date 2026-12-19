@@ -4,6 +4,9 @@
       "layers": "minecraft:compostable/medium_high"
     },
     "minecraft:consumable": {},
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:food": {
       "nutrition": 2,
       "saturation": 0.4

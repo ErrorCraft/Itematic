@@ -4,8 +4,8 @@ import com.mojang.serialization.Codec;
 import net.errorcraft.itematic.core.component.ItematicDataComponents;
 import net.errorcraft.itematic.world.item.behavior.ItemBehavior;
 import net.errorcraft.itematic.world.item.component.BlockPlacerComponent;
-import net.errorcraft.itematic.world.item.placement.block.picker.pickers.AttachedToSideBlockPicker;
-import net.errorcraft.itematic.world.item.placement.block.picker.pickers.SimpleBlockPicker;
+import net.errorcraft.itematic.world.item.placement.block.picker.pickers.AttachedToSide;
+import net.errorcraft.itematic.world.item.placement.block.picker.pickers.Simple;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentMap;
@@ -22,7 +22,7 @@ public record BlockItemBehavior(BlockPlacerComponent blockPlacer) implements Ite
     public static BlockItemBehavior of(Holder<Block> block) {
         return new BlockItemBehavior(
             new BlockPlacerComponent(
-                new SimpleBlockPicker(block),
+                new Simple(block),
                 false,
                 BlockPlacerComponent.Pass.DEFAULT_PASSES
             )
@@ -32,7 +32,7 @@ public record BlockItemBehavior(BlockPlacerComponent blockPlacer) implements Ite
     public static BlockItemBehavior of(Holder<Block> block, BlockPlacerComponent.Pass... passes) {
         return new BlockItemBehavior(
             new BlockPlacerComponent(
-                new SimpleBlockPicker(block),
+                new Simple(block),
                 false,
                 Set.of(passes)
             )
@@ -42,7 +42,7 @@ public record BlockItemBehavior(BlockPlacerComponent blockPlacer) implements Ite
     public static BlockItemBehavior operator(Holder<Block> block) {
         return new BlockItemBehavior(
             new BlockPlacerComponent(
-                new SimpleBlockPicker(block),
+                new Simple(block),
                 true,
                 BlockPlacerComponent.Pass.DEFAULT_PASSES
             )
@@ -52,7 +52,7 @@ public record BlockItemBehavior(BlockPlacerComponent blockPlacer) implements Ite
     public static BlockItemBehavior attachedToSide(Holder<Block> attachedBlock, Holder<Block> otherBlock, Direction attachedSide) {
         return new BlockItemBehavior(
             new BlockPlacerComponent(
-                new AttachedToSideBlockPicker(attachedBlock, otherBlock, attachedSide),
+                new AttachedToSide(attachedBlock, otherBlock, attachedSide),
                 false,
                 BlockPlacerComponent.Pass.DEFAULT_PASSES
             )

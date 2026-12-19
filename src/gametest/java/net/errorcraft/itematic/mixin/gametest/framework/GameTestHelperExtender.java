@@ -28,6 +28,7 @@ public abstract class GameTestHelperExtender {
     )
     private Player setPlayerData(Player original, GameType gameType) {
         original.setPos(this.absoluteVec(Vec3.ZERO));
+        original.setYRot(0.0f);
         gameType.updatePlayerAbilities(original.getAbilities());
         return original;
     }

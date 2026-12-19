@@ -18,8 +18,9 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Optional;
+import java.util.Set;
 
-public class FillMapItemModifier extends LootItemConditionalFunction {
+public class FillMapItemModifier extends LootItemConditionalFunction.ContextUser {
     private static final Codec<LootContextArg<BlockPos>> BLOCK_POS_GETTER_CODEC = LootContextArg.createArgCodec(builder -> builder
         .anyEntity(EntitySource::new)
         .anyOf(PositionTarget.values(), positionTarget -> new PositionSource(positionTarget.contextParam()))
@@ -55,7 +56,7 @@ public class FillMapItemModifier extends LootItemConditionalFunction {
     }
 
     @Override
-    public MapCodec<? extends LootItemConditionalFunction> codec() {
+    public MapCodec<? extends ContextUser> codec() {
         return CODEC;
     }
 
@@ -76,6 +77,11 @@ public class FillMapItemModifier extends LootItemConditionalFunction {
             this.unlimitedTracking
         );
         return stack;
+    }
+
+    @Override
+    public Set<ContextKey<?>> getRequiredParams() {
+        return Set.of(this.position.contextParam());
     }
 
     private record EntitySource(ContextKey<? extends Entity> contextParam) implements LootContextArg.Getter<Entity, BlockPos> {

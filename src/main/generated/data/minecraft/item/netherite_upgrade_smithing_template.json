@@ -1,5 +1,8 @@
 {
   "behavior": {
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:smithing_template_display": "minecraft:netherite_upgrade",
     "minecraft:stackable": 64
   },

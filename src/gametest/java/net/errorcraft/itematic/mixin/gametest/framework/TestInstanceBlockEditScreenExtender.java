@@ -13,7 +13,7 @@ public class TestInstanceBlockEditScreenExtender {
         method = "init",
         at = @At(
             value = "FIELD",
-            target = "Lnet/minecraft/SharedConstants;IS_RUNNING_IN_IDE:Z",
+            target = "Lnet/minecraft/util/DevUtil;IS_RUNNING_IN_IDE:Z",
             opcode = Opcodes.GETSTATIC
         )
     )

@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:snow"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

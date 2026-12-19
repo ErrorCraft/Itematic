@@ -1,6 +1,9 @@
 {
   "behavior": {
     "minecraft:consumable": {},
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64,
     "minecraft:useable": {
       "animation": "drink",

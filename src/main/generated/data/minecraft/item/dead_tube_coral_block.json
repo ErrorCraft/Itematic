@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:dead_tube_coral_block"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

@@ -58,18 +58,7 @@ public abstract class WanderingTraderExtender extends MobExtender {
     }
 
     @WrapOperation(
-        method = "mobInteract",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/world/item/ItemStack;is(Ljava/lang/Object;)Z"
-        )
-    )
-    private boolean isVillagerSpawnEggCheckId(ItemStack instance, Object object, Operation<Boolean> original) {
-        return instance.is(ItemIds.VILLAGER_SPAWN_EGG);
-    }
-
-    @WrapOperation(
-        method = "getConsumeSound",
+        method = "getConsumeSoundOverride",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;is(Ljava/lang/Object;)Z"

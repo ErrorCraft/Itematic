@@ -1,5 +1,8 @@
 {
   "behavior": {
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:immune_to_damage": {
       "damage": "#minecraft:is_explosion"
     },

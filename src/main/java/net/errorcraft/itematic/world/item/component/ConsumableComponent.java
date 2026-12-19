@@ -6,7 +6,7 @@ import io.netty.buffer.ByteBuf;
 import net.errorcraft.itematic.util.context.ItematicContextKeys;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.ItemStackExchanger;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -44,7 +44,7 @@ public record ConsumableComponent(int amount) implements UseableListener.Finishe
                 .add(LootContextParams.TOOL, stack)
                 .add(ItematicContextKeys.HAND, user.getUsedItemHand())
                 .build();
-            stack.itematic$invokeEvent(ItemEvent.CONSUME_ITEM, context);
+            stack.itematic$invokeEvent(ItemEvents.CONSUME_ITEM, context);
         }
 
         user.gameEvent(stack.getUseAnimation() == ItemUseAnimation.DRINK ? GameEvent.DRINK : GameEvent.EAT);

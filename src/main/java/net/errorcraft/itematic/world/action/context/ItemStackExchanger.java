@@ -1,7 +1,7 @@
 package net.errorcraft.itematic.world.action.context;
 
 import net.minecraft.core.Direction;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.dispenser.DropItemDispenseBehavior;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -46,7 +46,7 @@ public class ItemStackExchanger {
     public static ItemStackExchanger forDispenser(Level level, Direction side, Vec3 pos, ItemStack initialStack) {
         return new ItemStackExchanger(
             _ -> true,
-            stack -> DefaultDispenseItemBehavior.spawnItem(level, stack, 6, side, pos),
+            stack -> DropItemDispenseBehavior.spawnItem(level, stack, 6, side, pos),
             initialStack
         );
     }

@@ -24,10 +24,12 @@
       "behavior": "minecraft:equip_entity_head"
     },
     "minecraft:equipment": {
+      "equip_sound": "minecraft:item.armor.equip_generic",
       "mob_visibility": {
         "targeting_entity_types": "minecraft:skeleton",
         "visibility": 0.5
       },
+      "shearing_sound": "minecraft:item.shears.snip",
       "slot": "head",
       "swappable": false
     },

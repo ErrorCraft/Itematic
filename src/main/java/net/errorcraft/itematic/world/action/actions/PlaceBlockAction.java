@@ -3,12 +3,11 @@ package net.errorcraft.itematic.world.action.actions;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.errorcraft.itematic.world.item.placement.block.BlockPlacer;
 import net.errorcraft.itematic.world.item.placement.block.picker.BlockPicker;
-import net.errorcraft.itematic.world.item.placement.block.picker.pickers.SimpleBlockPicker;
+import net.errorcraft.itematic.world.item.placement.block.picker.pickers.Simple;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.Block;
@@ -23,12 +22,12 @@ public record PlaceBlockAction(BlockPicker<?> block, PositionTarget position, Op
     ).apply(instance, PlaceBlockAction::new));
 
     public static PlaceBlockAction of(Holder<Block> block, PositionTarget position) {
-        return new PlaceBlockAction(new SimpleBlockPicker(block), position, Optional.empty());
+        return new PlaceBlockAction(new Simple(block), position, Optional.empty());
     }
 
     @Override
-    public ActionType<PlaceBlockAction> type() {
-        return ActionType.PLACE_BLOCK;
+    public MapCodec<PlaceBlockAction> codec() {
+        return CODEC;
     }
 
     @Override

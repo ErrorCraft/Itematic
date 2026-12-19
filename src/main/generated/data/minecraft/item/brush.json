@@ -7,7 +7,7 @@
       "durability": 64
     },
     "minecraft:dispensable": {
-      "behavior": "minecraft:brush"
+      "behavior": "minecraft:brush_armadillo"
     },
     "minecraft:stackable": 1,
     "minecraft:useable": {
@@ -15,7 +15,10 @@
       "passes": [
         "block"
       ],
-      "ticks": 200
+      "ticks": {
+        "type": "minecraft:brush",
+        "amount": 200
+      }
     }
   },
   "display": {
