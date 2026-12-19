@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
@@ -32,8 +31,8 @@ public record AddStatusEffectsAction(LootContext.EntityTarget entity, List<Statu
     }
 
     @Override
-    public ActionType<AddStatusEffectsAction> type() {
-        return ActionType.ADD_STATUS_EFFECTS;
+    public MapCodec<AddStatusEffectsAction> codec() {
+        return CODEC;
     }
 
     @Override

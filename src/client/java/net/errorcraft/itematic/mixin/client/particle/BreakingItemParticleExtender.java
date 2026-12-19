@@ -40,18 +40,4 @@ public class BreakingItemParticleExtender {
             return level.itematic$createStackTemplate(BlockItemIds.COBWEB.item());
         }
     }
-
-    @Mixin(BreakingItemParticle.SnowballProvider.class)
-    public static class SnowballProviderExtender {
-        @WrapOperation(
-            method = "createParticle(Lnet/minecraft/core/particles/SimpleParticleType;Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDDLnet/minecraft/util/RandomSource;)Lnet/minecraft/client/particle/Particle;",
-            at = @At(
-                value = "NEW",
-                target = "(Lnet/minecraft/world/item/Item;)Lnet/minecraft/world/item/ItemStackTemplate;"
-            )
-        )
-        private ItemStackTemplate newItemStackTemplateForSnowballUseCreateStackTemplate(Item item, Operation<ItemStackTemplate> original, @Local(name = "level", argsOnly = true) ClientLevel level) {
-            return level.itematic$createStackTemplate(ItemIds.SNOWBALL);
-        }
-    }
 }

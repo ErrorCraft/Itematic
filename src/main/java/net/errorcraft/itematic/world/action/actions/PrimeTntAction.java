@@ -3,7 +3,6 @@ package net.errorcraft.itematic.world.action.actions;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.minecraft.core.BlockPos;
@@ -25,8 +24,8 @@ public record PrimeTntAction(PositionTarget position) implements Action<PrimeTnt
     }
 
     @Override
-    public ActionType<PrimeTntAction> type() {
-        return ActionType.PRIME_TNT;
+    public MapCodec<PrimeTntAction> codec() {
+        return CODEC;
     }
 
     @Override

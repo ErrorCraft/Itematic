@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:yellow_terracotta"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

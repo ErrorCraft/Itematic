@@ -8,6 +8,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
+
 import java.util.List;
 
 public record ItemBarStyle(ProgressProvider progress, ColorProvider color, List<Identifier> textures) {

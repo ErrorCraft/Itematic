@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:purple_concrete_stairs"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

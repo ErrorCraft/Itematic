@@ -1,6 +1,9 @@
 {
   "behavior": {
     "minecraft:debug_stick": {},
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 1
   },
   "display": {

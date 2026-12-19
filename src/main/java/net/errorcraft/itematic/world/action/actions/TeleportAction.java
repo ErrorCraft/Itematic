@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderSet;
@@ -41,8 +40,8 @@ public record TeleportAction(int distance, LootContext.EntityTarget entity, Opti
     }
 
     @Override
-    public ActionType<TeleportAction> type() {
-        return ActionType.TELEPORT;
+    public MapCodec<TeleportAction> codec() {
+        return CODEC;
     }
 
     @Override

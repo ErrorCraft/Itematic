@@ -32,7 +32,7 @@ public class ItemHolderItemComponentTestSuite {
         Inventory inventory = player.getInventory();
         ItemStack bundle = level.itematic$createStack(ItemIds.BUNDLE);
         inventory.add(SLOT, level.itematic$createStack(ItemIds.STICK));
-        Slot slot = new Slot(inventory, SLOT, 0, 0);
+        Slot slot = new Slot(inventory, SLOT, 0, 0, Slot.Section.HOTBAR);
         helper.succeedIf(() -> {
             Assert.isTrue(
                 helper,
@@ -58,7 +58,7 @@ public class ItemHolderItemComponentTestSuite {
         Inventory inventory = player.getInventory();
         ItemStack bundle = level.itematic$createStack(ItemIds.BUNDLE);
         addToBundleContents(helper, bundle, level.itematic$createStack(ItemIds.STICK));
-        Slot slot = new Slot(inventory, SLOT, 0, 0);
+        Slot slot = new Slot(inventory, SLOT, 0, 0, Slot.Section.HOTBAR);
         helper.succeedIf(() -> {
             Assert.isTrue(
                 helper,
@@ -80,7 +80,7 @@ public class ItemHolderItemComponentTestSuite {
     public void leftClickingOnItemHolderWithStackAddsStackToItemHolder(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         ServerLevel level = helper.getLevel();
-        Slot inventorySlot = new Slot(player.getInventory(), SLOT, 0, 0);
+        Slot inventorySlot = new Slot(player.getInventory(), SLOT, 0, 0, Slot.Section.HOTBAR);
         inventorySlot.setByPlayer(level.itematic$createStack(ItemIds.BUNDLE));
         SlotAccess carriedSlot = Objects.requireNonNull(player.getSlot(Player.HELD_ITEM_SLOT));
         carriedSlot.set(level.itematic$createStack(ItemIds.STICK));
@@ -110,7 +110,7 @@ public class ItemHolderItemComponentTestSuite {
         ServerLevel level = helper.getLevel();
         ItemStack bundle = level.itematic$createStack(ItemIds.BUNDLE);
         addToBundleContents(helper, bundle, level.itematic$createStack(ItemIds.STICK));
-        Slot inventorySlot = new Slot(player.getInventory(), SLOT, 0, 0);
+        Slot inventorySlot = new Slot(player.getInventory(), SLOT, 0, 0, Slot.Section.HOTBAR);
         inventorySlot.setByPlayer(bundle);
         SlotAccess carriedSlot = Objects.requireNonNull(player.getSlot(Player.HELD_ITEM_SLOT));
         helper.succeedIf(() -> {
@@ -141,7 +141,7 @@ public class ItemHolderItemComponentTestSuite {
         ResourceKey<Item> itemInInventory = ItemIds.STICK;
         ItemStack bundle = level.itematic$createStack(ItemIds.BUNDLE);
         addToBundleContents(helper, bundle, level.itematic$createStack(itemInInventory));
-        Slot inventorySlot = new Slot(player.getInventory(), SLOT, 0, 0);
+        Slot inventorySlot = new Slot(player.getInventory(), SLOT, 0, 0, Slot.Section.HOTBAR);
         inventorySlot.setByPlayer(bundle);
         SlotAccess carriedSlot = Objects.requireNonNull(player.getSlot(Player.HELD_ITEM_SLOT));
         player.addItem(level.itematic$createStack(itemInInventory));

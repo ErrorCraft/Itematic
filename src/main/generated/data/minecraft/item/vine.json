@@ -6,6 +6,9 @@
     "minecraft:compostable": {
       "layers": "minecraft:compostable/low_medium"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

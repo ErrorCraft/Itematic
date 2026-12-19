@@ -7,6 +7,9 @@
     "minecraft:damageable": {
       "durability": 465
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:enchantable": {
       "enchantability": 1
     },

@@ -3,7 +3,6 @@ package net.errorcraft.itematic.world.action.actions;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.errorcraft.itematic.world.item.ItemStacks;
@@ -14,6 +13,7 @@ import net.minecraft.world.entity.animal.armadillo.Armadillo;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
+
 import java.util.List;
 
 public record BrushArmadilloAtPositionAction(PositionTarget position) implements Action<BrushArmadilloAtPositionAction> {
@@ -26,8 +26,8 @@ public record BrushArmadilloAtPositionAction(PositionTarget position) implements
     }
 
     @Override
-    public ActionType<BrushArmadilloAtPositionAction> type() {
-        return ActionType.BRUSH_ARMADILLO_AT_POSITION;
+    public MapCodec<BrushArmadilloAtPositionAction> codec() {
+        return CODEC;
     }
 
     @Override

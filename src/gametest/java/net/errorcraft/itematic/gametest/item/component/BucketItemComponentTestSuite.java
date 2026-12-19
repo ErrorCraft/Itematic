@@ -16,7 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.material.FluidIds;
 import net.minecraft.world.phys.Vec3;
 
 public class BucketItemComponentTestSuite {
@@ -38,7 +38,7 @@ public class BucketItemComponentTestSuite {
             Assert.interactionResult(helper, result, "Bucket usage")
                 .resultStack(stack -> stack.is(ItemIds.WATER_BUCKET));
             Assert.fluidState(helper, PLACED_POSITION)
-                .is(Fluids.EMPTY);
+                .is(FluidIds.EMPTY);
         });
     }
 
@@ -56,7 +56,7 @@ public class BucketItemComponentTestSuite {
             Assert.interactionResult(helper, result, "Bucket usage")
                 .resultStack(stack -> stack.is(BlockItemIds.POWDER_SNOW.item()));
             Assert.fluidState(helper, PLACED_POSITION)
-                .is(Fluids.EMPTY);
+                .is(FluidIds.EMPTY);
         });
     }
 
@@ -71,7 +71,7 @@ public class BucketItemComponentTestSuite {
         level.addFreshEntity(player);
         waterBucket.use(level, player, InteractionHand.MAIN_HAND);
         helper.succeedIf(() -> Assert.fluidState(helper, PLACED_POSITION)
-            .is(Fluids.WATER));
+            .is(FluidIds.WATER));
     }
 
     @GameTest(structure = "itematic:item.component.bucket.platform")
@@ -100,7 +100,7 @@ public class BucketItemComponentTestSuite {
         pufferfishBucket.use(level, player, InteractionHand.MAIN_HAND);
         helper.succeedIf(() -> {
             Assert.fluidState(helper, PLACED_POSITION)
-                .is(Fluids.WATER);
+                .is(FluidIds.WATER);
             helper.assertEntityPresent(EntityTypes.PUFFERFISH, PLACED_POSITION);
         });
     }

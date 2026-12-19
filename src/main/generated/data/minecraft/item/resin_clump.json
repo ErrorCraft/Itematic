@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:resin_clump"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

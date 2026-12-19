@@ -1,5 +1,8 @@
 {
   "behavior": {
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64,
     "minecraft:trim_material_provider": "minecraft:iron"
   },

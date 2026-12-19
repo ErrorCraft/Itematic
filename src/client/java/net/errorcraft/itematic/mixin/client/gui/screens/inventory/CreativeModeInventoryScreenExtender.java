@@ -62,7 +62,7 @@ public abstract class CreativeModeInventoryScreenExtender extends AbstractContai
     @Definition(id = "getHotbarManager", method = "Lnet/minecraft/client/Minecraft;getHotbarManager()Lnet/minecraft/client/HotbarManager;")
     @Expression("? = ?.getHotbarManager()")
     @Inject(
-        method = "selectTab",
+        method = "showTab",
         at = @At(
             value = "MIXINEXTRAS:EXPRESSION",
             shift = At.Shift.AFTER
@@ -74,7 +74,7 @@ public abstract class CreativeModeInventoryScreenExtender extends AbstractContai
     }
 
     @Redirect(
-        method = "selectTab",
+        method = "showTab",
         at = @At(
             value = "NEW",
             target = "(Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/world/item/ItemStack;"
@@ -113,7 +113,7 @@ public abstract class CreativeModeInventoryScreenExtender extends AbstractContai
         method = "handleHotbarLoadOrSave",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/client/player/inventory/Hotbar;load(Lnet/minecraft/core/HolderLookup$Provider;)Ljava/util/List;"
+            target = "Lnet/minecraft/client/player/inventory/Hotbar;load(Lnet/minecraft/core/HolderGetter$Provider;)Ljava/util/List;"
         )
     )
     private static List<ItemStack> removeUnsuccessfullyLoadedItemsOnLoad(List<ItemStack> original) {

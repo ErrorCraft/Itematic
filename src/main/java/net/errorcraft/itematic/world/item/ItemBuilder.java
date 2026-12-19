@@ -21,7 +21,7 @@ public class ItemBuilder {
     private final ItemDisplay.Builder display = ItemDisplay.builder();
     private final ItemAttributeModifiers.Builder attributeModifiers = ItemAttributeModifiers.builder();
     private final ItemBehaviorSet.Builder behavior = ItemBehaviorSet.builder();
-    private final ActionEventMap.Builder<ItemEvent> events = ItemEvent.mapBuilder();
+    private final ActionEventMap.Builder<ItemEvent> events = ItemEvents.mapBuilder();
 
     private ItemBuilder(ResourceKey<Item> item, BiConsumer<ResourceKey<Item>, Item> bootstrapper) {
         this.item = item;

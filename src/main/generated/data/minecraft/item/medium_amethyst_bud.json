@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:medium_amethyst_bud"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

@@ -9,11 +9,12 @@ import net.errorcraft.itematic.world.entity.spawn.rule.rules.OffsetSpawnPosition
 import net.errorcraft.itematic.world.entity.spawn.rule.rules.RestsOnTopOfFace;
 import net.errorcraft.itematic.world.entity.spawn.rule.rules.SetSpawnPositionToInteractedPosition;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 
 public class EntitySpawnRuleTypes {
     private EntitySpawnRuleTypes() {}
 
-    public static void bootstrap(Registry<MapCodec<? extends EntitySpawnRule<?>>> registry) {
+    public static void bootstrap(WritableRegistry<MapCodec<? extends EntitySpawnRule<?>>> registry) {
         Registry.register(registry, "discard", Discard.CODEC);
         Registry.register(registry, "fits_in_volume", FitsInVolume.CODEC);
         Registry.register(registry, "align_yaw", AlignYaw.CODEC);

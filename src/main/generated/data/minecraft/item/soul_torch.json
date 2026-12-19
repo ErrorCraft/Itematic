@@ -8,6 +8,9 @@
         "other_block": "minecraft:soul_wall_torch"
       }
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

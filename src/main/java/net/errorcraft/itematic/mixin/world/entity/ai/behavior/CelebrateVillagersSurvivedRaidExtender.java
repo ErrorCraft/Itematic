@@ -34,9 +34,9 @@ public class CelebrateVillagersSurvivedRaidExtender extends Behavior<Villager> {
             target = "Lnet/minecraft/world/entity/ai/behavior/CelebrateVillagersSurvivedRaid;getFirework(Lnet/minecraft/world/item/DyeColor;I)Lnet/minecraft/world/item/ItemStack;"
         )
     )
-    private ItemStack passLevel(CelebrateVillagersSurvivedRaid instance, DyeColor color, int flightDuration, Operation<ItemStack> original, ServerLevel level) {
+    private ItemStack passLevel(DyeColor color, int flightDuration, Operation<ItemStack> original, ServerLevel level) {
         return ScopedValue.where(LEVEL, level)
-            .call(() -> original.call(instance, color, flightDuration));
+            .call(() -> original.call(color, flightDuration));
     }
 
     @WrapOperation(
@@ -46,7 +46,7 @@ public class CelebrateVillagersSurvivedRaidExtender extends Behavior<Villager> {
             target = "(Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/world/item/ItemStack;"
         )
     )
-    private ItemStack newItemStackForFireworkRocketUseCreateStack(ItemLike item, Operation<ItemStack> original) {
+    private static ItemStack newItemStackForFireworkRocketUseCreateStack(ItemLike item, Operation<ItemStack> original) {
         return LEVEL.get().itematic$createStack(ItemIds.FIREWORK_ROCKET);
     }
 }

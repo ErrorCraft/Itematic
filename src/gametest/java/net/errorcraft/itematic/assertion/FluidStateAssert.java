@@ -1,7 +1,7 @@
 package net.errorcraft.itematic.assertion;
 
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
@@ -15,7 +15,7 @@ public class FluidStateAssert {
         this.state = Assert.isNotNull(this.helper, state, "fluid state");
     }
 
-    public FluidStateAssert is(Fluid fluid) {
+    public FluidStateAssert is(ResourceKey<Fluid> fluid) {
         if (this.state.is(fluid)) {
             return this;
         }
@@ -23,8 +23,8 @@ public class FluidStateAssert {
         throw this.helper.assertionException(
             "test.error.expected_type",
             "fluid",
-            BuiltInRegistries.FLUID.getKey(fluid),
-            BuiltInRegistries.FLUID.getKey(this.state.getType())
+            fluid,
+            this.state.typeHolder().getRegisteredName()
         );
     }
 

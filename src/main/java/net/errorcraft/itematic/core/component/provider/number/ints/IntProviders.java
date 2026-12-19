@@ -8,11 +8,12 @@ import net.errorcraft.itematic.core.component.provider.number.ints.providers.Max
 import net.errorcraft.itematic.core.component.provider.number.ints.providers.MaxStackSizeProvider;
 import net.errorcraft.itematic.core.component.provider.number.ints.providers.OminousBottleAmplifierProvider;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 
 public class IntProviders {
     private IntProviders() {}
 
-    public static void bootstrap(Registry<IntProvider.Type<?, ?>> registry) {
+    public static void bootstrap(WritableRegistry<IntProvider.Type<?, ?>> registry) {
         Registry.register(registry, "max_stack_size", MaxStackSizeProvider.TYPE);
         Registry.register(registry, "max_damage", MaxDamageProvider.TYPE);
         Registry.register(registry, "damage", DamageProvider.TYPE);

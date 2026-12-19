@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:mud"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

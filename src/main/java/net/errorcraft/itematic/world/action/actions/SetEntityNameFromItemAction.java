@@ -3,7 +3,6 @@ package net.errorcraft.itematic.world.action.actions;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.item.ItemStacks;
 import net.minecraft.core.component.DataComponents;
@@ -25,8 +24,8 @@ public record SetEntityNameFromItemAction(LootContext.EntityTarget entity) imple
     }
 
     @Override
-    public ActionType<SetEntityNameFromItemAction> type() {
-        return ActionType.SET_ENTITY_NAME_FROM_ITEM;
+    public MapCodec<SetEntityNameFromItemAction> codec() {
+        return CODEC;
     }
 
     @Override

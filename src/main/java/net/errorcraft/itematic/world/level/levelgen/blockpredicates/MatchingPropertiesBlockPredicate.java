@@ -22,7 +22,7 @@ public class MatchingPropertiesBlockPredicate extends StateTestingPredicate {
     }
 
     public static MatchingPropertiesBlockPredicate of(StatePropertiesPredicate.Builder predicate) {
-        return new MatchingPropertiesBlockPredicate(Vec3i.ZERO, predicate.build().orElseThrow());
+        return new MatchingPropertiesBlockPredicate(Vec3i.ZERO, predicate.build());
     }
 
     @Override

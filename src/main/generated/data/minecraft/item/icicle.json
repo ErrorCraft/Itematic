@@ -1,0 +1,15 @@
+{
+  "behavior": {
+    "minecraft:block": {
+      "block": "minecraft:icicle"
+    },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
+    "minecraft:stackable": 64
+  },
+  "display": {
+    "model": "minecraft:icicle",
+    "translation_key": "block.minecraft.icicle"
+  }
+}

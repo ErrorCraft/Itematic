@@ -1,19 +1,19 @@
 package net.errorcraft.itematic.world.action.actions;
 
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.errorcraft.itematic.world.item.component.ProjectileComponent;
+import net.errorcraft.itematic.world.item.weapon.shooter.ChargedPowerRules;
+import net.minecraft.util.ExtraCodecs;
 
 public record ShootProjectileFromItemAction(PositionTarget position, float power, float uncertainty) implements Action<ShootProjectileFromItemAction> {
     public static final MapCodec<ShootProjectileFromItemAction> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
         PositionTarget.CODEC.fieldOf("position").forGetter(ShootProjectileFromItemAction::position),
-        Codec.FLOAT.fieldOf("power").forGetter(ShootProjectileFromItemAction::power),
-        Codec.FLOAT.fieldOf("uncertainty").forGetter(ShootProjectileFromItemAction::uncertainty)
+        ChargedPowerRules.Rule.POWER_CODEC.fieldOf("power").forGetter(ShootProjectileFromItemAction::power),
+        ExtraCodecs.floatRange(0.0f, 128.0f).fieldOf("uncertainty").forGetter(ShootProjectileFromItemAction::uncertainty)
     ).apply(instance, ShootProjectileFromItemAction::new));
 
     public static ShootProjectileFromItemAction of(PositionTarget position, float power, float uncertainty) {
@@ -21,8 +21,8 @@ public record ShootProjectileFromItemAction(PositionTarget position, float power
     }
 
     @Override
-    public ActionType<ShootProjectileFromItemAction> type() {
-        return ActionType.SHOOT_PROJECTILE_FROM_ITEM;
+    public MapCodec<ShootProjectileFromItemAction> codec() {
+        return CODEC;
     }
 
     @Override

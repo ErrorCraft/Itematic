@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.item.ItemStackTemplates;
 import net.minecraft.core.Holder;
@@ -31,8 +30,8 @@ public record ExchangeItemAction(ItemStackTemplate item, boolean decrementCount)
     }
 
     @Override
-    public ActionType<ExchangeItemAction> type() {
-        return ActionType.EXCHANGE_ITEM;
+    public MapCodec<ExchangeItemAction> codec() {
+        return CODEC;
     }
 
     @Override

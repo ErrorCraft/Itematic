@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:stripped_crimson_hyphae"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

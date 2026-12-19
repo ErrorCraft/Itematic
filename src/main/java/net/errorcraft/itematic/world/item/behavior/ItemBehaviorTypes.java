@@ -50,11 +50,12 @@ import net.errorcraft.itematic.world.item.behavior.behaviors.WeaponItemBehavior;
 import net.errorcraft.itematic.world.item.behavior.behaviors.WritableItemBehavior;
 import net.errorcraft.itematic.world.item.behavior.behaviors.ZoomItemBehavior;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 
 public class ItemBehaviorTypes {
     private ItemBehaviorTypes() {}
 
-    public static void bootstrap(Registry<Codec<? extends ItemBehavior>> registry) {
+    public static void bootstrap(WritableRegistry<Codec<? extends ItemBehavior>> registry) {
         // Common behavior
         Registry.register(registry, "stackable", StackableItemBehavior.CODEC);
         Registry.register(registry, "damageable", DamageableItemBehavior.CODEC);

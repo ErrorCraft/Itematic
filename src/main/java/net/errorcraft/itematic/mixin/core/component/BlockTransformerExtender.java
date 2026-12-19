@@ -11,7 +11,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.access.core.component.BlockTransformerAccess;
 import net.errorcraft.itematic.util.context.ItematicContextKeys;
 import net.errorcraft.itematic.world.action.context.ActionContext;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.BlockTransformer;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -67,8 +67,8 @@ public class BlockTransformerExtender {
         method = "transformBlock",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/world/level/Level;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z",
-            shift = At.Shift.AFTER
+            target = "Lnet/minecraft/core/component/BlockTransformer$TransformParticle;send(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;)V",
+            ordinal = 0
         )
     )
     private void invokeTransformedBlockItemEvent(UseOnContext context, CallbackInfoReturnable<InteractionResult> info, @Local(name = "pos") BlockPos pos, @Local(name = "level") Level level, @Local(name = "player") Player player, @Local(name = "itemInHand") ItemStack itemInHand, @Local(name = "oldBlockState") BlockState oldBlockState, @Share("itemInHandCopy") LocalRef<ItemStack> itemInHandCopy) {
@@ -83,7 +83,7 @@ public class BlockTransformerExtender {
             .addOptional(LootContextParams.BLOCK_ENTITY, serverLevel.getBlockEntity(pos))
             .add(LootContextParams.TOOL, itemInHand)
             .build();
-        itemInHandCopy.get().itematic$invokeEvent(ItemEvent.TRANSFORMED_BLOCK, actionContext);
+        itemInHandCopy.get().itematic$invokeEvent(ItemEvents.TRANSFORMED_BLOCK, actionContext);
     }
 
     @Mixin(BlockTransformer.BlockTransformData.class)

@@ -1,5 +1,8 @@
 {
   "behavior": {
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:dye": "green",
     "minecraft:sign_modifier": {
       "apply_sound": "minecraft:item.dye.use",

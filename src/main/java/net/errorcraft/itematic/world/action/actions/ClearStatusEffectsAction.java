@@ -3,7 +3,6 @@ package net.errorcraft.itematic.world.action.actions;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,8 +18,8 @@ public record ClearStatusEffectsAction(LootContext.EntityTarget entity) implemen
     }
 
     @Override
-    public ActionType<ClearStatusEffectsAction> type() {
-        return ActionType.CLEAR_STATUS_EFFECTS;
+    public MapCodec<ClearStatusEffectsAction> codec() {
+        return CODEC;
     }
 
     @Override

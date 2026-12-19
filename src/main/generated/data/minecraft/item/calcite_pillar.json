@@ -1,0 +1,15 @@
+{
+  "behavior": {
+    "minecraft:block": {
+      "block": "minecraft:calcite_pillar"
+    },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
+    "minecraft:stackable": 64
+  },
+  "display": {
+    "model": "minecraft:calcite_pillar",
+    "translation_key": "block.minecraft.calcite_pillar"
+  }
+}

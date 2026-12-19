@@ -1,5 +1,8 @@
 {
   "behavior": {
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:sign_modifier": {
       "apply_sound": "minecraft:item.ink_sac.use",
       "glow": false

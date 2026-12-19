@@ -12,10 +12,12 @@ import org.apache.commons.lang3.math.Fraction;
 
 public interface ItemHolderRule {
     MapCodec<ItemHolderRule> CODEC = ItematicBuiltInRegistries.ITEM_HOLDER_RULE_TYPE.byNameCodec()
-        .dispatchMap(ItemHolderRule::type, ItemHolderRuleType::codec);
-    StreamCodec<RegistryFriendlyByteBuf, ItemHolderRule> STREAM_CODEC = ByteBufCodecs.registry(ItematicRegistries.ITEM_HOLDER_RULE_TYPE).dispatch(ItemHolderRule::type, ItemHolderRuleType::streamCodec);
+        .dispatchMap(ItemHolderRule::type, Type::codec);
+    StreamCodec<RegistryFriendlyByteBuf, ItemHolderRule> STREAM_CODEC = ByteBufCodecs.registry(ItematicRegistries.ITEM_HOLDER_RULE_TYPE).dispatch(ItemHolderRule::type, Type::streamCodec);
 
-    ItemHolderRuleType<?> type();
+    Type<?> type();
     DataResult<Fraction> occupancy(ItemInstance stack);
     boolean canOccupy(ItemInstance stack);
+
+    record Type<T extends ItemHolderRule>(MapCodec<T> codec, StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec) {}
 }

@@ -1,0 +1,15 @@
+{
+  "behavior": {
+    "minecraft:block": {
+      "block": "minecraft:ice_crystal"
+    },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
+    "minecraft:stackable": 64
+  },
+  "display": {
+    "model": "minecraft:ice_crystal",
+    "translation_key": "block.minecraft.ice_crystal"
+  }
+}

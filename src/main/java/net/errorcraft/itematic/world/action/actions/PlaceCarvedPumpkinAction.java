@@ -3,7 +3,6 @@ package net.errorcraft.itematic.world.action.actions;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.PositionTarget;
 import net.minecraft.core.BlockPos;
@@ -24,8 +23,8 @@ public record PlaceCarvedPumpkinAction(PositionTarget position) implements Actio
     }
 
     @Override
-    public ActionType<PlaceCarvedPumpkinAction> type() {
-        return ActionType.PLACE_CARVED_PUMPKIN;
+    public MapCodec<PlaceCarvedPumpkinAction> codec() {
+        return CODEC;
     }
 
     @Override

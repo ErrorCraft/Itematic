@@ -5,6 +5,7 @@ import net.minecraft.advancements.predicates.LocationPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+
 import java.util.Optional;
 
 public class LocationCheckPredicates {

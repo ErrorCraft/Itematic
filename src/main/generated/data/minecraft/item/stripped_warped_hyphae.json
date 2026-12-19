@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:stripped_warped_hyphae"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

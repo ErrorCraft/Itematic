@@ -3,7 +3,6 @@ package net.errorcraft.itematic.mixin.resources;
 import com.google.common.collect.ImmutableList;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.serialization.Codec;
-import net.errorcraft.itematic.core.dispenser.behavior.DispenseBehavior;
 import net.errorcraft.itematic.core.registries.ItematicRegistries;
 import net.errorcraft.itematic.resources.ItematicRegistryValidators;
 import net.errorcraft.itematic.world.action.ActionEntry;
@@ -42,7 +41,6 @@ public class RegistryDataLoaderExtender {
                 ActionEntry.DIRECT_CODEC,
                 ItematicRegistryValidators.nonRecursive(ActionEntry::streamReferences)
             ))
-            .add(createData(ItematicRegistries.DISPENSE_BEHAVIOR, DispenseBehavior.DIRECT_CODEC))
             .add(createData(ItematicRegistries.ENTITY_SPAWN_RULE_SET, EntitySpawnRuleSet.DIRECT_CODEC))
             .add(createData(ItematicRegistries.ITEM_GROUP, ItemGroup.DIRECT_CODEC))
             .build();
@@ -66,7 +64,6 @@ public class RegistryDataLoaderExtender {
                 ActionEntry.DIRECT_CODEC,
                 ItematicRegistryValidators.nonRecursive(ActionEntry::streamReferences)
             ))
-            .add(createData(ItematicRegistries.DISPENSE_BEHAVIOR, DispenseBehavior.DIRECT_CODEC))
             .add(createData(ItematicRegistries.ENTITY_SPAWN_RULE_SET, EntitySpawnRuleSet.DIRECT_CODEC))
             .add(createData(ItematicRegistries.ITEM_GROUP, ItemGroup.DIRECT_CODEC))
             .build();

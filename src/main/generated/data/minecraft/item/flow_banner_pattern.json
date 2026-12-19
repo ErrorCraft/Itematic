@@ -3,6 +3,9 @@
     "minecraft:banner_pattern": {
       "patterns": "#minecraft:pattern_item/flow"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 1
   },
   "display": {

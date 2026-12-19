@@ -8,6 +8,9 @@
         "other_block": "minecraft:warped_wall_hanging_sign"
       }
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 16
   },
   "display": {

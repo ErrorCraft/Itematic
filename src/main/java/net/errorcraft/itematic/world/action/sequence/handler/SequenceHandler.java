@@ -1,5 +1,6 @@
 package net.errorcraft.itematic.world.action.sequence.handler;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.errorcraft.itematic.core.registries.ItematicBuiltInRegistries;
 import net.errorcraft.itematic.world.action.Action;
@@ -9,14 +10,19 @@ import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
+import java.util.function.Function;
 import java.util.stream.Stream;
 
 public interface SequenceHandler<T extends SequenceHandler<T>> {
-    MapCodec<SequenceHandler<?>> CODEC = ItematicBuiltInRegistries.SEQUENCE_HANDLER_TYPE.byNameCodec().dispatchMap("handler", SequenceHandler::type, SequenceHandlerType::codec);
+    MapCodec<SequenceHandler<?>> CODEC = ItematicBuiltInRegistries.SEQUENCE_HANDLER_TYPE.byNameCodec().dispatchMap("handler", SequenceHandler::codec, Function.identity());
 
-    SequenceHandlerType<T> type();
+    MapCodec<T> codec();
     boolean handle(ActionContext context);
     Stream<Holder<ActionEntry>> streamEntries();
+
+    static <T> MapCodec<T> entriesCodec(Codec<T> codec) {
+        return codec.fieldOf("entries");
+    }
 
     interface Builder<T extends SequenceHandler<T>, S extends Builder<T, S>> {
         T build();

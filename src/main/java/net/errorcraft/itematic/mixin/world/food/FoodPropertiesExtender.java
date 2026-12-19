@@ -5,11 +5,10 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.errorcraft.itematic.util.context.ItematicContextKeys;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.action.context.ItemStackExchanger;
-import net.errorcraft.itematic.world.item.ItemEvent;
+import net.errorcraft.itematic.world.item.ItemEvents;
 import net.errorcraft.itematic.world.item.component.UseableListener;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
@@ -21,6 +20,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
+import java.util.Optional;
+
 @Mixin(FoodProperties.class)
 public abstract class FoodPropertiesExtender implements UseableListener.Finished {
     @Shadow
@@ -30,11 +31,12 @@ public abstract class FoodPropertiesExtender implements UseableListener.Finished
         method = "onConsume",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V",
-            ordinal = 0
+            target = "Lnet/minecraft/world/item/component/Consumable;sound()Ljava/util/Optional;"
         )
     )
-    private void doNotPlaySound(Level instance, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, Operation<Void> original) {}
+    private Optional<Holder<SoundEvent>> doNotPlayConsumeSound(Consumable instance, Operation<Optional<Holder<SoundEvent>>> original) {
+        return Optional.empty();
+    }
 
     @Override
     public void itematic$onFinishedUsing(ItemStack stack, ItemStackExchanger stackExchanger, Level level, LivingEntity user) {
@@ -46,6 +48,6 @@ public abstract class FoodPropertiesExtender implements UseableListener.Finished
             .add(LootContextParams.TOOL, stack)
             .add(ItematicContextKeys.HAND, user.getUsedItemHand())
             .build();
-        stack.itematic$invokeEvent(ItemEvent.EAT_ITEM, context);
+        stack.itematic$invokeEvent(ItemEvents.EAT_ITEM, context);
     }
 }

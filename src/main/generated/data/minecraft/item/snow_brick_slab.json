@@ -1,0 +1,15 @@
+{
+  "behavior": {
+    "minecraft:block": {
+      "block": "minecraft:snow_brick_slab"
+    },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
+    "minecraft:stackable": 64
+  },
+  "display": {
+    "model": "minecraft:snow_brick_slab",
+    "translation_key": "block.minecraft.snow_brick_slab"
+  }
+}

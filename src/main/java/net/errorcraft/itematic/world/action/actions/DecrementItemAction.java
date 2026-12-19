@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.item.ItemStacks;
 import net.minecraft.util.ExtraCodecs;
@@ -24,8 +23,8 @@ public record DecrementItemAction(int amount, boolean ignoreGameMode) implements
     }
 
     @Override
-    public ActionType<DecrementItemAction> type() {
-        return ActionType.DECREMENT_ITEM;
+    public MapCodec<DecrementItemAction> codec() {
+        return CODEC;
     }
 
     @Override

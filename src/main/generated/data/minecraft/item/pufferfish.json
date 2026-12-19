@@ -1,6 +1,9 @@
 {
   "behavior": {
     "minecraft:consumable": {},
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:food": {
       "nutrition": 1,
       "saturation": 0.2

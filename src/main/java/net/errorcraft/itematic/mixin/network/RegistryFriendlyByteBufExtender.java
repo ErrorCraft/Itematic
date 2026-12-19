@@ -19,7 +19,7 @@ public class RegistryFriendlyByteBufExtender extends FriendlyByteBufExtender {
     private DynamicOps<Tag> dynamicOps;
 
     @Inject(
-        method = "<init>",
+        method = "<init>(Lio/netty/buffer/ByteBuf;Lnet/minecraft/core/RegistryAccess;)V",
         at = @At("TAIL")
     )
     private void setDynamicOps(ByteBuf source, RegistryAccess registryAccess, CallbackInfo info) {

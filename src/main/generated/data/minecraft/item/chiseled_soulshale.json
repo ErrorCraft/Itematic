@@ -1,0 +1,15 @@
+{
+  "behavior": {
+    "minecraft:block": {
+      "block": "minecraft:chiseled_soulshale"
+    },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
+    "minecraft:stackable": 64
+  },
+  "display": {
+    "model": "minecraft:chiseled_soulshale",
+    "translation_key": "block.minecraft.chiseled_soulshale"
+  }
+}

@@ -28,7 +28,7 @@ public class BundleTestSuite {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         Inventory inventory = player.getInventory();
         inventory.add(SLOT_INDEX, addedStack);
-        Slot slot = new Slot(inventory, SLOT_INDEX, 0, 0);
+        Slot slot = new Slot(inventory, SLOT_INDEX, 0, 0, Slot.Section.HOTBAR);
         helper.succeedIf(() -> {
             Assert.isTrue(
                 helper,
@@ -55,7 +55,7 @@ public class BundleTestSuite {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         Inventory inventory = player.getInventory();
         inventory.add(SLOT_INDEX, addedStack);
-        Slot slot = new Slot(inventory, SLOT_INDEX, 0, 0);
+        Slot slot = new Slot(inventory, SLOT_INDEX, 0, 0, Slot.Section.HOTBAR);
         helper.succeedIf(() -> {
             Assert.isTrue(
                 helper,
@@ -79,7 +79,7 @@ public class BundleTestSuite {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         Inventory inventory = player.getInventory();
         inventory.add(SLOT_INDEX, level.itematic$createStack(ItemIds.BUNDLE));
-        Slot slot = new Slot(inventory, SLOT_INDEX, 0, 0);
+        Slot slot = new Slot(inventory, SLOT_INDEX, 0, 0, Slot.Section.HOTBAR);
         helper.succeedIf(() -> {
             Assert.isTrue(
                 helper,

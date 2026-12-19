@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:red_nether_brick_stairs"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {

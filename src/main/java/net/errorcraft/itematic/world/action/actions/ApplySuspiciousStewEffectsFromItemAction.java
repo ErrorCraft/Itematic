@@ -3,7 +3,6 @@ package net.errorcraft.itematic.world.action.actions;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.errorcraft.itematic.world.action.Action;
-import net.errorcraft.itematic.world.action.ActionType;
 import net.errorcraft.itematic.world.action.context.ActionContext;
 import net.errorcraft.itematic.world.item.ItemStacks;
 import net.minecraft.core.component.DataComponents;
@@ -24,8 +23,8 @@ public record ApplySuspiciousStewEffectsFromItemAction(LootContext.EntityTarget 
     }
 
     @Override
-    public ActionType<ApplySuspiciousStewEffectsFromItemAction> type() {
-        return ActionType.APPLY_SUSPICIOUS_STEW_EFFECTS_FROM_ITEM;
+    public MapCodec<ApplySuspiciousStewEffectsFromItemAction> codec() {
+        return CODEC;
     }
 
     @Override

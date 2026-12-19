@@ -1,0 +1,14 @@
+{
+  "behavior": {
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
+    "minecraft:playable_song": "minecraft:flurry",
+    "minecraft:stackable": 1
+  },
+  "display": {
+    "model": "minecraft:music_disc_flurry",
+    "rarity": "uncommon",
+    "translation_key": "item.minecraft.music_disc_flurry"
+  }
+}

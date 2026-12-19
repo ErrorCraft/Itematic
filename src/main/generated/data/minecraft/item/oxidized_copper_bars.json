@@ -3,6 +3,9 @@
     "minecraft:block": {
       "block": "minecraft:oxidized_copper_bars"
     },
+    "minecraft:dispensable": {
+      "behavior": "minecraft:default"
+    },
     "minecraft:stackable": 64
   },
   "display": {
