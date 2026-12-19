@@ -37,9 +37,10 @@ public record ChargedPowerRules(List<Rule> rules, float defaultPower) {
     }
 
     public record Rule(HolderSet<Item> items, Optional<Float> power) {
+        public static final Codec<Float> POWER_CODEC = ExtraCodecs.floatRange(0.0f, 128.0f);
         public static final Codec<Rule> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             RegistryCodecs.holderSet(Registries.ITEM).fieldOf("items").forGetter(Rule::items),
-            ExtraCodecs.NON_NEGATIVE_FLOAT.optionalFieldOf("power").forGetter(Rule::power)
+            POWER_CODEC.optionalFieldOf("power").forGetter(Rule::power)
         ).apply(instance, Rule::new));
         public static final StreamCodec<RegistryFriendlyByteBuf, Rule> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.holderSet(Registries.ITEM), Rule::items,
